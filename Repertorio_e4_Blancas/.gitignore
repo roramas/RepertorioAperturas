@@ -1,0 +1,17 @@
+# Entornos virtuales y compilación Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs del servidor local
+servidor.log
+
+# Archivos temporales del sistema y editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

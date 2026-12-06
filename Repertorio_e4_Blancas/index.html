@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Índice de aperturas disponibles.">
+<title>Catálogo de Aperturas · v1.0.0</title>
+<link rel="icon" href="./shared/imgs/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="./shared/imgs/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./shared/imgs/favicon-16.png">
+<link rel="stylesheet" href="./shared/css/blast.css">
+<script>
+(function(){try{var t=localStorage.getItem('chess_sys_ui_theme');document.documentElement.setAttribute('data-ui-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-ui-theme','light');}})();
+</script>
+<style>
+:root,
+:root[data-ui-theme="light"] {
+  --bg: #fcf9f4;
+  --surface: #ffffff;
+  --surface-low: #f6f3ee;
+  --text: #1c1c19;
+  --text-muted: #45464d;
+  --text-faint: #76777d;
+  --navy: #0F172A;
+  --navy-hover: #0045ab;
+  --gold: #B45309;
+  --gold-dim: rgba(180, 83, 9, 0.12);
+  --crimson: #ab1300;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-med: rgba(15, 23, 42, 0.20);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+  --cta-bg: #2C3E50;
+  --rule-bg: #2c3e50;
+}
+:root[data-ui-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-low: #162032;
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --text-faint: #94a3b8;
+  --navy: #e2e8f0;
+  --navy-hover: #1d4ed8;
+  --gold: #f59e0b;
+  --gold-dim: rgba(245, 158, 11, 0.18);
+  --crimson: #f87171;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-med: rgba(148, 163, 184, 0.28);
+  --shadow-sm: 0 1px 3px rgba(2, 6, 23, 0.35);
+  --shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+  --cta-bg: #2563eb;
+  --rule-bg: #3b82f6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+.topbar-strip {
+  height: 48px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-med);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+}
+.topbar-strip-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.topbar-strip-inner strong { color: var(--navy); }
+.page { width: min(1120px, 92%); margin: 0 auto; padding: 34px 0 36px; }
+header { margin-bottom: 26px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--crimson);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: var(--gold);
+}
+h1 {
+  font-size: clamp(24px, 3.6vw, 34px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.015em;
+}
+.title-rule {
+  width: 72px;
+  height: 3px;
+  background: var(--rule-bg);
+  margin: 10px 0 14px;
+  border-radius: 999px;
+}
+.intro-banner {
+  background: var(--surface);
+  border: 1px solid var(--border-med);
+  border-left: 3px solid var(--navy);
+  border-radius: 0 6px 6px 0;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.intro {
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.count {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.15);
+  border-radius: 999px;
+  background: var(--surface-low);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.opening-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+.opening-card {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--border-med);
+  border-left: 3px solid var(--navy);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-left-color 0.14s ease;
+}
+.opening-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-left-color: var(--crimson);
+}
+.card-mark {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-size: 24px;
+}
+.card-content { min-width: 0; flex: 1; }
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.eco-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.card-content p {
+  min-height: 40px;
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.open-link {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 16px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 6px;
+  background: var(--cta-bg);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.12s ease;
+}
+.open-link:hover { background: var(--navy-hover); }
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-med);
+  background: var(--surface-low);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.theme-toggle-btn:hover { border-color: var(--navy); }
+.empty-state {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 30px;
+  border: 1px dashed var(--border-med);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: center;
+  color: var(--text-muted);
+}
+.empty-icon { color: var(--gold); font-size: 40px; margin-bottom: 8px; }
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-faint);
+  text-align: center;
+  font-size: 11px;
+}
+code { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="topbar-strip">
+  <div class="topbar-strip-inner">
+    <span>Sistema de entrenamiento: Aperturas v1.0.0</span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button type="button" class="theme-toggle-btn" id="catalog-theme-toggle" aria-label="Alternar tema Claro u Oscuro">☾ Oscuro</button>
+      <strong>Índice General</strong>
+    </div>
+  </div>
+</div>
+<main class="page">
+<header>
+  <div class="eyebrow">Entrenador de Aperturas</div>
+  <h1>Catálogo de Aperturas</h1>
+  <div class="title-rule"></div>
+  <div class="intro-banner">
+    <p class="intro">Selecciona una apertura para empezar a estudiarla. Cada módulo de apertura conserva sus ejercicios, análisis y progreso.</p>
+    <div class="count">2 apertura(es) disponible(s)</div>
+  </div>
+</header>
+<div class="opening-grid">
+        <article class="opening-card">
+          <div class="card-mark" aria-hidden="true">♟</div>
+          <div class="card-content">
+            <div class="card-title-row">
+              <h2>Alekhine Defense</h2>
+              <span class="eco-badge">B03–B05</span>
+            </div>
+            <p>Defensa provocadora y dinámica que responde a 1. e4 con 1...Cf6, invitando a las blancas a avanzar sus peones centrales.</p>
+            <a class="open-link" href="./defensa_alekhine/index.html">
+              Estudiar/entrenar <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="opening-card">
+          <div class="card-mark" aria-hidden="true">♟</div>
+          <div class="card-content">
+            <div class="card-title-row">
+              <h2>Sicilian Defense</h2>
+              <span class="eco-badge">B28–B99</span>
+            </div>
+            <p>Defensa agresiva y dinámica que responde a 1. e4 con 1...c5</p>
+            <a class="open-link" href="./defensa_siciliana/index.html">
+              Estudiar/entrenar <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article></div>
+<footer>Entrenador de Aperturas v1.0.0</footer>
+</main>
+<script>
+(function(){
+  var btn = document.getElementById('catalog-theme-toggle');
+  if (!btn) return;
+  function syncBtn() {
+    var isDark = document.documentElement.getAttribute('data-ui-theme') === 'dark';
+    btn.textContent = isDark ? '☀ Claro' : '☾ Oscuro';
+    btn.title = isDark ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro';
+  }
+  btn.addEventListener('click', function() {
+    var next = document.documentElement.getAttribute('data-ui-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-ui-theme', next);
+    try { localStorage.setItem('chess_sys_ui_theme', next); } catch (e) {}
+    syncBtn();
+  });
+  syncBtn();
+})();
+</script>
+</body>
+</html>

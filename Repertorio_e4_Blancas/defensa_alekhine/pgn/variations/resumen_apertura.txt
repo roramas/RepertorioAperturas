@@ -1,0 +1,23 @@
+[NOMBRE_APERTURA]
+Alekhine Defense
+
+[SUBTITULO]
+Defensa provocadora y dinámica que responde a 1. e4 con 1...Cf6, invitando a las blancas a avanzar sus peones centrales.
+
+[PERSPECTIVA]
+Blancas
+
+[ETIQUETAS]
+1. e4 Cf6, Defensa hipermoderna, Provocación, Contraataque
+
+[DESCRIPCION]
+La Defensa Alekhine comienza con las jugadas 1. e4 Cf6. Las negras atacan de inmediato el peón de e4 con una pieza, provocando que las blancas avancen sus peones y construyan un centro aparentemente amplio que posteriormente pueda ser cuestionado.
+
+Ideas principales:
+- Provocar el avance de los peones centrales blancos para crear objetivos de ataque.
+- Cuestionar el centro blanco mediante rupturas temáticas como ...d6 y ...c5.
+- Desarrollar las piezas con flexibilidad y buscar presión sobre el centro avanzado de las blancas.
+
+Estrategias típicas:
+- Contra la Variante de los Cuatro Peones (1. e4 Cf6 2. e5 Cd5 3. d4 d6 4. c4): atacar el centro blanco con ...d6 y ...c5, procurando que los peones avanzados se conviertan en objetivos.
+- Contra la Variante Moderna (2. e5 Cd5 3. d4): desarrollar con ...d6, ...g6 o ...Ag4 según la estructura, y mantener presión sobre el centro.

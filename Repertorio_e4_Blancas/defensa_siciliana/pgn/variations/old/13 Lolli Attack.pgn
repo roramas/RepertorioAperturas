@@ -1,0 +1,30 @@
+[Event "Aperturas para negras 1. e4 e5"]
+[Site "?"]
+[Date "????.??.??"]
+[Event "Aperturas para negras 1. e4 e5"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "2. Italian: 4. Ng5"]
+[Black "Why Not 5...Nxd5: The Lolli Attack"]
+[ECO "C57"]
+[Opening "Two Knights Defense: Lolli Attack"]
+[Result "*"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5
+{ [%cal Yd7d5, Yf8c5][%csl Gf7] }
+4... d5 5. exd5 
+{ [%cal Yc6a5, Yc6d4, Yb7b5, Yf6d5] }
+5... Nxd5 $6 
+{ [%cal Yd2d4, Yg5f7] }
+6. d4 $1
+{ Esta continuación se conoce como Ataque Lolli. A diferencia de la línea en la que las blancas sacrifican inmediatamente el caballo con 6. Nxf7, aquí prefieren abrir el centro con 6. d4, buscando desarrollar sus piezas con rapidez y aprovechar la situación del rey negro. ♟️}
+6... Nxd4 $6
+{ ⚪ Si las negras juegan 6...exd4, las blancas pueden continuar con 7. O-O, y el rey negro queda en una situación delicada, sin una protección adecuada. }({♟️A.)} 6...exd4 7. O-O)({♟️B.} 6...exd4 7. Kf1)
+7. c3 b5 8. Bd3 $16
+{ El caballo de d4 queda bajo presión y no puede retirarse con facilidad, ya que las negras tendrían que preocuparse por el peón de b5, que está en peligro de ser capturado. }
+8... h6 
+9. Nxf7 Kxf7 10. cxd4 $18
+{ Las blancas tienen ventaja gracias a la exposición del rey negro. } *
+
+

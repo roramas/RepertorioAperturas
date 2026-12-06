@@ -1,0 +1,24 @@
+[Event "Example Game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Player1"]
+[Black "Player2"]
+[Result "*"]
+
+1. e4 {[%cal Re5f6][%csl Rf6]} Nf6$1
+{Excelente decisión.}
+2. e5 Nd5$5
+{El negro provoca el avance de los peones del blanco, aunque poco jugable en la categoría de Maestros.}
+3. d4 d6$1
+{Atacando el centro.}
+(3...g6$6 {es una imprecisión debido a} 4. c4$$14  {con ligera ventaja de las blancas.})
+4. c4 Nb6
+5. exd6 cxd6$5
+{Es un error 5...exd6? ya que abre la columna e.}
+({Es un error}5...exd6$2 {debido a que abre la columna e.})
+6. Nc3 g6
+7. Be3$14 Bg7
+8. Rc1 O-O
+9. b3 Nc6$11 {Con una posición jugable y muchas oportunidades para ambos bandos.}
+*

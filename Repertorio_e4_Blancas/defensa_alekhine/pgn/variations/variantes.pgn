@@ -1,0 +1,350 @@
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...Nb6 #1"]
+[Result "*"]
+
+1. e4
+{ La Apertura del Peón de Rey. La jugada enérgica de las blancas abre líneas para la dama y el alfil de rey, y lucha por el control de las casillas d5 y f5. Este movimiento es popular en todos los niveles del juego y fue la jugada de apertura favorita del campeón mundial Bobby Fischer, quien la llamó "la mejor según la prueba". Las aperturas con 1.e4 se consideran más agresivas y de ataque en comparación con 1.d4, aunque esto es una generalización extrema. Ambos jugadores tendrán muchas oportunidades para influir en el tipo de posición que se genere. Con un peón en e4, el plan más común de las blancas es jugar d4 en la siguiente jugada, creando una masa de peones en el centro. }  
+1... Nf6 
+{ La Defensa Alekhine. La apertura lleva el nombre de Alexander Alekhine, quien la introdujo en el torneo de Budapest de 1921. Cuatro años después, en la cuarta edición del libro *Modern Chess Openings (MCO-4)*, los editores escribieron: "Nada es más indicativo de las concepciones iconoclastas de la escuela hipermoderna que la extraña defensa introducida por Alekhine". Aunque va en contra de los principios clásicos, las negras permiten que su caballo sea expulsado en las primeras jugadas con la esperanza de provocar debilidades en los peones centrales de las blancas. Además de Alekhine, otro defensor temprano de esta apertura fue Ernst Grünfeld. La Defensa Alekhine fue más popular en el pasado. Por ejemplo, Fischer la utilizó en varias partidas contra Boris Spassky en el Campeonato Mundial de Ajedrez de 1972, y Korchnoi también la incluyó en su repertorio, dándole una reputación respetable. Hoy en día, la defensa Alekhine no es tan común al más alto nivel.  
+De Firmian señala: "La moda podría cambiar rápidamente si algún campeón adopta esta apertura, ya que los resultados que han obtenido las negras en la práctica son buenos". Carlsen no usa esta defensa con frecuencia, pero la ha empleado ocasionalmente en partidas competitivas. Su victoria más destacada con esta apertura fue contra el excampeón mundial Topalov en Linares 2008. Carlsen también la juega de vez en cuando en partidas rápidas y blitz en línea.  
+Las negras intentan provocar a los peones de las blancas para que formen un centro amplio, con el objetivo de socavar y atacar esa estructura más adelante. Sin embargo, el problema es que las blancas obtienen un control superior del centro desde el principio y están estratégicamente mejor desde la jugada 2. Si logran consolidar su centro sin ser socavadas, simplemente disfrutan de una ventaja cómoda. }  
+2. e5
+{ Las blancas toman el control total del centro y obligan al caballo a moverse. }  
+2... Nd5
+{ El caballo se ve forzado a moverse por segunda vez. }  
+3. d4
+{ Fortificando el centro. }  
+3... d6
+{ Las negras atacan el peón central en e5. }  
+4. Nf3
+{ La Variante Moderna. Últimamente ha sido muy popular para las blancas. Simplemente mantienen el fuerte peón en e5 y continúan su desarrollo con la intención de capturar en e5 con el caballo cuando las negras tomen el peón. }  
+4... Nb6
+{ Una línea bastante engañosa. Las negras quieren jugar ...g6 y Bg7, pero en ese caso, Bc4 puede ser fuerte. Con esta jugada, las negras evitan Bc4 antes de continuar con g6 y Bg7. Sin embargo, el inconveniente es que las blancas pueden jugar... }  
+5. a4
+{ Aprovechando la retirada prematura del caballo a d5. Amenazando jugar a5 en la siguiente. }  
+5... a5
+{ Parece lógico evitar el avance a5. }  
+6. Nc3
+6... g6
+{ Con la intención de desarrollar el alfil de casillas oscuras y enrocarse. }  
+7. exd6
+{ Es momento de abrir la posición antes de que las negras consoliden. }  
+7... cxd6
+8. Bb5+
+8... Bd7
+9. h4
+{ Una idea típica en muchas líneas para atacar el peón en g6. }  
+9... h6
+{ Con la idea de responder a 10.h5 con 10...g5 para cerrar la columna h, pero las blancas tienen otros planes. }  
+10. d5
+{ El peón en d5 restringe las piezas negras, y las blancas planean llevar sus piezas a d4 para presionar la torre en h8. }  
+10... Bg7
+11. Be3
+{ Con la idea de jugar Bd4 para cambiar el alfil de casillas oscuras, después de lo cual el flanco de rey de las negras se derrumba y quedan condenadas a la pasividad. }  
+*  
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...dxe5 #1"]
+[Result "*"]
+
+1. e4
+{ La Apertura del Peón de Rey. La jugada enérgica de las blancas abre líneas para la dama y el alfil de rey, y lucha por el control de las casillas d5 y f5. Este movimiento es popular en todos los niveles del juego y fue la jugada de apertura favorita del campeón mundial Bobby Fischer, quien la llamó "la mejor según la prueba". Las aperturas con 1.e4 se consideran más agresivas y de ataque en comparación con 1.d4, aunque esto es una generalización extrema. Ambos jugadores tendrán muchas oportunidades para influir en el tipo de posición que se genere. Con un peón en e4, el plan más común de las blancas es jugar d4 en la siguiente jugada, creando una masa de peones en el centro. }  
+1... Nf6
+{ La Defensa Alekhine. La apertura lleva el nombre de Alexander Alekhine, quien la introdujo en el torneo de Budapest de 1921. Cuatro años después, en la cuarta edición del libro *Modern Chess Openings (MCO-4)*, los editores escribieron: "Nada es más indicativo de las concepciones iconoclastas de la escuela hipermoderna que la extraña defensa introducida por Alekhine". Aunque va en contra de los principios clásicos, las negras permiten que su caballo sea expulsado en las primeras jugadas con la esperanza de provocar debilidades en los peones centrales de las blancas.  
+Además de Alekhine, otro defensor temprano de esta apertura fue Ernst Grünfeld. La Defensa Alekhine fue más popular en el pasado. Por ejemplo, Fischer la utilizó en varias partidas contra Boris Spassky en el Campeonato Mundial de Ajedrez de 1972, y Korchnoi también la incluyó en su repertorio, dándole una reputación respetable.  
+Hoy en día, la defensa Alekhine no es tan común al más alto nivel. De Firmian señala: "La moda podría cambiar rápidamente si algún campeón adopta esta apertura, ya que los resultados que han obtenido las negras en la práctica son buenos". Carlsen no usa esta defensa con frecuencia, pero la ha empleado ocasionalmente en partidas competitivas. Su victoria más destacada con esta apertura fue contra el excampeón mundial Topalov en Linares 2008. Carlsen también la juega de vez en cuando en partidas rápidas y blitz en línea.  
+Las negras intentan provocar a los peones de las blancas para que formen un centro amplio, con el objetivo de socavar y atacar esa estructura más adelante. Sin embargo, el problema es que las blancas obtienen un control superior del centro desde el principio y están estratégicamente mejor desde la jugada 2. Si logran consolidar su centro sin ser socavadas, simplemente disfrutan de una ventaja cómoda. }  
+2. e5
+{ Las blancas toman el control total del centro y obligan al caballo a moverse. }  
+2... Nd5
+{ El caballo se ve forzado a moverse por segunda vez. }  
+3. d4
+{ Fortificando el centro. }  
+3... d6
+{ Las negras atacan el peón central en e5. }  
+4. Nf3
+{ La Variante Moderna. Últimamente ha sido muy popular para las blancas. Simplemente mantienen el fuerte peón en e5 y continúan su desarrollo con la intención de capturar en e5 con el caballo cuando las negras tomen el peón. }  
+4... dxe5
+{ La Variante Larsen. Esta jugada elimina el peón avanzado, pero trae el caballo blanco hacia adelante después de... }  
+5. Nxe5
+{ El caballo en e5 es una de las piezas clave para el ataque de las blancas y claramente es un dolor de cabeza para las negras en esta apertura. }  
+5... g6
+{ Jugada por Magnus Carlsen en numerosas ocasiones en sus partidas de blitz en línea. }  
+6. Bc4
+{ Hay dos formas de ejercer presión sobre el caballo en d5. Una es atacarlo directamente con c4 y la otra es vigilarlo con Bc4. La primera también es posible, pero prefiero no avanzar demasiado los peones y además el alfil en c4 está bien ubicado. Si ponemos un peón en c4, este bloquearía al alfil y no encontraría una buena casilla para desarrollarse. Dicho esto, 6.c4 también es una opción válida. }  
+6... Be6
+{ Jugada empleada por Magnus. Parece un poco incómodo colocar el alfil en e6, pero tal vez el plan sea desafiar al alfil en c4 en las próximas jugadas y cambiarlo. }  
+7. O-O
+7... Bg7
+{ Partida Mamedov-Carlsen, Katara Bullet 2020. }  
+8. Re1
+{ La torre defiende el caballo en e5. }  
+8... O-O
+9. Nd2
+{ Planea llevar el caballo a f3 para fortalecer el caballo en e5 y preparar la idea Ng5 para incomodar al alfil en e6. }  
+9... Nd7
+{ Una de las ideas clave de las negras es desafiar al activo caballo en e5. }  
+10. Nef3
+{ Si en su lugar 10.Ndf3, entonces las negras pueden cambiar algunas piezas con 10...Nxe5 11.Nxe5 Qd6, quedando en una posición aceptable. Así que prefiero mantener las piezas en el tablero.  
+Ya hemos visto este motivo típico: teniendo una ventaja de espacio, las blancas evitan los cambios de piezas. Las blancas no solo preparan Ng5, sino también el siguiente sacrificio posicional... }  
+10... N7f6
+11. Rxe6
+{ ¡Boom! Este es el golpe que estábamos esperando, como en la famosa partida Grischuk-Riazantsev de 2009. Una de mis partidas favoritas jugadas por Grischuk. }  
+11... fxe6
+12. Ng5
+{ El peón en e6 es el objetivo. }  
+12... Qd6
+13. Qe1
+{ El caballo en d2 se trasladará a f3 en la siguiente jugada. La casilla e6 es débil y las negras no pueden liberar su posición fácilmente. Además, ...Nf4 siempre será respondido con g3. Las blancas tienen una ventaja posicional aquí. }  
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...dxe5 #2"]
+[Result "*"]
+
+1. e4
+{ La Apertura del Peón de Rey. El enérgico movimiento inicial de las blancas abre líneas para la dama y el alfil de rey, y lucha por el control de las casillas d5 y f5. Este movimiento es popular en todos los niveles del juego y fue la jugada de apertura favorita del campeón mundial Bobby Fischer, quien la llamó "best by test". Las aperturas con 1.e4 se consideran más agudas y de ataque que aquellas con 1.d4, aunque esto es una generalización extrema. Ambos jugadores tendrán muchas más oportunidades para influir en el tipo de posición que se presente. Con un peón en e4, el plan más común de las blancas es jugar d4 en la siguiente jugada, creando una masa de peones en el centro. }
+1... Nf6
+{ La Defensa Alekhine. La apertura lleva el nombre de Alexander Alekhine, quien la introdujo en el torneo de Budapest de 1921. Cuatro años después, los editores de la cuarta edición de *Modern Chess Openings (MCO-4)* escribieron: "Nothing is more indicative of the iconoclastic conceptions of the 'hypermodern school' than the bizarre defense introduced by Alekhine". Aunque se opone a todos los principios de la escuela clásica, las negras permiten que el caballo de rey sea empujado a lo largo del tablero en las primeras etapas del juego con la expectativa de provocar una debilidad en los peones centrales de las blancas. Además de Alekhine, otro defensor temprano de esta apertura fue Ernst Grünfeld. La Defensa Alekhine fue más popular en el pasado. Por ejemplo, Fischer la usó en varias partidas contra Boris Spassky en el Campeonato Mundial de Ajedrez de 1972, y Korchnoi también la incluyó en su repertorio, lo que le dio una reputación respetable. Hoy en día, la defensa Alekhine no es tan común al más alto nivel. De Firmian observa: "The fashion could quickly change if some champion of the opening takes up the cause, as the results Black has obtained in practice are good. Carlsen does not employ the opening frequently, but he has used it occasionally in competitive games. Most notably, he defeated former world champion Topalov in Linares 2008 using the opening. Carlsen will occasionally play the Alekhine in his online rapid and blitz games." Las negras incitan a los peones de las blancas a avanzar para formar un amplio centro de peones, con planes de socavar y atacar la estructura blanca más adelante. Y, por supuesto, la desventaja es que las blancas obtienen un control superior del centro desde una etapa temprana y son estratégicamente mejores desde la jugada 2. Si logran construir su centro sin ser socavado, disfrutan de una agradable ventaja. }
+2. e5
+{ Las blancas toman el control total del centro y obligan al caballo a moverse. }
+2... Nd5
+{ El caballo se ve forzado a moverse por segunda vez. }
+3. d4
+{ Fortificando el centro. }
+3... d6
+{ Las negras atacan el peón central en e5. }
+4. Nf3
+{ La Variante Moderna. Últimamente ha sido muy popular para las blancas. Simplemente mantienen el fuerte peón en e5 y continúan su desarrollo con la intención de capturar en e5 con el caballo cuando las negras tomen el peón. }
+4... dxe5
+{ La Variante Larsen. Esta jugada elimina el peón avanzado, pero adelanta el caballo blanco tras... }
+5. Nxe5
+{ El caballo en e5 es una de las piezas clave en el ataque de las blancas y es claramente un dolor de cabeza para las negras en esta apertura. }
+5... c6
+{ Manteniendo el caballo clave en d5. }
+6. Be2
+{ Preparando enroque rápido para aprovechar nuestra ventaja en desarrollo. Ahora que las negras ya han jugado su peón a c6, no tiene mucho sentido llevar el alfil de casillas claras a c4. }
+6... Bf5
+{ Sacando el alfil con la idea de ...Nd7. }
+7. O-O Nd7
+8. Nf3
+{ Mantener el caballo es importante cuando se tiene una ventaja de espacio. Cambiar piezas sería extraño, ya que le daría a las negras algo de respiro. }
+8... e6
+9. c4 N5f6
+10. Nc3
+{ Nh4 vendrá a continuación para obtener el par de alfiles. }
+10... Bd6
+{ 10...Qc7 también se enfrenta a 11.Nh4. }
+11. Nh4
+{ Apuntando al alfil en f5. }
+11... Bg6
+{ Aquí las blancas tienen un par de opciones para aumentar la ventaja. }
+12. g3
+{ Las blancas pueden capturar el alfil en g6 en cualquier momento. Su plan es reubicar el alfil a g2, pasando por f3, donde debe estar, ya que el alfil en e2 no hace mucho. Además, si se captura directamente en g6, el peón en h2 podría estar en peligro. Primero la seguridad y luego capturamos en g6. }
+12... O-O
+13. Nxg6 hxg6
+14. Bf3
+{ Y las blancas tienen una agradable ventaja gracias al par de alfiles, y 14...e5 siempre será respondido con 15.d5. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...Bg4 #1"]
+[Result "*"]
+
+1. e4
+{ La Apertura del Peón de Rey. El enérgico movimiento inicial de las blancas abre líneas para la dama y el alfil de rey, y lucha por el control de las casillas d5 y f5. Este movimiento es popular en todos los niveles del juego y fue la jugada de apertura favorita del campeón mundial Bobby Fischer, quien la llamó "best by test". Las aperturas con 1.e4 se consideran más agudas y de ataque que aquellas con 1.d4, aunque esto es una generalización extrema. Ambos jugadores tendrán muchas más oportunidades para influir en el tipo de posición que se presente. Con un peón en e4, el plan más común de las blancas es jugar d4 en la siguiente jugada, creando una masa de peones en el centro. }
+1... Nf6
+{ La Defensa Alekhine. La apertura lleva el nombre de Alexander Alekhine, quien la introdujo en el torneo de Budapest de 1921. Cuatro años después, los editores de la cuarta edición de *Modern Chess Openings (MCO-4)* escribieron: "Nada es más indicativo de las concepciones iconoclastas de la 'escuela hipermoderna' que la extraña defensa introducida por Alekhine". Aunque se opone a todos los principios de la escuela clásica, las negras permiten que el caballo de rey sea empujado a lo largo del tablero en las primeras etapas del juego con la expectativa de provocar una debilidad en los peones centrales de las blancas. Además de Alekhine, otro defensor temprano de esta apertura fue Ernst Grünfeld. La Defensa Alekhine fue más popular en el pasado. Por ejemplo, Fischer la usó en varias partidas contra Boris Spassky en el Campeonato Mundial de Ajedrez de 1972, y Korchnoi también la incluyó en su repertorio, lo que le dio una reputación respetable. Hoy en día, la defensa Alekhine no es tan común al más alto nivel. De Firmian observa: "La moda podría cambiar rápidamente si algún campeón de la apertura la adopta, ya que los resultados que han obtenido las negras en la práctica son buenos. Carlsen no emplea la apertura con frecuencia, pero la ha usado ocasionalmente en partidas competitivas. Lo más notable es que derrotó al excampeón mundial Topalov en Linares 2008 usando esta apertura. Carlsen ocasionalmente juega la Alekhine en sus partidas rápidas y relámpago en línea." Las negras incitan a los peones de las blancas a avanzar para formar un amplio centro de peones, con planes de socavar y atacar la estructura blanca más adelante. Y, por supuesto, la desventaja es que las blancas obtienen un control superior del centro desde una etapa temprana y son estratégicamente mejores desde la jugada 2. Si logran construir su centro sin ser socavado, disfrutan de una agradable ventaja. }
+2. e5
+{ Las blancas toman el control total del centro y obligan al caballo a moverse. }
+2... Nd5
+{ El caballo se ve forzado a moverse por segunda vez. }
+3. d4
+{ Fortificando el centro. }
+3... d6
+{ Las negras atacan el peón central en e5. }
+4. Nf3
+{ La Variante Moderna. Últimamente ha sido muy popular para las blancas. Simplemente mantienen el fuerte peón en e5 y continúan su desarrollo con la intención de capturar en e5 con el caballo cuando las negras tomen el peón. }
+4... Bg4
+{ Las negras planean deshacerse del caballo en f3 y socavar el peón en e5, ya que el caballo blanco es una pieza bastante fuerte. Además, capturarlo debilita los peones centrales de las blancas. ¿Vale la pena perder la pareja de alfiles? Veamos. }
+5. Be2
+{ Un movimiento de desarrollo natural, con la idea de responder 5...Bxf3 con 6.Bxf3. }
+5... c6
+{ Protegiendo el caballo en d5. }
+6. Ng5
+{ Una bonita idea para atacar el peón en f7. }
+6... Bf5
+7. e6
+{ ¡Bam! Un asombroso sacrificio posicional para destrozar la estructura de peones y debilitar al rey negro. }
+7... fxe6
+8. g4
+{ Es el punto clave detrás de todo el drama que comenzó con 7.e6. }
+8... Bg6
+9. c4
+{ Manteniendo la tensión en e6, ya que capturar en e6 de inmediato liberaría la posición de las negras. Es bueno para las blancas que el peón permanezca en e6 por un tiempo, ya que bloquea la salida de las piezas negras. }
+9... Nb4
+{ Amenazando ...Nc2+, pero no nos preocupamos por las torres, ya que tenemos un fuerte ataque contra el rey negro. }
+10. O-O Nc2
+11. f4
+{ Una fuerte idea que amenaza Ne6 y f5 para sellar el caballo en e6. }
+11... Nxa1
+12. f5
+{ La inmediata 12.Nxe6?! sería respondida con 12...Bc2, y las negras ganarían contrajuego. Así que hay que ser precisos aquí. }
+12... exf5
+13. gxf5 h6
+14. Ne6 Qc8
+15. d5
+{ Un saludo al caballo en e6, que actúa como un verdadero guerrero al detener toda la actividad de las negras. El caballo en a1 también está atrapado, por lo que las blancas tienen más que suficiente compensación por haber entregado la torre. }  
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...Bg4 #2"]
+[Result "*"]
+
+1. e4
+{ The King's Pawn Opening. White's assertive opening move opens lines for the queen and the king's bishop and fights for control of the d5- and f5-squares. This move is popular at all levels of the game and was the favored opening move of world champion Bobby Fischer who called it 'best by test.' Openings with 1.e4 are thought of as more sharp and attacking than those with 1.d4, but this is an extreme generalization. Both players will have many more opportunities to influence the type of position that appears. With a pawn on e4, White's most common plan is to play d4 on the next move, creating a pawn mass in the center. }
+1... Nf6
+{ The Alekhine Defense. The opening is named after Alexander Alekhine, who introduced it in the 1921 Budapest tournament. Four years later, the editors of the fourth edition of Modern Chess Openings  (MCO-4)  wrote: 'Nothing is more indicative of the iconoclastic conceptions of the 'hypermodern school' than the bizarre defense introduced by Alekhine'. Although opposing to all tenets of the classical school, Black allows his king's knight to be driven across the board in the early stages of the game with the expectation of provoking a weakness in White's center pawns. In addition to Alekhine, another early proponent of the defense was Ernst Grünfeld. Alekhine's Defence was more popular in the past. For instance, Fischer used it in several games against Boris Spassky in the 1972 World Chess Championship, and Korchnoi also included the defense in his repertoire, leading to its respectable reputation. Nowadays, Alekhine's defense is not so common at the top level.   De Firmian observes, 'The fashion could quickly change if some champion of the opening takes up the cause, as the results Black has obtained in practice are good. Carlsen does not employ the opening frequently, but he has used it occasionally in competitive games. Most notably, he defeated former world champion Topalov in Linares 2008 using the opening. Carlsen will occasionally play the Alekhine in his online rapid and blitz games. Black tempts White's pawns forward to form a broad pawn center, with plans to undermine and attack the White structure later. And of course, the drawback is that White gains superior control over the center from an early stage and is strategically better from move 2. If he builds up his center without being undermined, then he simply enjoys a pleasant edge. }
+2. e5
+{ White takes full control over the center and the knight is chased upon by our pawns. }
+2... Nd5 { The knight is forced to move for a second time. } 3. d4
+{ Fortifying the center. } 3... d6 { Black attacks the central pawn on e5. } 4.
+Nf3
+{ The Modern Variation. This has been very popular for White as of late. White simply maintains the strong pawn on e5 and continues with development with the intention of capturing on e5 with the knight when Black takes the pawn on e5. }
+4... Bg4
+{ Black plans to get rid of the knight on f3 and undermine the e5-pawn because the White knight is a fairly strong piece. Also, capturing it undermines White's center pawns. Is it worth the bishop pair? Let's check. }
+5. Be2 { A natural developing move planning to meet  5...Bxf3  with  6.Bxf3 }
+5... e6 6. c4 { Kicking the knight on d5. } 6... Nb6 7. O-O Be7 8. h3
+{ Kicking the bishop because if Black plays  8...Bxf3  now then after  9.Bxf3  we have an additional advantage of pressure along the f3-b7 diagonal. }
+8... Bh5 9. Nc3 O-O
+{ 9...Nc6  will again be met by the typical  10.exd6  cxd6  11.d5  which resembles the 8...Nc6 variation. }
+10. Be3 d5
+{ Blacks closes the position, but White's advanced pawns give White a nice advantage after }
+11. c5 Bxf3
+{ Black gets rid of the bishop before White pushes his pawns with g4 and h4. }
+12. gxf3
+{ Once again, this unusual capture steals the show. White plans to chip in f4 to totally dominate the center by strengthening the pawn structure. }
+12... Nc8 13. b4 { The pawns restrict the activity of Black's minor pieces. }
+13... Bh4
+{ Trying to bring the knight to the f5-outpost via  e7  . If  13...Nc6  then  14.b5  Na5  15.f4  followed by Bd3 to give White the upper hand. }
+14. f4 Ne7 15. Bd3 { Controlling the f5-square. } 15... g6 16. b5
+{ And White has a nice advantage as whenever the Black knight lands on f5, he can capture it. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...g6 #1"]
+[Result "*"]
+
+1. e4
+{ The King's Pawn Opening. White's assertive opening move opens lines for the queen and the king's bishop and fights for control of the d5- and f5-squares. This move is popular at all levels of the game and was the favored opening move of world champion Bobby Fischer who called it 'best by test.' Openings with 1.e4 are thought of as more sharp and attacking than those with 1.d4, but this is an extreme generalization. Both players will have many more opportunities to influence the type of position that appears. With a pawn on e4, White's most common plan is to play d4 on the next move, creating a pawn mass in the center. }
+1... Nf6
+{ The Alekhine Defense. The opening is named after Alexander Alekhine, who introduced it in the 1921 Budapest tournament. Four years later, the editors of the fourth edition of Modern Chess Openings  (MCO-4)  wrote: 'Nothing is more indicative of the iconoclastic conceptions of the 'hypermodern school' than the bizarre defense introduced by Alekhine'. Although opposing to all tenets of the classical school, Black allows his king's knight to be driven across the board in the early stages of the game with the expectation of provoking a weakness in White's center pawns. In addition to Alekhine, another early proponent of the defense was Ernst Grünfeld. Alekhine's Defence was more popular in the past. For instance, Fischer used it in several games against Boris Spassky in the 1972 World Chess Championship, and Korchnoi also included the defense in his repertoire, leading to its respectable reputation. Nowadays, Alekhine's defense is not so common at the top level.   De Firmian observes, 'The fashion could quickly change if some champion of the opening takes up the cause, as the results Black has obtained in practice are good. Carlsen does not employ the opening frequently, but he has used it occasionally in competitive games. Most notably, he defeated former world champion Topalov in Linares 2008 using the opening. Carlsen will occasionally play the Alekhine in his online rapid and blitz games. Black tempts White's pawns forward to form a broad pawn center, with plans to undermine and attack the White structure later. And of course, the drawback is that White gains superior control over the center from an early stage and is strategically better from move 2. If he builds up his center without being undermined, then he simply enjoys a pleasant edge. }
+2. e5
+{ White takes full control over the center and the knight is chased upon by our pawns. }
+2... Nd5 { The knight is forced to move for a second time. } 3. d4
+{ Fortifying the center. } 3... d6
+{ So the first break that attacks the central pawn on e5. } 4. Nf3
+{ The Modern Variation. This has been very popular for White as of late. White simply maintains the strong pawn on e5 and continues with development with the intention of capturing on e5 with the knight when Black takes the pawn on e5. }
+4... g6 { The idea is to develop the bishop to g7. } 5. Bc4
+{ The bishop stands tall on c4 and creates a nuisance for the knight on d5. Also, when the knight moves away from d5, the f7-pawn comes under pressure. }
+5... c6 { Holding on to the knight on d5. } 6. exd6
+{ due to the fact that Black has committed with ...c6, he is now forced to take with the queen on d6. }
+6... Qxd6
+{ The only decent recapture, but the drawback is that the queen is not ideally placed and will be under attack soon. }
+7. O-O Bg7 8. h3
+{ Black was threatening to play ...Bg4. Therefore, it was necessary to include h3 before White develops their pieces. }
+8... O-O
+{ Way back in 2013, I had a game against my good friend, Grandmaster Lalith Babu in the Hyderdabad Open. I scored a nice win and this line always brings back good memories. }
+9. Re1
+{ White occupies the open e-file and his plan is to get the knight to e4 and harass the queen on d6. Bb3-c4 is another idea. }
+9... Nd7 10. Bb3
+{ One of the key ideas is to push c4 and shove the knight away from the central square on d5. }
+10... b5 { A standard reaction preventing White from playing c4. } 11. a4
+{ Each move has its purpose. The drawback of ...b5 is that we can exert pressure on the pawn by a4. }
+11... b4 12. a5
+{ A nice subtle move with the intention to push a6 when Black's bishop lands on b7. Next, we will develop our knight to d2. }
+12... N7f6 13. Nbd2
+{ Heading to c4 and eventually to e5. For more details on this variation, please visit the main course or clickhere. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Quickstarter"]
+[Black "Alekhine: 4...g6 #2"]
+[Result "*"]
+
+1. e4
+{ The King's Pawn Opening. White's assertive opening move opens lines for the queen and the king's bishop and fights for control of the d5- and f5-squares. This move is popular at all levels of the game and was the favored opening move of world champion Bobby Fischer who called it 'best by test.' Openings with 1.e4 are thought of as more sharp and attacking than those with 1.d4, but this is an extreme generalization. Both players will have many more opportunities to influence the type of position that appears. With a pawn on e4, White's most common plan is to play d4 on the next move, creating a pawn mass in the center. }
+1... Nf6
+{ The Alekhine Defense. The opening is named after Alexander Alekhine, who introduced it in the 1921 Budapest tournament. Four years later, the editors of the fourth edition of Modern Chess Openings  (MCO-4)  wrote: 'Nothing is more indicative of the iconoclastic conceptions of the 'hypermodern school' than the bizarre defense introduced by Alekhine'. Although opposing to all tenets of the classical school, Black allows his king's knight to be driven across the board in the early stages of the game with the expectation of provoking a weakness in White's center pawns. In addition to Alekhine, another early proponent of the defense was Ernst Grünfeld. Alekhine's Defence was more popular in the past. For instance, Fischer used it in several games against Boris Spassky in the 1972 World Chess Championship, and Korchnoi also included the defense in his repertoire, leading to its respectable reputation. Nowadays, Alekhine's defense is not so common at the top level.   De Firmian observes, 'The fashion could quickly change if some champion of the opening takes up the cause, as the results Black has obtained in practice are good. Carlsen does not employ the opening frequently, but he has used it occasionally in competitive games. Most notably, he defeated former world champion Topalov in Linares 2008 using the opening. Carlsen will occasionally play the Alekhine in his online rapid and blitz games. Black tempts White's pawns forward to form a broad pawn center, with plans to undermine and attack the White structure later. And of course, the drawback is that White gains superior control over the center from an early stage and is strategically better from move 2. If he builds up his center without being undermined, then he simply enjoys a pleasant edge. }
+2. e5
+{ White takes full control over the center and the knight is chased upon by our pawns. }
+2... Nd5 { The knight is forced to move for a second time. } 3. d4
+{ Fortifying the center. } 3... d6
+{ So the first break that attacks the central pawn on e5. } 4. Nf3
+{ The Modern Variation. This has been very popular for White as of late. White simply maintains the strong pawn on e5 and continues with development with the intention of capturing on e5 with the knight when Black takes the pawn on e5. }
+4... g6 { The idea is to develop the bishop to g7. } 5. Bc4
+{ The bishop stands tall on c4 and creates a nuisance for the knight on d5. Also, when the knight moves away from d5, the f7-pawn comes under pressure. }
+5... Nb6 6. Bb3
+{ Now the bishop on b3 has a clear vision and the f7-pawn is clearly targeted. }
+6... Bg7 { The mainline. } 7. Ng5
+{ Immediate action is called for by targeting the f7-pawn before Black is able to complete their development.  7.Qe2  was played in the famous immortal game of Nigel Short-Timman Tilburg 1991. If you have not witnessed the game yet, please check it to see the enthralling beauty of a king march! }
+7... e6
+{ Blocking the key bishop on b3, but now the dark squares have been weakened. }
+8. Qf3 { The queen joins the party. } 8... O-O 9. Qh3
+{ Now the kingside is hard to defend as the combination of the knight on g5 and the queen on h3 is deadly. }
+9... h6 10. Nf3 { Supports the e5-pawn and attacks the h6-pawn. } 10... dxe5
+11. dxe5 c5
+{ Trying to create some counterplay with ...c4, but the kingside is in trouble and White can continue with the powerful attack by }
+12. Bxh6 { Sacrificing the piece but the king is what matters the most! } 12...
+c4 13. Be3
+{ with a very strong attack after Ng5. For more details on this variation, please visit the main course or clickhere. }
+*
+
+[Event "Visual Annotation Test"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "99"]
+[White "Alekhine Defense"]
+[Black "Visual Annotations Test (Arrows, Circles & Numbers)"]
+[Result "*"]
+
+1. e4 Nf6
+{ [%csl Gf6,Ye4][%cnl Ge4:1,Rf6:2] Jugada 1: círculo verde en f6, círculo amarillo en e4, número 1 en e4 y número 2 en f6. }
+2. e5 Nd5
+{ [%cal Ge4e5,Rf6d5][%cnl Bd5:1,Ye5:2] Jugada 2: flecha verde e4-e5, flecha roja f6-d5, número 1 azul en d5 y número 2 amarillo en e5. }
+3. d4 d6
+{ [%cal Gd2d4,Yd7d6][%csl Rd5,Be5][%cnl Gd4:1,Yd6:2] Jugada 3: combinación simultánea de flechas, círculos y números en d4/d6. }
+4. c4 Nb6
+{ [%cal Rc4d5,Bd5b6][%csl Gc4,Yb6][%cnl Rc4:0,Bb6:9] Jugada 4: prueba de dígitos extremos (0 en c4 y 9 en b6) junto con flechas y círculos. }
+5. f4 dxe5 6. fxe5 Nc6
+{ [%cal Gc6d4,Bc6e5,Rd4e5][%csl Gd4,Ye5][%cnl Gd4:1,Ye5:2,Rc6:3] Jugada 6: tres planes numerados (1, 2, 3) con flechas cruzadas en el centro. (6... Bf5 { [%csl Gf5][%cnl Gf5:4] Alternativa sólida desarrollando el alfil antes de Cc6. }) }
+7. Be3 Bf5 8. Nc3 e6 9. Nf3
+{ [%cal Gf1e2,Be1g1,Rd8d7][%csl Ge2,Gg1,Rd7][%cnl Ge2:1,Bg1:2,Yd7:3,Re6:4,Bf5:5] Jugada 9: batería completa de 5 números circulados (1 al 5) con flechas y círculos de desarrollo. }
+*

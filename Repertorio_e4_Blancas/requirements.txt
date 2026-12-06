@@ -1,0 +1,2 @@
+# Dependencias para generar opening_data.js y auditar el proyecto
+python-chess>=1.10.0

@@ -1,0 +1,17 @@
+[Event "Example Game"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "?"]
+[White "Player1"]
+[Black "Player2"]
+[Result "*"]
+1. e4 Nf6
+2. Bd3 e5
+3. Nf3 Nc6
+4. O-O Bc5
+5. Nc3 O-O
+6. Nd5 Nxd5
+7. exd5 Nd4
+8. Nxd4 Bxd4
+9. c3 Bb6
+*

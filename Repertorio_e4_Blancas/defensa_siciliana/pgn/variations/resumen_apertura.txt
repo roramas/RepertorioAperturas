@@ -1,0 +1,25 @@
+[NOMBRE_APERTURA]
+Sicilian Defense
+
+[SUBTITULO]
+Defensa agresiva y dinámica que responde a 1. e4 con 1...c5
+
+[PERSPECTIVA]
+Blancas
+
+[ETIQUETAS]
+1. e4 c5, Asimétrica, Contraataque
+
+[DESCRIPCION]
+La Defensa Siciliana comienza con las jugadas 1. e4 c5, evitando estructuras simétricas y luchando de inmediato por el control de la casilla central d4 desde el flanco de dama.
+
+Ideas principales:
+- Provocación agresiva y juego dinámico desequilibrado desde la primera jugada.
+- Ruptura central temática con ...d6 o ...e6 para cuestionar el centro blanco.
+- Presión constante sobre d4 y e5 combinando el peón de c5 con el desarrollo de piezas.
+
+Estrategias típicas:
+- Contra la Siciliana Abierta (2. Cf3 d6 3. d4 cxd4 4. Cxd4): aprovechar la columna semiabierta c y el contrajuego en el flanco de dama.
+- Contra sistemas Anti-Siciliana (2. c3, 2. Cc3 o 3. Ab5): desarrollar armónicamente y golpear el centro en el momento oportuno.
+
+

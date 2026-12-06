@@ -1,0 +1,1213 @@
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "2"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Nimzowitsch Sicilian: 4...Nxc3"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nf6
+{ The Sicilian Nimzowitsch Variation.It bears some similarity to the Alekhine's Defence by trying to provoke us to play e5 and then undermine the e5 pawn. The question here is of course whether he is able to undermine it effectively or not, otherwise, it simply gives White more space.This move is rarely seen at the elite level but once in a while, even strong players employ it as a surprise weapon and it's quite a popular move in rapid/blitz games. }
+3. e5
+{ Of course! Given a chance, we roar :@@EndBracket@@ After all we are wolves! }
+3... Nd5 4. Nc3 { Challenging the Knight on d5 which is quite active. } 4...
+Nxc3
+{ is an option but in a way doesn't seem to be right as it only helps White to open up the c1 Bishop after dxc3. But in turn we get doubled c-pawns. I don't think the doubled pawns are a hindrance in any way as the d-file is open and it will only benefit us. }
+5. dxc3 Nc6
+{ Grandmaster Adly Ahmed steered into this direction quite a number of times in his rapid/blitz games, OTB chess @@StartBracket@@Over the board@@EndBracket@@ just to be certain :@@EndBracket@@ , as nowadays it's all online. I even faced this against Adly in the World Rapid in 2019. }
+6. Bf4
+{ This move seems to be in the spirit of the position, bolstering the central pawn on e5. }
+6... d5 { Trying to free the position doesn't solve Black's problems. } 7. exd6
+exd6 8. Qd2 { We plan to castle and target the d6 pawn which is quite weak. }
+8... d5 9. O-O-O { Pestering the d-pawn. } 9... Be6 10. Ng5
+{ And Black is clearly worse here as he cannot move the e6 Bishop. } 
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "3"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black " Nimzowitsch Sicilian: 4...e6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nf6
+{ The Sicilian Nimzowitsch Variation.It bears some similarity to Alekhine's Defence by trying to provoke us to play e5 and then undermine it. The question here is that of course if he is able to undermine it effectively or not, otherwise it simply gives White more space. This move is rarely seen at the elite level but once in a while, even strong players employ it as a surprise weapon and quite a popular move in rapid/blitz games. }
+3. e5
+{ Of course! Given a chance, we roar :@@EndBracket@@ After all we are wolves! }
+3... Nd5 4. Nc3 { Challenging the Knight on d5 which is quite active. } 4... e6
+{ Holding the Knight on d5 tight, for the moment. } 5. Ne4
+{ 5.Nxd5  is the mainline but leads to some crazy stuff after  5...exd5  6.d4  Nc6  7.dxc5  Bxc5  8.Qxd5  Qb6  9.Bc4  Bxf2  10.Ke2  . Do we need all these complications when we have a simple solution in hand? I don't think so, hence 5.Ne4! }
+5... Nc6 { This move is too weak, too slow and we can pester the d5 Knight. }
+6. c4 { Hunting down the d5 Knight. } 6... f5
+{ Leads to some forced consequences. } 7. cxd5 fxe4 8. dxc6 exf3
+{ And suddenly all the Knights on the board have disappeared :@@EndBracket@@ }
+9. Qxf3
+{ 9.cxd7  wins a pawn but it helps Black develop his c8 Bishop. So instead of winning a pawn, our main goal is to restrict the c8 Bishop. }
+9... dxc6
+{ And now look at the poor Bishop on c8. On top of that Black's pawn structure is damaged. }
+10. Be2 Qd4 11. Qc3 { With easy play for White. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "4"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "O'Kelly Sicilian: 3...Nf6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 a6
+{ The O'Kelly Variation.Black's idea is to meet  3.d4  with  3...cxd4  4.Nxd4  Nf6  5.Nc3  e5  when 6.Ndb5 is prevented thanks to the pawn on a6, and after  6.Nb3  or  6.Nf3  Black will equalize by playing  6...Bb4  followed by striking in the centre with ...d5.   However, White may avoid this by instead playing  3.c3  or  3.c4  .  The Chuck Norris of Russian team, Mr. Artemiev has played O'Kelly system heavily in his recent online games. When I switch on my online database, I could find more or less 20-30 games of him :@@EndBracket@@ O'Kelly turning into the Chuck Norris variation :@@EndBracket@@ Perhaps who knows :@@EndBracket@@    To know why Artemiev is called the Chuck Norris, you guys will have to watch the press conference of Grischuk after the Russian Team won the World teams 2019. It's right available on Youtube. And yes on the way you can also find these Thug Life compilations of Sasha :@@EndBracket@@ It's damn hilarious :@@EndBracket@@Enough of stories, let's get back to the variation :@@EndBracket@@ }
+3. c3
+{ We are aiming for d4 now, in the style of Alapin. We clearly have a better version of the Alapin as our Knight is on f3 whereas Black has a pawn on the rim of the board that is a6. }
+3... Nf6
+{ This is one option, attacking the e4 pawn, but we advance our pawn. } 4. e5
+{ The standard response, harassing the Knight. } 4... Nd5 5. d4 cxd4 6. Bc4
+{ And this is a significant intermezzo pestering the Knight on d5 and wielding pressure on the c4-f7 diagonal. }
+6... Nb6
+{ 6...e6  is met with  7.Bxd5  exd5  8.Qxd4  and the d5 pawn falls apart. So Black cannot hold the d5 Knight there anymore. }
+7. Bb3 { The pressure on the b3-f7 diagonal is powerful. } 7... dxc3
+{ the problem is the Knight invasion to g5 with } 8. Ng5 e6 9. Qh5
+{ Threatening Qxf7+. } 9... Qe7 10. Nxc3 { and Black is stuck. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "5"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "O'Kelly Sicilian: 3...d5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 a6
+{ The O'Kelly Variation.Black's idea is to meet  3.d4  with  3...cxd4  4.Nxd4  Nf6  5.Nc3  e5  when 6.Ndb5 is prevented thanks to the pawn on a6, and after  6.Nb3  or  6.Nf3  Black will equalize by playing  6...Bb4  followed by striking in the centre with ...d5.   However, White may avoid this by instead playing  3.c3  or  3.c4  .  The Chuck Norris of Russian team, Mr. Artemiev has played O'Kelly system heavily in his recent online games. When I switch on my online database, I could find more or less 20-30 games of him :@@EndBracket@@ O'Kelly turning into the Chuck Norris variation :@@EndBracket@@ Perhaps who knows :@@EndBracket@@    To know why Artemiev is called the Chuck Norris, you guys will have to watch the press conference of Grischuk after the Russian Team won the World teams 2019. It's right available on Youtube. And yes on the way you can also find these Thug Life compilations of Sasha :@@EndBracket@@ It's damn hilarious :@@EndBracket@@Enough of stories, let's get back to the variation :@@EndBracket@@ }
+3. c3
+{ We are aiming for d4 now, in the style of Alapin. We clearly have a better version of the Alapin as our Knight is on f3 whereas Black has a pawn on the rim of the board that is a6. }
+3... d5
+{ This is the main move here, clarifying matters in the centre. However, in turn Black has to bring the Queen out early and Her Majesty is often attacked with tempo. }
+4. exd5 Qxd5 5. d4 { Operating in the centre is always essential in openings! }
+5... Nf6 6. Be3
+{ Threatening to win the pawn on c5, so now Black is forced to release tension in the centre. }
+6... cxd4
+{ 6...e6  doesn't help as we can capture the pawn on c5 by  7.dxc5  Bxc5  8.Qxd5  and Black loses a piece on c5. }
+7. cxd4 { And next Nc3 is on the agenda to stir up the Queen on d5. } 7... Bg4
+{ pins the f3 Knight but we can immediately push the Queen from d5 by } 8. Nc3
+Qd7 9. Be2 e6 10. Qb3 { Followed by Ne5 and Black is in severe trouble. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "6"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Grivas Sicilian "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6
+{ Now we are channelizing our energy to the move 2...Nc6 which is one of the main options nowadays apart from the Najdorf, keeping an eye on the d4 square. It can lead to many systems like the Accelerated Dragon, Kalashnikov or the current World Champion's favourite - the Sveshnikov.But first we will deal with the Grivas Sicilian which was fashionable at some point. }
+3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 Qb6
+{ This is known as the Grivas Sicilian, pioneered by the Greek chess Grandmaster, FIDE Senior Trainer, International Arbiter, and International Organizer - nothing more to add :@@EndBracket@@ -Efstratios Grivas.The point is simply to kick the Knight from the central square on d4 and the drawback is that after the Knight retreats, our c1 Bishop will develop to e3 with tempo attacking the Queen. }
+5. Nb3 { The mainline, securing the Knight. Next on the agenda is Be3. } 5...
+Nf6 { It looks logical to attack the e4 pawn. } 6. Nc3 e6
+{ Preparing ...Bb4 to pin the c3 Knight and to increase the pressure on our e4 pawn. }
+7. a3
+{ It looks ideal to stop the ...Bb4 pin altogether and next we will develop with Be3. }
+7... a6 { This is dubious as it allows the super cool } 8. Bf4
+{ This key idea restricts Black from stabilizing with either ...Qc7 or ...d6. At the same time we are threatening e5 right now. }
+8... e5 9. Be3 Qc7 10. g4
+{ And there is a huge weakness on the d5 square. Black is clearly worse. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "7"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Kalashnikov Sicilian: 5...a6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 e5
+{ The Kalashnikov Variation is a close relative of the Sveshnikov Variation and is sometimes known as the Neo-Sveshnikov.The move  4...e5  has had a long history; Louis-Charles Mahé de La Bourdonnais used it in his matches against Alexander McDonnell in 1834, and it was also popular for a short time in the 1940s. These earlier games focused on the Löwenthal Variation @@StartBracket@@ similar to the Kalashnikov but the reply to @@StartFEN@@r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 1@@EndFEN@@  5.Nb5  is  5...a6  @@EndBracket@@ with @@StartFEN@@r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4@@EndFEN@@  4...e5  5.Nb5  a6  6.Nd6+  Bxd6  7.Qxd6  Qf6  , where Black gives up the two bishops to achieve a lead in development. The move fell out of use, however, once it was determined that White kept the advantage in these lines.Another fifth move alternative for Black is @@StartFEN@@r1bqkbnr/pp1p1ppp/2n5/1N2p3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 1 5@@EndFEN@@  5...Nf6  , which can transpose into the Sveshnikov Variation after  6.N1c3   Only in the late 1980s did Black players revive @@StartFEN@@r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4@@EndFEN@@  4...e5  to meet  5.Nb5  with  5...d6  , this is the Kalashnikov Variation. The ideas in this line are similar to those in the Sveshnikov - Black accepts a backward pawn on  d6  and weakens the d5-square but gains time by chasing the knight. The difference between the two variations is that Black has not developed the knight to  f6  and White has not brought the knight  to c3, so both players have extra options. Black may forego ...Nf6 in favour of ... Ne7, e.g. after  @@StartFEN@@r1bqkbnr/pp3ppp/2np4/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6@@EndFEN@@  6.N1c3  a6  7.Na3  b5  8.Nd5  Nge7  ,  which avoids White's plan of Bg5 and Bxf6 to inflict doubled f-pawns on Black. Or, Black can delay bringing out the knight in favor of playing ...Be7-g5 or a quick ...f5.  On the other hand, White has the option of @@StartFEN@@r1bqkbnr/pp3ppp/2np4/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6@@EndFEN@@  6.c4  ,  the Maróczy Bind, which solidifies control of d5 and clamps down on ...b5, but leaves the d4-square slightly weak.So there are many plus points and minus points which is always the case. And in modern days, elite Grandmasters like Teimour Radjabov and World Champion Magnus Carlsen have employed Kalashnikov from time to time making the opening popular and playable. }
+5. Nb5
+{ The Knight bats for the d6 square, exploiting the e5 advance from Black. }
+5... a6 { 5...Nf6  6.N1c3  just transposes to Sveshnikov after  6...d6  . } 6.
+Nd6+ { If you give me a chance, I will invade says the Knight :@@EndBracket@@ }
+6... Bxd6 7. Qxd6
+{ So White has obtained the Bishop pair and as well sealed his Queen on d6, restricting Black's development. Moreover, the d5 square is still vulnerable, so Black has to react quickly by pushing the d6 Queen away. }
+7... Qe7
+{ This is one of the ways to challenge the Queen on d6 but we can just go back all the way to d1. }
+8. Qd1
+{ There is nothing wrong with entering the endgame with  8.Qxe7  ,  which also gives a slight edge to the White pieces, thanks to the Bishop pair. However, maintaining the Queens is even more effective as whenever the Black Knight develops to f6, we can pin it with Bg5 utilizing the drawback of Black's Queen on e7. }
+8... Nf6 9. Nc3
+{ Supporting the pawn on e4 first and next, of course, Bg5 is on the cards. }
+9... d6 10. Bg5
+{ And next Nd5 is incoming. Black is in trouble here and he is forced to concede his last Bishop. You can find this variation analyzed in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "8"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black " Kalashnikov Sicilian: 5...d6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 e5
+{ The Kalashnikov Variation is a close relative of the Sveshnikov Variation and is sometimes known as the Neo-Sveshnikov.The move  4...e5  has had a long history; Louis-Charles Mahé de La Bourdonnais used it in his matches against Alexander McDonnell in 1834, and it was also popular for a short time in the 1940s. These earlier games focused on the Löwenthal Variation @@StartBracket@@ similar to the Kalashnikov but the reply to @@StartFEN@@r1bqkbnr/pp1p1ppp/2n5/4p3/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 1@@EndFEN@@  5.Nb5  is  5...a6  @@EndBracket@@ with @@StartFEN@@r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4@@EndFEN@@  4...e5  5.Nb5  a6  6.Nd6+  Bxd6  7.Qxd6  Qf6  , where Black gives up the two bishops to achieve a lead in development. The move fell out of use, however, once it was determined that White kept the advantage in these lines.Another fifth move alternative for Black is @@StartFEN@@r1bqkbnr/pp1p1ppp/2n5/1N2p3/4P3/8/PPP2PPP/RNBQKB1R b KQkq - 1 5@@EndFEN@@  5...Nf6  , which can transpose into the Sveshnikov Variation after  6.N1c3   Only in the late 1980s did Black players revive @@StartFEN@@r1bqkbnr/pp1ppppp/2n5/8/3NP3/8/PPP2PPP/RNBQKB1R b KQkq - 0 4@@EndFEN@@  4...e5  to meet  5.Nb5  with  5...d6  , this is the Kalashnikov Variation. The ideas in this line are similar to those in the Sveshnikov - Black accepts a backward pawn on  d6  and weakens the d5-square but gains time by chasing the knight. The difference between the two variations is that Black has not developed the knight to  f6  and White has not brought the knight  to c3, so both players have extra options. Black may forego ...Nf6 in favour of ... Ne7, e.g. after  @@StartFEN@@r1bqkbnr/pp3ppp/2np4/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6@@EndFEN@@  6.N1c3  a6  7.Na3  b5  8.Nd5  Nge7  ,  which avoids White's plan of Bg5 and Bxf6 to inflict doubled f-pawns on Black. Or, Black can delay bringing out the knight in favor of playing ...Be7-g5 or a quick ...f5.  On the other hand, White has the option of @@StartFEN@@r1bqkbnr/pp3ppp/2np4/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6@@EndFEN@@  6.c4  ,  the Maróczy Bind, which solidifies control of d5 and clamps down on ...b5, but leaves the d4-square slightly weak.So there are many plus points and minus points which is always the case. And in modern days, elite Grandmasters like Teimour Radjabov and World Champion Magnus Carlsen have employed Kalashnikov from time to time making the opening popular and playable. }
+5. Nb5
+{ The Knight bats for the d6 square, exploiting the e5 advance from Black. }
+5... d6
+{ The only sensible move to prevent Nd6+. Next Black will kick the b5 Knight by ...a6.The drawback of this whole system is that the d5 square is punctured and White can simply take control over the central square d5. }
+6. c4
+{ This is the main difference with the Sveshnikov where the Knight is already placed on c3. With 6. c4 White creates a Maróczy Bind and simply takes more control over the d5 square. }
+6... Be7 { The mainline of the Kalashnikov. } 7. N1c3
+{ Threatening Nd5 and the two Knights will dominate. } 7... a6
+{ Kicking the Knight before it gets too late. :@@EndBracket@@ } 8. Na3 Be6 9.
+Nc2 Rc8
+{ If Black tries to attack the c4 pawn without proper development of his Kingside pieces, then it only backfires him like in the game of Nihal-Cori, 2019 World Cup. }
+10. Be2 Na5 11. b3 b5
+{ This was the idea behind the early ...Rc8, but as I mentioned without proper development of his g8 Knight it is going to backfire badly after }
+12. Nd5 { Nicking into Black's camp. } 12... bxc4 13. b4 Nc6 14. O-O
+{ White is simply dominating with his development advantage and his star Knight on d5. And moreover, the c4 pawn is hanging as well. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "9"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Sveshnikov Sicilian: 8...Ne7 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 Nf6 5. Nc3 { The starting position. } 5... e5
+{ The Sveshnikov Variation was pioneered by Evgeny Sveshnikov and Gennadi Timoshchenko in the 1970s. Before their efforts, the variation was called the Lasker–Pelikan Variation. Emanuel Lasker played it once in his world championship match against Carl Schlechter, and Jorge Pelikan played it a few times in the 1950s, but Sveshnikov's treatment of the variation was the key to its revitalization.The move 5...e5 seems anti-positional as it leaves Black with a backward d pawn and a weakness on d5. Also, Black has to accept doubled f-pawns in the mainline of the opening. However, in return, Black gets a foothold in the centre and gains time on White's knight, which has been driven to the edge of the board on a3.Today, this variation is extremely popular among grandmasters and amateurs alike. Top players who have used this variation include Magnus Carlsen, Vladimir Kramnik, Veselin Topalov, Teimour Radjabov, Boris Gelfand, Michael Adams and Alexander Khalifman, among many others.And the Sveshnikov Variation became even more popular after Magnus Carlsen employed it in his World Championship Match against Caruana. }
+6. Ndb5 { The theoretically critical move, threatening Nd6+. } 6... d6
+{ The main continuation, preventing the Nd6 invasion. Next Black will play ...a6 and kick the Knight to the rim of the board. }
+7. Nd5
+{ 7.Bg5  is the old mainline with tons of games and complicated theoretical battles.Recently this idea of 7.Nd5 became insanely popular thanks to Vladimir Kramnik, who was one of the few elite players to initiate this tabiya in modern times. He is indeed the trend setter when it comes to opening ideas. }
+7... Nxd5 { Forced, otherwise White was going to play Nc7+. } 8. exd5
+{ And here there are two main Knight retreats  8...Ne7  and  8...Nb8  .  The former is more concrete and leads to a narrow path where several only moves are required from Black to survive White's initiative. And the latter, with 8... Nb8, is more logical to develop the Knight to d7 in the future and is more solid. }
+8... Ne7
+{ Black with this option wants to get the Knight immediately to the Kingside, either to f5 or g6. }
+9. c4
+{ The critical move, strengthening the pawn on d5 and paving way for the Queen on d1 to a4 to create a stir before Black consolidates. }
+9... Ng6
+{ Black's intention is to play Be7, castle and follow up with the pawn roll with ...f5. The direct  9...a6  fails to the standard  10.Qa4  and Black cannot interpose with  10...Bd7  due to  11.Nxd6  mate. }
+10. Qa4
+{ With discovery threats floating in the air. Also, White's main idea to maneuver the Queen to a3 or b4 to target the d6 pawn is on the cards. }
+10... Bd7 { The only move, blocking the a4-e8 diagonal. } 11. Qb4
+{ Exerting pressure on the d6 pawn. } 11... Bf5 12. h4
+{ Threatening h5 to corner the Knight on g6. Black has various ways of reacting and they will be analyzed in turn in the corresponding set of trainables in the Sveshnikov chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "10"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Sveshnikov Sicilian: 8...Nb8"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 Nf6 5. Nc3 { The starting position. } 5... e5
+{ The Sveshnikov Variation was pioneered by Evgeny Sveshnikov and Gennadi Timoshchenko in the 1970s. Before their efforts, the variation was called the Lasker–Pelikan Variation. Emanuel Lasker played it once in his world championship match against Carl Schlechter, and Jorge Pelikan played it a few times in the 1950s, but Sveshnikov's treatment of the variation was the key to its revitalization.The move 5...e5 seems anti-positional as it leaves Black with a backward d pawn and a weakness on d5. Also, Black has to accept doubled f-pawns in the mainline of the opening. However, in return, Black gets a foothold in the centre and gains time on White's knight, which has been driven to the edge of the board on a3.Today, this variation is extremely popular among grandmasters and amateurs alike. Top players who have used this variation include Magnus Carlsen, Vladimir Kramnik, Veselin Topalov, Teimour Radjabov, Boris Gelfand, Michael Adams and Alexander Khalifman, among many others.And the Sveshnikov Variation became even more popular after Magnus Carlsen employed it in his World Championship Match against Caruana. }
+6. Ndb5 { The theoretically critical move, threatening Nd6+. } 6... d6
+{ The main continuation, preventing the Nd6 invasion. Next Black will play ...a6 and kick the Knight to the rim of the board. }
+7. Nd5
+{ 7.Bg5  is the old mainline with tons of games and complicated theoretical battles.Recently this idea of 7.Nd5 became insanely popular thanks to Vladimir Kramnik, who was one of the few elite players to initiate this tabiya in modern times. He is indeed the trend setter when it comes to opening ideas. }
+7... Nxd5 { Forced, otherwise White was going to play Nc7+. } 8. exd5
+{ And here there are two main Knight retreats  8...Ne7  and  8...Nb8  .  The former is more concrete and leads to a narrow path where several only moves are required from Black to survive White's initiative. And the latter, with 8... Nb8, is more logical to develop the Knight to d7 in the future and is more solid. }
+8... Nb8
+{ The more solid response with the plan of rerouting the Knight to d7. } 9. c4
+{ Reviving the old plan.   9.a4  is more popular and heavily played in the top-level games, with the point being to reroute the b5-Knight via a3-c4 when attacked. There are tons of games with heavy theoretical battles.   Apart from 9.a4 there is also this interesting one-game idea of Wesley with  9.Qf3  ,  with the idea of Qa3, which he played against Magnus online in 2020 and of course Black found the right way to deal with it later.   The text move  9.c4  is also logical to expand and strengthen the d5 pawn, and also now he can retreat with his Knight to c3.   In addition, this direction was employed by Grandmaster Vachier-Lagrave in his recent game against Giri at Candidates. So let's go with the recent trend :@@EndBracket@@ }
+9... a6
+{ Black can kick the Knight immediately, but the drawback is that after  10.Qa4  Black is not in time to castle. Actually Black can fall into this trap :@@EndBracket@@ }
+10. Qa4 { Exploiting the King's position. } 10... Nd7
+{ 10...Bd7  is met by  11.Qa3  targetting the d6 pawn and Black is forced to concede the Bishop by  11...Bxb5  which is not a good sign, and after  12.cxb5  White maintains a nice advantage. }
+11. c5
+{ Time to strike before Black stabilizes and completes castling after ...Be7. }
+11... dxc5
+{ One might wonder what happens if  11...Nxc5  .  Then comes the double-check with  12.Nc7  Ke7  and  13.Qh4  is the key, after which White wins the Rook on a8. }
+12. d6 { The Knight is going to land on c7. } 12... axb5 13. Qxa8 Bxd6 14. Bxb5
+{ And White is slightly better as Black has to prove his compensation for the exchange loss. He definitely has some, but the question is: is it enough? }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "11"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Four Knights Sicilian"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3
+{ 5.e5  is a huge blunder as it loses the pawn to  5...Qa5+  So we ought to play 5.Nc3 supporting the pawn on e4 and of course, we are going to foray the e pawn to e5 next. }
+5... Nc6
+{ The Four Knights Variation is mainly used as a way of getting into the mainline Sveshnikov Variation, reached after  6.Ndb5  d6  7.Bf4  e5  8.Bg5  a6  9.Na3  b5   or  6.Bf4  d6  7.Ndb5  e5  8.Bg5  a6  9.Na3  b5  .   The point of this move order is to avoid lines such as the Rossolimo Variation: @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  Nc6  3.Bb5   or @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  Nc6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  e5  6.Ndb5  d6  7.Nd5  ,  which are possible in the standard Sveshnikov move order.   On the other hand, in the Four Knights move order, White acquires the extra option of @@StartFEN@@r1bqkb1r/pp1p1ppp/2n1pn2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6@@EndFEN@@  6.Nxc6  bxc6  7.e5  Nd5  8.Ne4  ,  so White is not obliged to enter the Sveshnikov. And this system was out of fashion until recently Anish Giri, the god of theory employed it in his game against Caruana in Candidates 2021 scoring a thumping victory with the Black pieces. Now the system has caught fire and seen quite often at the top level. }
+6. Nxc6
+{ The acid test for Black. White has tried many ways to deviate from the main theory with  6.a3  preventing Black's  6...Bb4  or  6.Qd3  ,  but Black has neutralized all these attempts. I tried really hard to make these options work but it was in vain. Hence I decided to stick with the principled main option, even though there is heavy theory here. The point of exchanging the Knight on c6 is that we foray our e-pawn to e5 to gain space and restrict the Black pieces. }
+6... bxc6 { The main move. } 7. e5 { Gaining space. } 7... Nd5 8. Ne4
+{ The Knight on e4 keeps an eye on the d6 square and is clearly dominating here. One of the ideas is to play c4 next in order to kick the d5 Knight. Here there are tons of options for Black. In the relevant chapter we'll check them one by one. }
+8... Ba6 { Looks timid and is punished by a single straight-forward line... }
+9. c4 { 9.Bxa6  Qa5+  was Black's point. } 9... Bb4+ 10. Bd2 Qh4
+{ All of this was forced. Now there comes a bolt from the blue! } 11. g4
+{ Swashbuckling!! What a move, barricading Black's active Queen. } 11... Ne3
+12. Qc1 { The calm and cool 12. Qc1 does its job. } 12... Bxd2+
+{ 12...Qxg4  13.Bxb4  Qxe4  14.Qxe3  Qxh1  15.O-O-O  is game over as Black's King is stuck and his Queen too in the opponent's territory. }
+13. Qxd2 Nxg4 14. Qb4
+{ Penetrating into Black's camp and next the Knight on e4 is going to steal the thunder with the Nd6+ invasion. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "12"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Paulsen Siiclian: 5...Nf6, 6...d6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6
+{ To some, this is called the Paulsen variation, after the 19th-century master Louis Paulsen. To others, it is the Kan variation, named after the Soviet theoretician Ilya Kan. By playing 4... a6, Black prevents Nb5 and prepares an eventual ...b5 advance followed by...Bb7. On the other hand, Black only wastes some time in moving his pawns rather than his pieces and as well the move ...a6 is not focused towards the centre. So in this regard, it gives free play to White who has many flexible options to gain space and be ambitious. }
+5. Bd3
+{ 5.c4  and  5.Nc3  are the other two options here. With the text move 5. Bd3 White overprotects the pawn on e4 and aims for a quick castle. Black has a hell of a lot of options here and they will all be examined in the relevant chapter. In this Quickstarter, we will take a look at a couple of natural options for Black. }
+5... Nf6 6. O-O
+{ Obviously we cannot play the immediate  6.e5  due to  6...Qa5+  and we lose the e5 pawn. After the text move of 6. O-O we are heading towards the e5 push next. }
+6... d6
+{ This prevents the e5 thrust from White. Black now enters some kind of Hedgehog position. }
+7. c4 { The standard idea of creating a formidable bind. } 7... g6
+{ Black plans to fianchetto his Bishop but the drawback is that it weakens the d6 pawn. }
+8. Nc3 Bg7 9. Be2 { Keeping the d-file open to corner the d6 pawn. } 9... O-O
+10. Nb3 { Now all eyes are on the d6 pawn. } 10... Nc6 11. Bf4
+{ Provoking e5 after which we can retract the Bishop and Black will have to suffer for a long time with the weak d5 square. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "13"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Paulsen Sicilian: 5...Nf6, 6...Qc7"]
+[Result "*"]
+
+{  } 1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6
+{ To some, this is called the Paulsen variation, after the 19th-century master Louis Paulsen. To others, it is the Kan variation, named after the Soviet theoretician Ilya Kan. By playing 4... a6, Black prevents Nb5 and prepares an eventual ...b5 advance followed by...Bb7. On the other hand, Black only wastes some time in moving his pawns rather than his pieces and as well the move ...a6 is not focused towards the centre. So in this regard, it gives free play to White who has many flexible options to gain space and be ambitious. }
+5. Bd3
+{ 5.c4   and  5.Nc3  are the other two options here. With the text move 5. Bd3 White overprotects the pawn on e4 and aims for a quick castle. Black has a hell of a lot of options here. }
+5... Nf6 6. O-O
+{ Obviously we cannot play the immediate  6.e5  due to  6...Qa5+  and we lose the e5 pawn. After the text move of 6. O-O we are heading towards the e5 push next. }
+6... Qc7
+{ The mainline of the 5...Nf6 system. Black obviously prevents the e5 thrust. }
+7. Qe2 { Trying hard for the e5 advance. } 7... d6
+{ The only sensible move, stopping e5 at any cost. Allowing it is so dangerous as we will see in the lines in the Paulsen chapter. }
+8. f4
+{ 8.c4  g6  is a slight issue for White, and let's say after  9.Nc3  Bg7  10.Be3  O-O  11.Rfd1  Nbd7  12.Rac1  b6  Black is more or less in the game. The direct 8. f4 is more to the point, going for the kill immediately before Black stabilizes with his ideal setup. }
+8... g6
+{ This is why we rushed with f4 as now we can punish this ...g6 move by striking in the centre after developing our Knight to c3. }
+9. Nc3
+{ On the direct  9.e5  there is  9...Nd5  , hence we place our Knight on c3 to prevent ...Nd5 jumps from Black after we play e5. }
+9... Bg7 10. e5 { Now it is time for the decisive breakthrough. } 10... dxe5
+11. Ndb5
+{ This resource often occurs in Sicilians when Black's pawn is on b5, but here it does not make a big deal as White anyway jumps to disrupt Black's harmony. }
+11... axb5 12. Nxb5 Qe7 13. fxe5
+{ And Black cannot move his f6 Knight due to Nd6+. White retains an advantage. This variation is analyzed in greater detail in the relevant chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "14"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Paulsen Sicilian: 5...Bc5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 a6
+{ To some, this is called the Paulsen variation, after the 19th-century master Louis Paulsen. To others, it is the Kan variation, named after the Soviet theoretician Ilya Kan. By playing 4... a6, Black prevents Nb5 and prepares an eventual ...b5 advance followed by...Bb7. On the other hand, Black only wastes some time in moving his pawns rather than his pieces and as well the move ...a6 is not focused towards the centre. So in this regard, it gives free play to White who has many flexible options to gain space and be ambitious. }
+5. Bd3
+{ 5.c4   and  5.Nc3  are the other two options here. With the text move 5. Bd3 White overprotects the pawn on e4 and aims for a quick castle. Black has a hell of a lot of options here. }
+5... Bc5
+{ Making use of the fact that the d3 Bishop is hindering the Queen on d1 to support the d4 Knight but White can retreat his Knight with tempo with }
+6. Nb3
+{ And Black has two ways to retreat the Bishop - either to a7 or to e7. } 6...
+Be7 7. Qg4
+{ Springing in to attack the vulnerable spot on g7. Since the Bishop is no longer on f8 and the Knight on g8 is not developed on f6, White seizes this opportunity to disrupt the harmony in Black's camp. }
+7... g6
+{ The main move, securing the pawn on g7 by pushing it. The drawback is that it creates weaknesses around the King. }
+8. Qe2 d6
+{ Instead of placing the Knight on c6 immediately, Black keeps another option to develop his Knight via d7. }
+9. Nc3 Nd7 { 9...b5  is met by  10.a4  b4  11.Na2  . } 10. Bd2
+{ Long castle is coming next. } 10... Qc7
+{ This has been played in some games. } 11. O-O-O { Following our plans. }
+11... b5 12. a3
+{ And White is well-coordinated. Black has no more counterplay either since the ...b4 advance has been stopped. The ball is in Black's court and he is suffering here to stabilize his position. This position is analyzed in greater detail in the relevant chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "15"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Taimanov Sicilian: 5...d6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6
+{ The Taimanov Variation can be reached through @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...e6  3.d4  cxd4  4.Nxd4  Nc6   or @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...Nc6  3.d4  cxd4  4.Nxd4  e6  This line of the Sicilian has been named after the Soviet Grandmaster Mark Taimanov, who has played hundreds of games and developed many of the systems.Black’s pawn formation is flexible and play can sometimes transpose into the Scheveningen if Black plays an early ...d7-d6. However, Black often keeps a Taimanov flavor by leaving the d-pawn at home so that the f8-bishop may be actively developed along the f8-a3 diagonal. Black sometimes develops the other bishop to b7 after an introductory ...a7-a6 and ...b7-b5. }
+5. Nc3
+{ White develops in a normal fashion. Another major possibility for White here is  5.Nb5  which leads to the famous Kasparov Gambit after  5...d6  6.c4  Nf6  7.N1c3  a6  8.Na3  d5!?  9.exd5  exd5  10.cxd5  Nb4  11.Be2  Nfxd5  12.O-O  Be6  13.Qa4+  b5  and so on...  --- This was the renowned line which Kasparov used against Karpov in the World Championship match. And here, after the normal 5.Nc3, Black has some options. }
+5... d6 { Trying to steer the game into Scheveningen territory. } 6. g4
+{ We pounce immediately with the g-pawn, as whenever Black develops his Knight to f6, he will be kicked by the g5 push. }
+6... h6 { Stops White's roll with g5 for the moment. } 7. h4
+{ Well if you stop, I make it happen. :@@EndBracket@@ And once again the idea of the g5 push is in near sight. }
+7... Be7
+{ 7...Nf6  is the mainline and it transposes to the Main Scheveningen after @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  d6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  e6  6.g4  h6  7.h4  Nc6  which we will discuss in the chapter on the Keres Attack. }
+8. Be3 Nf6
+{ 8...Bxh4  is met by a stunning  10.Rxh4  Qxh4  and  11.Ncb5  attacking the d6 pawn and threatening Nc7+ as well. Black is dead lost there. }
+9. Nxc6
+{ One of the standard concrete ideas to go for an immediate long castle after Qf3, as our Kingside pawns are already advanced and lethal. The direct  9.Qf3  would be answered by  9...Ne5  .  Hence we grab the piece on c6 and continue with our plans. }
+9... bxc6 10. Qf3
+{ The queen is perfect here, not only because it holds the g4 pawn but also because it strengthens the threat of g5 since the h1 rook is protected now. This is the basic setup resulting from this variation and it will be analyzed in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "16"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Taimanov Sicilian: 5...a6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6
+{ The Taimanov Variation can be reached through @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...e6  3.d4  cxd4  4.Nxd4  Nc6   or @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...Nc6  3.d4  cxd4  4.Nxd4  e6  This line of the Sicilian has been named after the Soviet Grandmaster Mark Taimanov, who has played hundreds of games and developed many of the systems.Black’s pawn formation is flexible and play can sometimes transpose into the Scheveningen if Black plays an early ...d7-d6. However, Black often keeps a Taimanov flavor by leaving the d-pawn at home so that the f8-bishop may be actively developed along the f8-a3 diagonal. Black sometimes develops the other bishop to b7 after an introductory ...a7-a6 and ...b7-b5. }
+5. Nc3
+{ White develops in a normal fashion. Another major possibility for White here is  5.Nb5  which leads to the famous Kasparov Gambit after  5...d6  6.c4  Nf6  7.N1c3  a6  8.Na3  d5!?  9.exd5  exd5  10.cxd5  Nb4  11.Be2  Nfxd5  12.O-O  Be6  13.Qa4+  b5  and so on...  --- This was the renowned line which Kasparov used against Karpov in the World Championship match. And here, after the normal 5.Nc3, Black has some options. }
+5... a6
+{ This is one more sub-system in this position apart from 5...d6 and the main move 5...Qc7. Black is trying to remain flexible, preventing Nb5 jumps at the same time. }
+6. Bf4
+{ I probed into this rare move and I relished it so much. First of all it is unexplored and secondly it makes sense as we now prevent  6...Nf6  due to  7.e5  .  The Bishop controls the dark squares and helps in foraying the e pawn to e5.   6.Nxc6  is the main move and after  6...bxc6  7.Bd3  d5  there are heaps of long theory. }
+6... d6
+{ The logical reply, controlling the e5 square in order to develop the Knight to f6, but now the d6 pawn comes under the wrath of the f4 Bishop. }
+7. Bg3
+{ One of the threats of Black was to take on d4 followed by the ...e5 fork, so White secures his Bishop on g3. And here there are a couple of options for Black. }
+7... Nf6 8. Nxc6 bxc6 9. e5
+{ Now you can see the effect of having the Bishop on the g3-b8 diagonal. We cruise through the centre and damage Black's pawn structure as well. }
+9... Nd5 10. exd6 Bxd6 11. Qf3
+{ One of the ideas is castling long and Black's pawn structure is hippy-dippy. This is the basic setup we are aiming for against this move order. The lines are given in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "17"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Taimanov Sicilian: 5...Qc7"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 e6 3. d4 cxd4 4. Nxd4 Nc6
+{ The Taimanov Variation can be reached through @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...e6  3.d4  cxd4  4.Nxd4  Nc6   or @@StartFEN@@rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2@@EndFEN@@  2...Nc6  3.d4  cxd4  4.Nxd4  e6  This line of the Sicilian has been named after the Soviet Grandmaster Mark Taimanov, who has played hundreds of games and developed many of the systems.Black’s pawn formation is flexible and play can sometimes transpose into the Scheveningen if Black plays an early ...d7-d6. However, Black often keeps a Taimanov flavor by leaving the d-pawn at home so that the f8-bishop may be actively developed along the f8-a3 diagonal. Black sometimes develops the other bishop to b7 after an introductory ...a7-a6 and ...b7-b5. }
+5. Nc3
+{ White develops in a normal fashion. Another major possibility for White here is  5.Nb5  which leads to the famous Kasparov Gambit after  5...d6  6.c4  Nf6  7.N1c3  a6  8.Na3  d5!?  9.exd5  exd5  10.cxd5  Nb4  11.Be2  Nfxd5  12.O-O  Be6  13.Qa4+  b5  and so on...  --- This was the renowned line which Kasparov used against Karpov in the World Championship match. And here, after the normal 5.Nc3, Black has some options. }
+5... Qc7
+{ The starting position of the Taimanov variation. Black places the Queen on the semi-open c-file. The Queen is also a good guardian of the e5-square in the Taimanov Sicilian, preventing an early e4-e5 by White in some cases! But there is a problem when playing this variation, and one that will scare many beginners: the Black King stays in the centre for a long time. }
+6. Be3
+{ With this move White aims for a quick long castle with either Qd2 or Qf3. }
+6... Nf6
+{ A logical developing move, but the drawback is that White can already operate in the centre with f4. When Blacks chip in with ...Bb4, it is already too late. }
+7. f4 { Preparing e5 of course. } 7... d6
+{ This stops the e5 advance, but the Bishop gets locked in on f8 and White is on a rampage with a strong attack. }
+8. Qf3 { The ideal square for the Queen, preparing long castle and g4. } 8...
+a6 { Keeps an eye on the b5 square. } 9. O-O-O Bd7
+{ This is too slow. We can now start the music on the Kingside. } 10. g4
+{ Garry four is as always ferocious. When the g pawn rides, it feels like the Ghost Rider riding. :@@EndBracket@@Bitten by too many superhero references. :@@EndBracket@@ Lol }
+10... Nxd4 11. Rxd4
+{ This is the best way to recapture. If  11.Bxd4  then  11...e5  may give Black some hope. }
+11... e5 12. Rc4
+{ This is the point of recapturing with the rook. In fact, I had a game here with the White pieces at Grenke 2019. }
+12... Bxg4 13. Qg3
+{ Black is busted here. If  13...Qb8  then  14.Nd5  is crushing Black. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "18"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Rauzer Sicilian: 6...e6, 7...a6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6
+{ This variation can arise from two different move orders:   @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  d6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  Nc6  ,  or  @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  Nc6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  .  It is known as the Classical Sicilian.   As the name suggests, Black wants to develop the minor pieces in classical fashion maintaining the flexibility of his pawn moves @@StartBracket@@ ...e6, ...e5 or ...g6@@EndBracket@@ depending upon the situation.   For example if  6.f3  here Black can go for  6...e5   and if  6.Be2  he can opt for  6...g6  . }
+6. Bg5
+{ The Richter–Rauzer Attack. The move 6. Bg5 was Kurt Richter's invention, threatening to double Black's pawns after Bxf6. After 6... e6, Vsevolod Rauzer introduced the modern plan of Qd2 and O-O-O in the 1930s. This is White’s most dangerous option against the Classical Sicilian, wielding pressure on the f6 Knight. }
+6... e6
+{ The main move with the intention to unpin the Knight on f6 with ...Be7. The immediate  7.Bxf6  will be met with  7...Qxf6  . }
+7. Qd3
+{ The modern way of reacting to this mainline of 6...e6. The Queen on d3 after long castle can head to g3, that is the point of placing it here.   Apart from 7. Qd3,  7.Qd2  is, of course, the main line.   and there is also this interesting sideline  7.Bb5  which I myself played a couple of times against strong Grandmasters like Gelfand and Sam Shankland. In Shankland's course, he found some nice ideas for Black to neutralize this move. So let's focus on the unexplored and fresh option 7. Qd3. }
+7... a6
+{ If Black plays the same way as against 7. Qd2, he gets into trouble. } 8.
+Nxc6
+{ Now we can already take on c6 and follow it with long castle and Qg3, which is the difference between having the Queen on d2 and on d3. }
+8... bxc6 9. O-O-O
+{ Next Qg3 is on the cards and Black has problems with his coordination. There will be tremendous pressure on the d-file when the Queen scoots over. }
+9... Be7 10. Qg3 { With the threat of e5. } 10... e5
+{ Otherwise White would punch with e5. So it is a necessity to stop it. } 11.
+Be2
+{ A simple developing move. Next White is going to double his Rooks on the d-file. }
+11... Rb8 { 11...O-O  12.f4  is dangerous for Black. } 12. Rd3
+{ And the other Rook is arriving to d1 with the intention of Bxf6 next so that Black cannot recapture with the Bishop back due to the wuss on d6. }
+12... Be6 13. Rhd1 { Bxf6 next is incoming. White has a sound advantage. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "19"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Rauzer Sicilian: 6...e6, 7...Be7"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6
+{ This variation can arise from two different move orders: @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  d6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  Nc6  ,   or @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  Nc6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  .  Known as the Classical Sicilian.   As the name suggests, Black wants to develop the minor pieces in classical fashion maintaining the flexibility of his pawn moves @@StartBracket@@ e6, e5 or ...g6@@EndBracket@@ depending upon the situation.   For e.g. if  6.f3  here Black can go for  6...e5   and if  6.Be2  he can opt for  6...g6 }
+6. Bg5
+{ Richter–Rauzer Attack. The move 6. Bg5 was Kurt Richter's invention, threatening to double Black's pawns after Bxf6.   After  6...e6  ,  Vsevolod Rauzer introduced the modern plan of Qd2 and O-O-O in the 1930s. This is White’s most dangerous option against the Classical Sicilian wielding pressure on the f6 Knight. }
+6... e6
+{ The main move with the intention to unpin the Knight on f6 by ...Be7.  7.Bxf6  will be met with  7...Qxf6 }
+7. Qd3
+{ The modern way of reacting to this mainline of 6...e6. The Queen on d3 after long castle can head to g3, that is the point of placing it here.   Apart from 7. Qd3,  7.Qd2  is, of course, the main line.   and there is also this interesting sideline  7.Bb5  which I myself played a couple of times against strong Grandmasters like Gelfand and Sam Shankland. In Shankland's course, he found some nice ideas for Black to neutralize this move. So let's focus on the unexplored and fresh option 7. Qd3. }
+7... Be7 { The main move recommended by Sam Shankland in his course. } 8. O-O-O
+Nxd4 9. Qxd4 O-O 10. h4
+{ If Black releases the tension in this way, the battering h-pawn storming like a Hulk is always lethal. }
+10... Bd7
+{ With the idea of ...Bc6. This is too slow and White can improve his position. }
+11. Kb1
+{ A useful move in these kinds of structures just to stabilize and secure the King. }
+11... Bc6 12. f3
+{ Bolstering the pawn on e4 and as well preparing for the g-storm with g4. }
+12... a6
+{ The direct  12...d5  is premature and it fails to  13.exd5  Nxd5  14.Nxd5  Bxd5  15.Qe3  a nice move, not only opening the d-file for Rook on d1 but also supporting the Bishop on g5. Play will continue with  15...Bxg5  16.hxg5  Bxa2+  17.Kc1  is important of course  17...Qa5  18.Qe4  targetting the h7 pawn  18...Qxg5   @@StartBracket@@  18...g6  19.Qh4  is game over @@EndBracket@@  19.f4  Qg6  20.Qxg6  fxg6  21.b3  and the a2 Bishop is trapped. All these moves were forced and Black is lost at the end of the tunnel. }
+13. Qe3
+{ Precise, leaving the d-file open. If  13.g4  then Black has this wonderful resource with  13...d5  14.exd5   @@StartBracket@@  14.e5  Nd7  15.Bxe7  Qxe7  is fine @@EndBracket@@  14...Nxd5  15.Nxd5  Bxd5  16.Qe3  and if we compare this line with the 12...d5 line @@StartBracket@@in the commentary of the previous move@@EndBracket@@, our pawn is now on g4 and it makes a subtle difference, let's hop on to the variation to understand it, so  16...Bxg5  17.hxg5  Bxa2  18.Kc1  Qa5  19.Qe4  and here there is  19...g6  and unfortunately, due to the pawn placed on g4 we cannot shift our Queen to h4. That's the whole point. }
+13... Qc7
+{ Drifting the Queen away from the wrath of the Rook on the d-file looks logical. }
+14. Bd3 { First stabilizing our position before storming with g4. } 14... b5
+15. Ne2
+{ And White is much better. The Knight will land on d4 and he will slowly expand on the Kingside. Black's play on the Queenside is not visible and he is passive here. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "20"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Rauzer Sicilian: 6...e6, 7...Bd7 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 Nc6
+{ This variation can arise from two different move orders:   @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  d6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  Nc6  ,  or  @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  Nc6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  .  It is known as the Classical Sicilian.   As the name suggests, Black wants to develop the minor pieces in classical fashion maintaining the flexibility of his pawn moves @@StartBracket@@ ...e6, ...e5 or ...g6@@EndBracket@@ depending upon the situation.   For example if  6.f3  here Black can go for  6...e5   and if  6.Be2  he can opt for  6...g6  . }
+6. Bg5
+{ The Richter–Rauzer Attack. The move 6. Bg5 was Kurt Richter's invention, threatening to double Black's pawns after Bxf6. After 6... e6, Vsevolod Rauzer introduced the modern plan of Qd2 and O-O-O in the 1930s. This is White’s most dangerous option against the Classical Sicilian, wielding pressure on the f6 Knight. }
+6... e6
+{ The main move with the intention to unpin the Knight on f6 with ...Be7. The immediate  7.Bxf6  will be met with  7...Qxf6  . }
+7. Qd3
+{ The modern way of reacting to this mainline of 6...e6. The Queen on d3 after long castle can head to g3, that is the point of placing it here.   Apart from 7. Qd3,  7.Qd2  is, of course, the main line.   and there is also this interesting sideline  7.Bb5  which I myself played a couple of times against strong Grandmasters like Gelfand and Sam Shankland. In Shankland's course, he found some nice ideas for Black to neutralize this move. So let's focus on the unexplored and fresh option 7. Qd3. }
+7... Bd7 { Solidifying the Knight on c6. } 8. O-O-O
+{ 8.Ndb5  is a good practical try from White but if Black plays accurately then it fizzles out to a draw. For example:  8...Nb4  9.Qd1  a6  10.Bxf6  gxf6   10...Qxf6  fails to  11.Nc7  11.a3  axb5  12.axb4  Rxa1  13.Qxa1  and  13...d5  is the key conrete idea here and after  14.exd5  Bxb4  Black is doing fine. }
+8... a6
+{ As Ndb5 was a serious threat, Black is forced to include ...a6 before developing his other pieces. }
+9. f4 { And we foray our pawn towards the centre. } 9... b5
+{ One of the points behind ...a6. } 10. Nxc6 Bxc6 11. f5
+{ Exerting pressure on the e6 pawn.  11.Nd5  is interesting but Black is time to stabilize after  11...exd5  12.e5  dxe5  13.fxe5  Be7  14.exf6  Bxf6  and he is doing fine. }
+11... Be7 12. fxe6 fxe6 13. e5
+{ Blowing up the position by breaking up the opponent's pawns. This leads to an advantage for White, but we need to know what exactly we are doing. That is why this line is analyzed in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "21"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Scheveningen Sicilian: 6...h6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6
+{ The Scheveningen Variation of the Sicilian Defence is a line of the Open Sicilian characterised by Black setting up a 'small centre' with pawns on d6 and e6.   There are numerous move orders that reach the Scheveningen, like for instance, it can also come via @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  e6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  or  5.Nc3  a6  6.Be2  d6  and so on... The seemingly modest d6–e6 pawn centre affords Black a solid defensive barrier, control of the critical d5 and e5 squares, and retains flexibility to break in the centre with either ...e5 or ...d5 in the future. The line has been championed by Garry Kasparov, among many other distinguished grandmasters. And in fact I remember a nice book written on the Scheveningen structures by the Great Kasparov himself along with Aleksander Nikitin, his trainer. The title of the book is 'The Sicilian Scheveningen'. }
+6. g4
+{ The “Keres Attack” against the Scheveningen variation of the Sicilian is a well-known name among the chess aficionados and has a reputation of being very dangerous for Black. The Keres attack is named after Paul Keres, who in 1943 played this move 6.g4! against Efim Bogoljubow. In that game, Black did not react very well against the newly discovered 6. g4 and was thrashed in 32 moves.   The main idea is to play  6...--  7.g5  forcing the Knight on  f6  to run away from the kingside, leaving Black with fewer defenders on this area. It is also the starting move of a pawn storm on this flank. Although  g4  is a highly aggressive move, it can also be steered in a positional style. White can develop his bishop to  g2  , play  h3  , and keep things more under control. This is a modern treatment that became popular a few years later.  So there is a wide array of attacking plans. If White manages to play  g5  , he usually continues later with  f4  and  h4  grabbing more space on the Kingside. The Kingside Rook can join the attack via  h3  or  g1  , depending on the demands of the position. White can aim for the pawn rupture with f4-f5 or he can go further with h4-h5-g6. Castling is usually done on the Queenside but by no means this is the only way to play. White can keep his King in the center for quite some time, or he can unexpectedly castle short bringing his Kingside Rook into the game if needed.  In general, there is a large field for imagination in the Keres Attack. In fancy terms, The Ghost Rider @@StartBracket@@ g4@@EndBracket@@ is all set to haunt the Black pieces. So let's go! }
+6... h6
+{ The mainline for Black, stopping the dangerous g5 push for the moment. } 7.
+h4
+{ Adding up more muscularity to the position and the g5 push. Our main goal is to make the g5 thrust happen. }
+7... Be7 8. Qf3
+{ An excellent move, protecting the Rook on h1 in order to carry the g5 break. }
+8... h5 { With the idea to meet  9.g5  with  9...Ng4  . } 9. gxh5
+{ Opening up the position. } 9... Nc6
+{ This occurred in the old game between two legendary players Ljubojevic-Timman 1986. Here I found a nice improvement for White. }
+10. Nxc6
+{ With this action we are able to develop our pieces in a swift manner. } 10...
+bxc6 11. Bg5 Nxh5 12. O-O-O
+{ And we are all set. Black is in huge trouble with his underdeveloped pieces and his majesty in the centre. This is a good moment to stop the variation in Quickstarter and refer you to the analysis of this position in the main chapter, to see how the game might potentially unfold from this point. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "22"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Scheveningen Sicilian: 6... e5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6
+{ The Scheveningen Variation of the Sicilian Defence is a line of the Open Sicilian characterised by Black setting up a 'small centre' with pawns on d6 and e6.   There are numerous move orders that reach the Scheveningen, like for instance, it can also come via @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  e6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  or  5.Nc3  a6  6.Be2  d6  and so on... The seemingly modest d6–e6 pawn centre affords Black a solid defensive barrier, control of the critical d5 and e5 squares, and retains flexibility to break in the centre with either ...e5 or ...d5 in the future. The line has been championed by Garry Kasparov, among many other distinguished grandmasters. And in fact I remember a nice book written on the Scheveningen structures by the Great Kasparov himself along with Aleksander Nikitin, his trainer. The title of the book is 'The Sicilian Scheveningen'. }
+6. g4
+{ The “Keres Attack” against the Scheveningen variation of the Sicilian is a well-known name among the chess aficionados and has a reputation of being very dangerous for Black. The Keres attack is named after Paul Keres, who in 1943 played this move 6.g4! against Efim Bogoljubow. In that game, Black did not react very well against the newly discovered 6. g4 and was thrashed in 32 moves.   The main idea is to play  6...--  7.g5  forcing the Knight on  f6  to run away from the kingside, leaving Black with fewer defenders on this area. It is also the starting move of a pawn storm on this flank. Although  g4  is a highly aggressive move, it can also be steered in a positional style. White can develop his bishop to  g2  , play  h3  , and keep things more under control. This is a modern treatment that became popular a few years later.  So there is a wide array of attacking plans. If White manages to play  g5  , he usually continues later with  f4  and  h4  grabbing more space on the Kingside. The Kingside Rook can join the attack via  h3  or  g1  , depending on the demands of the position. White can aim for the pawn rupture with f4-f5 or he can go further with h4-h5-g6. Castling is usually done on the Queenside but by no means this is the only way to play. White can keep his King in the center for quite some time, or he can unexpectedly castle short bringing his Kingside Rook into the game if needed.  In general, there is a large field for imagination in the Keres Attack. In fancy terms, The Ghost Rider @@StartBracket@@ g4@@EndBracket@@ is all set to haunt the Black pieces. So let's go! }
+6... e5
+{ A concrete action to solve Black's problems. It gives away the d5 and f5 squares and if Black is not able to benefit from his dynamic actions, he is simply busted strategically. }
+7. Nf5
+{ Exploiting the drawback of the ...e5 push, White plunders the f5 square. }
+7... h6 { Black prevents Bg5. } 8. Qf3
+{ The standard place for the Queen in this structure, holding everything together. }
+8... g6 9. Ne3 Be6 10. Bd2 Nc6 11. O-O-O
+{ And White has also completed his development. He is inching towards a towering advantage. You can check the analysis of this position in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "23"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Scheveningen Sicilian: 6...a6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6
+{ The Scheveningen Variation of the Sicilian Defence is a line of the Open Sicilian characterised by Black setting up a 'small centre' with pawns on d6 and e6.   There are numerous move orders that reach the Scheveningen, like for instance, it can also come via @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  e6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  or  5.Nc3  a6  6.Be2  d6  and so on... The seemingly modest d6–e6 pawn centre affords Black a solid defensive barrier, control of the critical d5 and e5 squares, and retains flexibility to break in the centre with either ...e5 or ...d5 in the future. The line has been championed by Garry Kasparov, among many other distinguished grandmasters. And in fact I remember a nice book written on the Scheveningen structures by the Great Kasparov himself along with Aleksander Nikitin, his trainer. The title of the book is 'The Sicilian Scheveningen'. }
+6. g4
+{ The “Keres Attack” against the Scheveningen variation of the Sicilian is a well-known name among the chess aficionados and has a reputation of being very dangerous for Black. The Keres attack is named after Paul Keres, who in 1943 played this move 6.g4! against Efim Bogoljubow. In that game, Black did not react very well against the newly discovered 6. g4 and was thrashed in 32 moves.   The main idea is to play  6...--  7.g5  forcing the Knight on  f6  to run away from the kingside, leaving Black with fewer defenders on this area. It is also the starting move of a pawn storm on this flank. Although  g4  is a highly aggressive move, it can also be steered in a positional style. White can develop his bishop to  g2  , play  h3  , and keep things more under control. This is a modern treatment that became popular a few years later.  So there is a wide array of attacking plans. If White manages to play  g5  , he usually continues later with  f4  and  h4  grabbing more space on the Kingside. The Kingside Rook can join the attack via  h3  or  g1  , depending on the demands of the position. White can aim for the pawn rupture with f4-f5 or he can go further with h4-h5-g6. Castling is usually done on the Queenside but by no means this is the only way to play. White can keep his King in the center for quite some time, or he can unexpectedly castle short bringing his Kingside Rook into the game if needed.  In general, there is a large field for imagination in the Keres Attack. In fancy terms, The Ghost Rider @@StartBracket@@ g4@@EndBracket@@ is all set to haunt the Black pieces. So let's go! }
+6... a6
+{ Preparing ...b5, Bb7 but it is too slow as Whites attack is faster and more dangerous. }
+7. g5 Nfd7 8. Be3 { Standard developing moves. } 8... b5 9. a3
+{ Stopping ...b4 altogether. } 9... Nb6
+{ This is one plan - rotate the Knights. Black's idea is to bring the b8 Knight to e5 and penetrate into the c4 square. }
+10. h4 { We don't care as we are busy galvanizing the action. } 10... N8d7 11.
+Qg4
+{ And now this is a powerful Queen sortie which wields pressure on the e6 pawn. Also, the point of placing it on g4 and not on d2 is that when Black chips in with Knight to e5 and c4, we will lose a tempo with our Queen if it is on d2. }
+11... Ne5 12. Qg3
+{ White's idea is long castling, h5-g6, and bam! You can check this line in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "24"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Scheveningen Sicilian: 6...Nc6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 e6
+{ The Scheveningen Variation of the Sicilian Defence is a line of the Open Sicilian characterised by Black setting up a 'small centre' with pawns on d6 and e6.   There are numerous move orders that reach the Scheveningen, like for instance, it can also come via @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  e6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  d6  or  5.Nc3  a6  6.Be2  d6  and so on... The seemingly modest d6–e6 pawn centre affords Black a solid defensive barrier, control of the critical d5 and e5 squares, and retains flexibility to break in the centre with either ...e5 or ...d5 in the future. The line has been championed by Garry Kasparov, among many other distinguished grandmasters. And in fact I remember a nice book written on the Scheveningen structures by the Great Kasparov himself along with Aleksander Nikitin, his trainer. The title of the book is 'The Sicilian Scheveningen'. }
+6. g4
+{ The “Keres Attack” against the Scheveningen variation of the Sicilian is a well-known name among the chess aficionados and has a reputation of being very dangerous for Black. The Keres attack is named after Paul Keres, who in 1943 played this move 6.g4! against Efim Bogoljubow. In that game, Black did not react very well against the newly discovered 6. g4 and was thrashed in 32 moves.   The main idea is to play  6...--  7.g5  forcing the Knight on  f6  to run away from the kingside, leaving Black with fewer defenders on this area. It is also the starting move of a pawn storm on this flank. Although  g4  is a highly aggressive move, it can also be steered in a positional style. White can develop his bishop to  g2  , play  h3  , and keep things more under control. This is a modern treatment that became popular a few years later.  So there is a wide array of attacking plans. If White manages to play  g5  , he usually continues later with  f4  and  h4  grabbing more space on the Kingside. The Kingside Rook can join the attack via  h3  or  g1  , depending on the demands of the position. White can aim for the pawn rupture with f4-f5 or he can go further with h4-h5-g6. Castling is usually done on the Queenside but by no means this is the only way to play. White can keep his King in the center for quite some time, or he can unexpectedly castle short bringing his Kingside Rook into the game if needed.  In general, there is a large field for imagination in the Keres Attack. In fancy terms, The Ghost Rider @@StartBracket@@ g4@@EndBracket@@ is all set to haunt the Black pieces. So let's go! }
+6... Nc6
+{ Black develops the Knight but in turn, allows White to galvanize with } 7. g5
+{ Hammering the Knight on f6. } 7... Nd7 8. Be3
+{ White is looking forward to castle long swiftly and go for the hunt with the h and g pawns. }
+8... Be7 9. h4 { The thick friends are rolling to terrorize the opponent. }
+9... O-O 10. Be2
+{ More precise than  10.Qd2  which would allow some hope for Black to maneuver his pieces by  10...Nde5  threatening Nxd4 and Nf3+  11.Be2  Nxd4  12.Bxd4  Nc6  ,  and in spite of still being worse, he is quite happy to free his pieces. The text move does not allow ...Nde5. }
+10... Nde5 11. f4
+{ This is the point - we don't need to waste time with Qd2-Qxd4. } 11... Nxd4
+12. Qxd4 Nc6 13. Qd2
+{ Followed by long castling and White's attack is thumping. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "25"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Accelerated Dragon: 4...g6, 5...Bg7"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 g6
+{ The Accelerated Dragon! Like the Standard Dragon Variation, Black develops the Bishop to g7 in the Accelerated Dragon. But the major difference here is that Black avoids playing ...d7–d6 and can later play ...d7–d5 in one move if possible.   For example, if White tries to play in the style of the Yugoslav Attack with  5.Nc3  Bg7  6.Be3  Nf6  7.f3  O-O  8.Qd2  ,  then  8...d5!  equalizes immediately. So unlike in the normal Dragon, Black delays playing the move ...d6 for as long as possible, prioritizing piece development instead.   The critical test of Black's move order is  5.c4  ,  the Maróczy Bind. White hopes to cramp Black's position by impeding the ...d7–d5 and ...b7–b5 pawn thrusts. Generally, this line is less tactical than many of the other Sicilian variations, and play involves much strategic maneuvering on both sides. }
+5. c4
+{ The Maroczy Bind! Gaining space immediately. And by the way, I read a very nice book by Andrian Mikhalchishin and Georg Mohr on Understanding Maroczy structures by Thinkers Publishing. It deals with the Maroczy structure arising from various different openings. A beautiful book, I must say, illustrating the typical plans and motifs.So let's go ahead now with the opening phase. }
+5... Bg7 6. Be3 { Strengthening the Knight on d4. } 6... Nf6 7. Nc3 O-O 8. Be2
+{ Lucid play from White. } 8... d6 9. O-O Bd7
+{ Maintaining the tension on d4. However, next Black is going to take the Knight on d4 and follow it with ...Bc6. }
+10. h3
+{ Of course, there is one more interesting option of  10.Nc2  maintaining more pieces. }
+10... Nxd4
+{ If  10...Rc8  then we have  11.Re1  Nxd4  12.Bxd4  Bc6  and here comes  13.b4  due to the point that the e4 pawn cannot be taken, thanks to a nice tactic after  13...Nxe4  14.Bxg7  Kxg7  15.Nxe4  Bxe4  16.Qd4+  and White wins. }
+11. Bxd4 Bc6
+{ The main plan for Black in these structures is to exchange as many pieces as possible and free his position. This is one of the golden rules when you lack space. }
+12. Qc2
+{ We can as well play  12.Qd3  ,  but we are not in time to expand with b4 as after  12...a5  13.b3  Nd7  14.Bxg7  Kxg7  15.a3  Black gets  15...Nc5  in time, followed by ...e5 and ...Ne6 securing a nice position for his Knight on the d4 square. Once he achieves it, then he is more or less fine. So we have to shift our plans to 12. Qc2. }
+12... a5
+{ Preventing the b4 expansion is quite logical. If  12...Nd7  then  13.Bxg7  Kxg7  14.b4  we get our ideal setup. }
+13. b3 { a3-b4 is the typical plan here. } 13... Nd7 14. Bxg7 Kxg7 15. Rfd1
+{ And this is the key nuance in order to meet  15...Nc5  with  16.e5  .  That is the reason we place the Queen on c2, to keep the d-file open for the Rook. You can find a more detailed analysis of this position in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "26"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Accelerated Dragon: 4...g6,  5...Nf6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 Nc6 3. d4
+{ Yes, I am not going to deviate with  3.Bb5  and all kinds of Rossolimo. I am ready to dive into the sea of the open positions and hence staying true to the pack, that is The Wolf Pack, we steer into open positions by blowing up the centre. }
+3... cxd4 4. Nxd4 g6
+{ The Accelerated Dragon! Like the Standard Dragon Variation, Black develops the Bishop to g7 in the Accelerated Dragon. But the major difference here is that Black avoids playing ...d7–d6 and can later play ...d7–d5 in one move if possible.   For example, if White tries to play in the style of the Yugoslav Attack with  5.Nc3  Bg7  6.Be3  Nf6  7.f3  O-O  8.Qd2  ,  then  8...d5!  equalizes immediately. So unlike in the normal Dragon, Black delays playing the move ...d6 for as long as possible, prioritizing piece development instead.   The critical test of Black's move order is  5.c4  ,  the Maróczy Bind. White hopes to cramp Black's position by impeding the ...d7–d5 and ...b7–b5 pawn thrusts. Generally, this line is less tactical than many of the other Sicilian variations, and play involves much strategic maneuvering on both sides. }
+5. c4
+{ The Maroczy Bind! Gaining space immediately. And by the way, I read a very nice book by Andrian Mikhalchishin and Georg Mohr on Understanding Maroczy structures by Thinkers Publishing. It deals with the Maroczy structure arising from various different openings. A beautiful book, I must say, illustrating the typical plans and motifs.So let's go ahead now with the opening phase. }
+5... Nf6 6. Nc3 Nxd4
+{ This is the main point of this particular move order of ...Nf6 first so that Black can force White to capture with his Queen on d4. In the line with 5...Bg7 we get our Bishop to e3 and whenever Black takes on d4, we take it back with our Bishop. That is the main difference here. }
+7. Qxd4 d6 { 7...Bg7  is of course stupid due to  8.e5  . } 8. Be3 Bg7 9. f3
+{ This move not only supports the e4 pawn but also avoids ...Ng4 jumps once Black castles. }
+9... O-O { Now ...Ng4 is a big threat as the g7 bishop is protected. } 10. Qd2
+Be6
+{ I lost count of how many games the Azeri Grandmaster Guseinov Gadir has played here. You can see his name popping up on the database everywhere. The obvious plan of Black here is ...Qa5 and ...Rfc8 to wield pressure on the c4 pawn. }
+11. Rc1 { The typical response to induce b3 to strengthen the c4 pawn. } 11...
+a5 { Preparing the standard ...a4 push. } 12. b3
+{ Preventing ...a4 completely. } 12... Nd7 13. Be2 Nc5 14. O-O
+{ So White has completed his development and is comfortable. } 14... Qb6 15.
+Nb5
+{ And the sneaky Knight hops around, restricting Black's pieces and now once again  15...a4  is met by  16.b4  , so Black can no longer intend to carry out his dream of dismantling our pawn structure. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "27"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Dragon Sicilian:  6...a6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6
+{ In the Dragon Variation, Black fianchettos a Bishop on the h8–a1 diagonal. It was named by Fyodor Dus-Chotimirsky in 1901, who noticed a resemblance between Black's Kingside pawn structure @@StartBracket@@pawns on d6, e7, f7, g6 and h7@@EndBracket@@ and the stars of the Draco constellation.   Some brief history about the Draco constellation as well: :@@EndBracket@@  @@StartBracket@@Draco is one of the largest constellations in the sky. Located in the northern celestial hemisphere, the constellation represents Ladon, the dragon that guarded the gardens of the Hesperides in Greek mythology. The name Draco means “the dragon” in Latin.@@EndBracket@@  Perhaps you can google the pictures of it and you will identify clear similarities.   Coming back to chess, White's most dangerous try against the Dragon is the Yugoslav Attack, characterized by  6.Be3  Bg7  7.f3  O-O  8.Qd2  Nc6  ,  when  9.O-O-O  ,  9.Bc4  and  9.g4  are White's most common moves.   This variation leads to extremely sharp play and is ferociously complicated since the players castle on the opposite wings and the game becomes a race between White's kingside attack and Black's queenside counterattack. Some of the notable players who have popularized Dragon from the Black side are the Great Garry Kasparov who used it as a surprise weapon in his 1995 World Championship match against Anand, and yes, we have Grandmaster Tiviakov as well whose main opening is the Dragon. In modern times it is English Grandmaster Gawain Jones who played a pivotal role in spearheading the opening theory. And recently to add to that list is Anish Giri's Dragon course on Chessable.   Let's go ahead with the moves now. }
+6. Be3
+{ White's ideal setup is f3, Qd2 @@StartBracket@@aiming for Bh6 invasions in future@@EndBracket@@ , O-O-O, g4, h4 and bam! }
+6... a6
+{ This is Known as the Sicilian Dragondorf.  Dragondorf = Sicilian Dragon + Sicilian Najdorf. It combines the characteristics of both the Dragon and the Najdorf. I think this combination is definitely worse than the parent openings Najdorf and Dragon. It's like when you mix up two plans, it can lead to some random play. }
+7. f3 Bg7
+{ Grandmaster Simon Williams wrote a book on this opening from the Black side and as well my friend Adhiban used to play this opening quite a lot in his rapid/blitz games. Just some tidbits here and there about the opening. So now let's go ahead with the moves. }
+8. Qd2 b5 { This is quite premature. } 9. a4
+{ We blow up Black's pawn structure. } 9... b4
+{ 9...bxa4  is met with  10.Rxa4  followed by Be2, O-O and Rfa1 and we target the weak pawn on a6. White has a free hand here. }
+10. Na2 a5 11. c3 { Breaking things open. } 11... bxc3 12. Nxc3 O-O 13. Bb5
+{ And we have a strong positional advantage with well placed pieces and a nice grip on the b5 square. Next, we will obviously castle and improve our position. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "28"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Dragon Sicilian:  6...Bg7, 9...Nxd4"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6
+{ In the Dragon Variation, Black fianchettos a Bishop on the h8–a1 diagonal. It was named by Fyodor Dus-Chotimirsky in 1901, who noticed a resemblance between Black's Kingside pawn structure @@StartBracket@@pawns on d6, e7, f7, g6 and h7@@EndBracket@@ and the stars of the Draco constellation.   Some brief history about the Draco constellation. Draco is one of the largest constellations in the sky. Located in the northern celestial hemisphere, the constellation represents Ladon, the dragon that guarded the gardens of the Hesperides in Greek mythology. The name Draco means “the dragon” in Latin.  Perhaps you can google the pictures of it and you will identify clear similarities.   Coming back to chess, White's most dangerous try against the Dragon is the Yugoslav Attack, characterized by  6.Be3  Bg7  7.f3  O-O  8.Qd2  Nc6  ,  when  9.O-O-O  ,   9.Bc4   and  9.g4  are White's most common moves.   This variation leads to extremely sharp play and is ferociously complicated since the players castle on the opposite wings and the game becomes a race between White's kingside attack and Black's queenside counterattack. Some notable players who have popularized Dragon from the Black side are the great Garry Kasparov who used it as a surprise weapon in his 1995 World Championship match against Anand.   And yes, we have Grandmaster Tiviakov whose main opening is the Dragon. In modern times it is, English Grandmaster Gawain Jones who played a pivotal role in spearheading the opening theory. And recently to add to that list is Anish Giri's Dragon course on Chessable.   Let's go ahead with the moves now. }
+6. Be3
+{ White's ideal setup is f3, Qd2 @@StartBracket@@aiming for Bh6 invasions in future@@EndBracket@@ , O-O-O, g4, h4 and bam! }
+6... Bg7
+{ Black cannot hop on with his Knight to g4 with  6...Ng4  due to this intermezzo  7.Bb5+  which wins a piece on the spot. }
+7. f3
+{ And now we have to play f3 to stop ...Ng4. The direct  7.Qd2  is an inaccurate move order as it is faced with  7...Ng4  . }
+7... Nc6
+{ 7...O-O  8.Qd2  Nc6  leads to the same position.   While  7...h5  8.Qd2  Nbd7  9.h3  a6  simply transposes to a Dragondorf line which arises via  @@StartFEN@@rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6@@EndFEN@@  6...a6  7.Be2  Bg7  . }
+8. Qd2 O-O
+{ Now, we reach the main juncture of the Dragon. Here White has some options, like  9.g4  .   9.Bc4  is also one of the mainlines but Anish Giri in his course has neutralized it effectively by the new trend of  9...Nxd4  10.Bxd4  Be6  . Anish after the course rightly pointed out that gone are the days when people play Dragon to deliver a mate on the board. In modern days it is not the case. The position often steers to positional grounds.   I prefer the line  9.O-O-O  which we will be the main focus of this course. }
+9. O-O-O
+{ White has completed his development and if you look closely - both sides have castled on the opposite sides. One might think that it is going to exciting with the race of the pawn storm on either side but as I mentioned earlier, the character of the Dragon changed years ago. It's more kind of a positional struggle and that is what exactly happens after the main move  9...d5  . }
+9... Nxd4 { It is premature to release the tension. } 10. Bxd4 Qa5 11. Kb1
+{ Safeguarding the Queenside. } 11... e5 12. Be3 Be6
+{ It looks like Black has some pressure on the Queenside but White can easily cope with that and exploit the dampened square on d5 after g4-g5. }
+13. a3 { No more threats to the a2 pawn. } 13... Rfd8 14. g4
+{ Now we advance with the g pawn to disturb the Knight on f6 and occupy the d5 square. Black is not in time to play  14...d5  due to  15.Nxd5  and the Queen is hanging on a5 and if  15...Qxd2  there is this key intermediate check with  16.Nxf6+  followed by Rxd2 and White ends up with a healthy extra pawn. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "29"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Dragon Sicilian:  6...Bg7, 9...Bd7 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6
+{ In the Dragon Variation, Black fianchettos a Bishop on the h8–a1 diagonal. It was named by Fyodor Dus-Chotimirsky in 1901, who noticed a resemblance between Black's Kingside pawn structure @@StartBracket@@pawns on d6, e7, f7, g6 and h7@@EndBracket@@ and the stars of the Draco constellation.   Some brief history about the Draco constellation. Draco is one of the largest constellations in the sky. Located in the northern celestial hemisphere, the constellation represents Ladon, the dragon that guarded the gardens of the Hesperides in Greek mythology. The name Draco means “the dragon” in Latin.  Perhaps you can google the pictures of it and you will identify clear similarities.   Coming back to chess, White's most dangerous try against the Dragon is the Yugoslav Attack, characterized by  6.Be3  Bg7  7.f3  O-O  8.Qd2  Nc6  ,  when  9.O-O-O  ,   9.Bc4   and  9.g4  are White's most common moves.   This variation leads to extremely sharp play and is ferociously complicated since the players castle on the opposite wings and the game becomes a race between White's kingside attack and Black's queenside counterattack. Some notable players who have popularized Dragon from the Black side are the great Garry Kasparov who used it as a surprise weapon in his 1995 World Championship match against Anand.   And yes, we have Grandmaster Tiviakov whose main opening is the Dragon. In modern times it is, English Grandmaster Gawain Jones who played a pivotal role in spearheading the opening theory. And recently to add to that list is Anish Giri's Dragon course on Chessable.   Let's go ahead with the moves now. }
+6. Be3
+{ White's ideal setup is f3, Qd2 @@StartBracket@@aiming for Bh6 invasions in future@@EndBracket@@ , O-O-O, g4, h4 and bam! }
+6... Bg7
+{ Black cannot hop on with his Knight to g4 with  6...Ng4  due to this intermezzo  7.Bb5+  which wins a piece on the spot. }
+7. f3
+{ And now we have to play f3 to stop ...Ng4. The direct  7.Qd2  is an inaccurate move order as it is faced with  7...Ng4  . }
+7... Nc6
+{ 7...O-O  8.Qd2  Nc6  leads to the same position.   While  7...h5  8.Qd2  Nbd7  9.h3  a6  simply transposes to a Dragondorf line which arises via  @@StartFEN@@rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6@@EndFEN@@  6...a6  7.Be2  Bg7  . }
+8. Qd2 O-O
+{ Now, we reach the main juncture of the Dragon. Here White has some options, like  9.g4  .   9.Bc4  is also one of the mainlines but Anish Giri in his course has neutralized it effectively by the new trend of  9...Nxd4  10.Bxd4  Be6  . Anish after the course rightly pointed out that gone are the days when people play Dragon to deliver a mate on the board. In modern days it is not the case. The position often steers to positional grounds.   I prefer the line  9.O-O-O  which we will be the main focus of this course. }
+9. O-O-O
+{ White has completed his development and if you look closely - both sides have castled on the opposite sides. One might think that it is going to exciting with the race of the pawn storm on either side but as I mentioned earlier, the character of the Dragon changed years ago. It's more kind of a positional struggle and that is what exactly happens after the main move  9...d5  . }
+9... Bd7
+{ Generally Black plays ...Bd7 against Bc4 setups from White in order to charge his Rook to c8 and pressurize the c4 bishop, but here this is not the case as our Bishop is still on f1 and that is why it tends to be too slow. }
+10. g4 { Yes! let's start the music! :@@EndBracket@@ } 10... Rc8 11. Kb1
+{ It's always useful to include this move before proceeding with our attack on the Kingside. }
+11... Ne5 12. Be2
+{ We can as well start with  12.h4  But I would like to first bolster the foundation on f3 which is holding the e4 and g4 pawns. }
+12... Nc4 { Leads to a strong attack for White after exchanges on c4. } 13.
+Bxc4 Rxc4 14. h4
+{ And you guys know that when the g and h pawn combine, it is going to be deadly. The line is examined in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "30"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Dragon Sicilian:  6...Bg7, 9...d5 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 g6
+{ In the Dragon Variation, Black fianchettos a Bishop on the h8–a1 diagonal. It was named by Fyodor Dus-Chotimirsky in 1901, who noticed a resemblance between Black's Kingside pawn structure @@StartBracket@@pawns on d6, e7, f7, g6 and h7@@EndBracket@@ and the stars of the Draco constellation.   Some brief history about the Draco constellation. Draco is one of the largest constellations in the sky. Located in the northern celestial hemisphere, the constellation represents Ladon, the dragon that guarded the gardens of the Hesperides in Greek mythology. The name Draco means “the dragon” in Latin.  Perhaps you can google the pictures of it and you will identify clear similarities.   Coming back to chess, White's most dangerous try against the Dragon is the Yugoslav Attack, characterized by  6.Be3  Bg7  7.f3  O-O  8.Qd2  Nc6  ,  when  9.O-O-O  ,   9.Bc4   and  9.g4  are White's most common moves.   This variation leads to extremely sharp play and is ferociously complicated since the players castle on the opposite wings and the game becomes a race between White's kingside attack and Black's queenside counterattack. Some notable players who have popularized Dragon from the Black side are the great Garry Kasparov who used it as a surprise weapon in his 1995 World Championship match against Anand.   And yes, we have Grandmaster Tiviakov whose main opening is the Dragon. In modern times it is, English Grandmaster Gawain Jones who played a pivotal role in spearheading the opening theory. And recently to add to that list is Anish Giri's Dragon course on Chessable.   Let's go ahead with the moves now. }
+6. Be3
+{ White's ideal setup is f3, Qd2 @@StartBracket@@aiming for Bh6 invasions in future@@EndBracket@@ , O-O-O, g4, h4 and bam! }
+6... Bg7
+{ Black cannot hop on with his Knight to g4 with  6...Ng4  due to this intermezzo  7.Bb5+  which wins a piece on the spot. }
+7. f3
+{ And now we have to play f3 to stop ...Ng4. The direct  7.Qd2  is an inaccurate move order as it is faced with  7...Ng4  . }
+7... Nc6
+{ 7...O-O  8.Qd2  Nc6  leads to the same position.   While  7...h5  8.Qd2  Nbd7  9.h3  a6  simply transposes to a Dragondorf line which arises via  @@StartFEN@@rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R b KQkq - 1 6@@EndFEN@@  6...a6  7.Be2  Bg7  . }
+8. Qd2 O-O
+{ Now, we reach the main juncture of the Dragon. Here White has some options, like  9.g4  .   9.Bc4  is also one of the mainlines but Anish Giri in his course has neutralized it effectively by the new trend of  9...Nxd4  10.Bxd4  Be6  . Anish after the course rightly pointed out that gone are the days when people play Dragon to deliver a mate on the board. In modern days it is not the case. The position often steers to positional grounds.   I prefer the line  9.O-O-O  which we will be the main focus of this course. }
+9. O-O-O
+{ White has completed his development and if you look closely - both sides have castled on the opposite sides. One might think that it is going to exciting with the race of the pawn storm on either side but as I mentioned earlier, the character of the Dragon changed years ago. It's more kind of a positional struggle and that is what exactly happens after the main move  9...d5  . }
+9... d5
+{ The main move, operating in the centre immediately before White starts the attack on the King's flank. }
+10. exd5 { The main reply, accepting the challenge. } 10... Nxd5 11. Nxc6 bxc6
+12. Bd4 { Challenging the key Dragon Bishop. } 12... e5
+{ Looks more in the spirit of the opening, avoiding the exchange of dark-squared Bishops. }
+13. Bc5 Be6
+{ This was the old mainline, sacrificing the exchange. But of course, we are not going to help Black by taking it. At the right time we will, but not now as it will give away our dark-squared Bishop and at the same will activate Black's pieces. }
+14. Ne4 Re8
+{ After  14...f5  we can already take on f8 with  15.Bxf8  as our Knight is hopping to g5 next, creating a disturbance. }
+15. h4 { Always the ideal move to create problems for your opponent. } 15... h6
+{ With the idea to meet  16.h5  with  16...g5  . } 16. h5
+{ Anyway we go for it. } 16... g5 17. g4
+{ We completely seal the Bishop on g7. Black is suffering here as he has no active play. }
+17... Qc7 18. Bc4 { Now we develop the Bishop to where it belongs. } 18... Red8
+19. Qf2 { And White is dominating with his ideally placed pieces. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "31"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 6...Nbd7 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... Nbd7
+{ This is one more trendy option to hold the f6 knight and develop the pieces immediately maintaining the option of either ...e6 or ...e5 in the future. }
+7. Bc4
+{ And in this particular direction, we opt for a different approach with 7. Bc4. Our general setup is to play f4 and Qf3, but here it is not that effective as Black has not committed to ...e6.   Nevertheless,  7.f4  is one the main moves and Black reacts with  7...Qc7  8.Qf3  h6  9.Bxf6   9.Bh4  g5  9...Nxf6  10.f5  Qc5  11.O-O-O  g5  with a complex battle where Black is doing fine. The text move 7. Bc4 is threatening as the Bishop's eyes the c4-f7 diagonal and Black has to be concerned about sacrifices on e6 when he initiates his pawn to ...e6 to connect his pieces. }
+7... h6
+{ If Black tries to push the g5 Bishop, then we can gain the momentum by exchanging it. }
+8. Bxf6
+{ 8.Bh4  is also possible, but the point of Bxf6 is to hurry up with quick development and utilize the attacking possibilities before Black consolidates his position. }
+8... Nxf6 9. Qe2
+{ Next on the agenda is long castling and White is much ahead in development. }
+9... e6
+{ 9...e5  is met by  10.Nf5  plundering the f5 and d5 squares and Black is in big trouble.   And  9...b5  is met by  10.Bb3  Bb7  11.O-O-O  and once again Black is in big trouble with his King in the centre. If you look closely all his pieces on the Kingside are sleeping and if it is definitely a bad sign for him. }
+10. O-O-O { All our forces are set. Next, it is time to fire. } 10... Qc7
+{ Black moves away the Queen from the wrath of the d1 Rook but the f pawn storms into action. }
+11. f4 { Entering the battle with the threat of e5. } 11... b5
+{ 11...e5  12.Nf5  is always bad for Black. } 12. Bb3 b4 13. e5
+{ If you attack, I counterattack scenario :@@EndBracket@@ is witnessed here and Black is worse. }
+13... bxc3 14. exf6 gxf6 15. Rd3 cxb2+ 16. Kb1
+{ And White is in fact winning here with his commanding pieces. Black's Majesty is stuck, his pieces are underdeveloped, and the pawn on b2 only looks flashy and does nothing else. Next on the cards is Qh5 piercing into Black's camp. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "32"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 6...e6, 7...Nc6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Nc6
+{ Resembles the Rauzer @@StartFEN@@rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1@@EndFEN@@  1.e4  c5  2.Nf3  d6  3.d4  cxd4  4.Nxd4  Nf6  5.Nc3  Nc6  6.Bg5  e6  but the main difference is that we already have a pawn on f4 and we can immediately strike in the centre. }
+8. Nxc6 bxc6 9. e5
+{ This is quite concrete and it's in the spirit of the position to strike in the center as it has been left unattended by Black. }
+9... h6
+{ 9...dxe5  10.Qxd8  Kxd8  11.fxe5  h6  12.Bh4  g5  13.O-O-O  is overwhelming. }
+10. Bh4 { Maintaining the pin. } 10... g5
+{ Black breaks this annoying pin but in return has exposed his position too much and is in a dangerous state. }
+11. fxg5 Nd5 { 11...Nd7  12.exd6  is killing. } 12. Ne4
+{ The Knight on e4 is a monster controlling all the key squares. } 12... dxe5
+13. Nf6+ { Sneaking in. } 13... Nxf6 14. Qxd8+ Kxd8 15. gxf6 Kc7 16. O-O-O
+{ And the endgame is clearly worse for Black. We can develop Be2 next and Black's scattered pawns are one of the main reasons why White has a remarkable advantage. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "33"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: Polugaevsky Variation: 6...e6 7...b5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... b5
+{ The Polugaevsky Variation is named after Grandmaster Lev Polugaevsky. One should go through his amazing and astounding book 'Secrets of Grandmaster Preparation' where he inhibits how he came up with this entire tabiya and analyzed it over the years @@StartBracket@@Pre computer era@@EndBracket@@.   It's truly a masterpiece and the faith he had in his line is endearing. There is some spell-binding work out there, to witness the mind of Polugaevsky. Coming to the point of the move, Black ignores the centre and expands on the queenside and that is also mainly the drawback of this line. Nowadays, due to some precise breathtaking ideas from strong computers people no longer play this variation as White has found ways to refute it. Of course back then in the 1950s it was different. }
+8. e5 { The center is left unattended so it is time to exploit it instantly. }
+8... dxe5 9. fxe5 Qc7
+{ 9...h6  10.Bh4  g5  saves the piece but it opens up too much of his Kingside weakening his King and after  11.exf6  gxh4  12.Qf3  is just crushing as long castle is coming next and the Rook on a8 is also attacked at the same time. }
+10. exf6 Qe5+
+{ Black get backs the piece on g5 but the f6 pawn plus the well developed White pieces are a major threat. Look at the Black pieces, all sleeping on the first rank. }
+11. Be2 Qxg5
+{ So after this operation the only plus point Black has got is the Bishop pair. The minus factors like I mentioned are his lack of development and the fact that the Black King is quite vulnerable. }
+12. O-O Qe5
+{ 12...Bc5  13.Kh1  is the same story as Black has to play  13...Qe5  in order to prevent Ne4 which transposes to the text. }
+13. Kh1 { Scooting over from the c5-g1 diagonal. } 13... Bc5
+{ If  13...gxf6  then  14.Bh5  followed by Re1 is incredibly powerful. } 14.
+fxg7 Rg8
+{ 14...Qxg7  15.Nf5  exf5  16.Qd5  is winning, targetting both the Rook on a8 and the Bishop on c5. }
+15. Ndxb5
+{ When the Black King is open, this is bound to happen @@StartBracket@@White is throwing his pieces here and there to corner the King@@EndBracket@@. }
+15... axb5 16. Bxb5+ Bd7 17. Qf3
+{ And Black is busted as he is unable to protect both the a8 Rook and the f7 pawn. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "34"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: Gelfand Variation: 6...e6, 7...Nbd7"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Nbd7
+{ This is often referred as the Gelfand variation due to his immense contribution to his line. }
+8. Qe2
+{ The new trend.  8.Qf3  used to be the mainline in the olden days but later this new trend of 8. Qe2 became more poisonous as it helps White to carry out the e5 break. }
+8... h6
+{ Played by Nepomniatchi once against Vishy Anand in Wijk An Zee 2019. Black always has this option of pushing the Bishop to h4 before proceeding with his plans. But sometimes it weakens his position and sometimes it is useful. So let's probe into it. }
+9. Bh4 e5
+{ Black tries to free his position, and we have to a bit careful here to maintain our ambitions. }
+10. fxe5 Nxe5 11. Bxf6 { Giving up the Bishop to occupy the d5 square. } 11...
+Qxf6 12. Nd5 { Squeezing in and the Knight on d5 is a star. } 12... Qd8 13. Nf3
+{ An extremely precise move to challenge the Knight on e5. Otherwise Black is totally fine. For instance, if  13.O-O-O  then Black has this fantastic resource  13...g6  followed by Bg7 and he holds the Knight on e5. }
+13... Be6 14. O-O-O
+{ And Black is suffering as the Knight on d5 is dominating. } 
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "35"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Nbd7"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... h6 8. Bh4 Qb6
+{ The new trend of the Poisoned pawn variation. Black invokes an extra move ...h6 pushing the Bishop away and comes out with her highness to exert pressure on the b2 pawn. }
+9. a3
+{ Here  9.Nb3  fails to  9...Qe3+  and the f4 pawn is falling.   And  9.Qd2  is a different story altogether. I generally don't like forcing lines and giving away the b2 pawn.   So that leaves the key option  9.a3  to spring in action. With the obvious fact that now Black cannot take on  9...Qxb2  due to  10.Na4  trapping the Queen. That is the main point of this quiet move 9. a3. }
+9... Nbd7 { One of the ways of delaying the development of the Bishop to e7. }
+10. Bf2
+{ Following our usual Bishop sortie disturbing the Queen on b6 so that it will no longer keep an eye on the b2 pawn. }
+10... Qc7 11. Qe2
+{ Generally, we place the Queen on f3 but here if  11.Qf3  b5  12.O-O-O  Black has an important idea with  12...Rb8  and he is faster with counterplay with ...b4. }
+11... b5
+{ This is quite natural but here with our Queen on e2 it is not that effective. }
+12. O-O-O Rb8 13. e5
+{ Bam! I am coming for you. This leads to complications that are favourable for White. You can check them in greater detail in the corresponding chapter. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "36"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Be7 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... h6 8. Bh4 Qb6
+{ The new trend of the Poisoned pawn variation. Black invokes an extra move ...h6 pushing the Bishop away and comes out with her highness to exert pressure on the b2 pawn. }
+9. a3
+{ Here  9.Nb3  fails to Qe3+ and the f4 pawn is falling apart.   And  9.Qd2  is a different story altogether. I generally didn't like forcing lines and giving away the b2 pawn.   So that leaves the key option  9.a3  to spring in action. With the obvious fact that now Black cannot take on  9...Qxb2  due to  10.Na4  trapping the Queen. That is the main point of this quiet move 9. a3 }
+9... Be7 10. Bf2 { The standard move against the Queen on b6. } 10... Qc7 11.
+Qf3
+{ The Queen belongs here as it will support the g-pawn to go ahead to g4 after long castling. }
+11... b5 { Preparing ...Bb7. } 12. g4
+{ Immediately creating an attack before letting Black consolidate his position. }
+12... Nbd7 13. O-O-O
+{ And this transposes to the main tabiya of this variation, analyzed in great detail in the main part of the course. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "37"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Nc6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... h6 8. Bh4 Qb6
+{ The new trend of the Poisoned pawn variation. Black invokes an extra move ...h6 pushing the Bishop away and comes out with her highness to exert pressure on the b2 pawn. }
+9. a3
+{ Here  9.Nb3  fails to  9...Qe3+  and the f4 pawn is falling.   And  9.Qd2  is a different story altogether. I generally don't like forcing lines and giving away the b2 pawn.   So that leaves the key option  9.a3  to spring in action. With the obvious fact that now Black cannot take on  9...Qxb2  due to  10.Na4  trapping the Queen. That is the main point of this quiet move 9. a3. }
+9... Nc6
+{ Exerting pressure on the d4 Knight but we can now bring the Bishop to f2. }
+10. Bf2 Qc7
+{ As once again  10...Qxb2  fails to  11.Na4  ,  Black has no other option but to retreat. }
+11. Qf3 { Coming in with our forces. Long castling is one of the ideas here. }
+11... e5
+{ If Black tries to force matters then we can capture on c6 and shut the c8 Bishop with f5. }
+12. Nxc6 bxc6 13. f5
+{ Already a strong novelty. It looks very logical to me to shut in the c8 Bishop and next long castling is on the agenda. }
+13... d5
+{ Black should hurry with the break in the center. Otherwise he will be doomed to passivity and obtain no counterplay. }
+14. O-O-O Be7
+{ 14...Bb7  blocks the b-file and we can continue with  15.Bh4  targetting the f6 Knight which is holding the d5 pawn and if Black releases the tension by  15...d4  we have this nice Knight maneuver with  16.Nb1  and Nd2, and we are slightly better. With the text move, Black leaves the b-file open to operate with his Rook coming to b8. }
+15. g4 Rb8 16. h4
+{ Time to roll on the other side of the board to create some play. This seems like a good moment to stop in the Quickstarter guide - you can check the line in greater detail in the corresponding chapter in the main part of the course. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "38"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 7...Be7, 8...h6"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ Looks logical as now  6...e5  doesn't make sense. In most of White's other options against the Najdorf, Black has both 6...e6 and 6...e5 as options but only here it narrows down to one, 6...e6, as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Be7 { Looks logical to unpin the Knight on f6. } 8. Qf3
+{ The Queen is more active here on f3 where it can go to g3 at some instances and also mainly prevents Black's regrouping of pieces by b5-Bb7 due to the blow with e5. Moreover, after long castling which is coming next, the d-file is left free for the Rook to operate.   Having said that, here if  8.Qe2  like in the line of 7...Nbd7, it fails to  8...h6  9.Bh4  Nxe4  10.Bxe7  Nxc3  That's the problem when the Black Bishop is on e7. So beware!! And don't fall into this cunning trap. }
+8... h6
+{ This is one more direction for Black. But it feels premature as it only weakens his position. }
+9. Bh4 g5
+{ This is known as the Gothenburg variation named after the famous Gothenburg event of 1955 where the Soviet trio of Geller, Spassky and Keres score some spectacular wins for White against respectively Panno, Pilnik and even Miguel Najdorf himself. It's a highly risky option for Black as it strips apart the Kingside, but White ought to know what he is doing in order to punish it, otherwise, it is not going to be easy.   This used to be popular before and once in a while some grandmasters revive the line but now it is in the graveyard as White found modern ways to treat this tabiya and gain an advantage. }
+10. fxg5 { Grabbing the pawn. } 10... Nfd7
+{ 10...hxg5  11.Bxg5  Nbd7  12.O-O-O  transposes to the 9...Nbd7 10.O-O-O g5 11.fxg5 line. After the text move, Black has got good control over the e5 square but the problem is that his King is vulnerable. }
+11. Qh5
+{ 11.Nxe6  fxe6  12.Qh5  Kf8  13.Bb5!!  Rh7!!  used to be one such crazy line, but Black kinds of hold there in the complex positions though it definitely looks dangerous. }
+11... Ne5
+{ Renewing communications and as well securing the pawn on e6 by opening up the diagonal for the c8 Bishop. }
+12. Bf2 { This is the simple solution for White to gain the upper hand. } 12...
+Bxg5 13. h4 Be7 14. O-O-O
+{ And White has finished his development. With the highness on h5 Black's position is shaky. In the theoretical chapter, you can check this line in greater detail. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "39"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: 7...Be7, 8...Qc7, 10...h6 "]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Be7 { Looks logical to unpin the Knight on f6. } 8. Qf3
+{ The Queen is more active here on f3 where it can go to g3 at some instances and also mainly prevents Black's regrouping of pieces by b5-Bb7 due to the blow with e5. Moreover, after long castling which is coming next, the d-file is left free for the Rook to operate.   Having said that, here if  8.Qe2  like in the line of 7...Nbd7, it fails to  8...h6  9.Bh4  Nxe4  10.Bxe7  Nxc3  That's the problem when the Black Bishop is on e7. So beware!! And don't fall into this cunning trap. }
+8... Qc7
+{ Keeping control over the e5 square.  8...Nbd7  9.O-O-O  Qc7  leads to the same story. }
+9. O-O-O Nbd7
+{ Next, Black will follow it with ...b5-Bb7. This is an ideal Black setup. The only question is whether he is in time before White starts the attack. }
+10. g4
+{ And here Anish has recommended two directions in his course. One is  10...h6  and the other one is  10...b5  . }
+10... h6
+{ The idea of this move is that after White captures on f6, he is not able to push g5 which was his main intention, due to the pawn on h6. So for the time being Black restricts this plan from White. }
+11. Bxf6 { Anyway we go for it as we can follow up our g5 plan by h4. } 11...
+Bxf6
+{ Obviously Black takes with the Bishop to keep pressure on the d4 Knight.  11...Nxf6  is bad and gives White a free hand after  12.h4  . }
+12. h4 { Renewing the threat of g5. } 12... g5
+{ was played is some games with the intention to stop our advance but backfires badly. }
+13. hxg5 hxg5 14. e5
+{ And White is breaking into Black's camp. Check the analysis in the corresponding chapter for more details about this razor-sharp variation. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "40"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: Mainline with 13. f5 Nc5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Be7 { Looks logical to unpin the Knight on f6. } 8. Qf3
+{ The Queen is more active here on f3 where it can go to g3 at some instances and also mainly prevents Black's regrouping of pieces by b5-Bb7 due to the blow with e5. Moreover, after long castling which is coming next, the d-file is left free for the Rook to operate.   Having said that, here if  8.Qe2  like in the line of 7...Nbd7, it fails to  8...h6  9.Bh4  Nxe4  10.Bxe7  Nxc3  That's the problem when the Black Bishop is on e7. So beware!! And don't fall into this cunning trap. }
+8... Qc7
+{ Keeping control over the e5 square.  8...Nbd7  9.O-O-O  Qc7  leads to the same story. }
+9. O-O-O Nbd7
+{ Next, Black will follow it with ...b5-Bb7. This is an ideal Black setup. The only question is whether he is in time before White starts the attack. }
+10. g4
+{ And here Anish has recommended two directions in his course. One is  10...h6  and the other one is  10...b5  . }
+10... b5
+{ So if Black achieves his ideal setup: that is Bishop on b7 then ...b4 is a strong threat. White should already act quickly here not to lose the momentum for the attack. }
+11. Bxf6 { White gives the Bishop to roll the g-pawn. } 11... Nxf6 12. g5
+{ The main point behind capturing on f6 is to advance our pawns as far as possible, focusing on the Black King and making short castling quite dangerous for Black. }
+12... Nd7 13. f5 { Seizing the initiative. } 13... Nc5
+{ If Black wants to renew his c8 Bishop, then the problem is that the f6 square is not guarded. }
+14. f6 { Springing into action. } 14... gxf6 15. gxf6 Bf8 16. Rg1
+{ Not allowing Black to move his h8 Rook to g8 and also there are some stunning ideas like Rg7 in the future. White has a nice position here and in the theoretical chapter, you can check the lines for some deeper analysis. }
+*
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "41"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: Mainline with 13. f5 Bxg5"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Be7 { Looks logical to unpin the Knight on f6. } 8. Qf3
+{ The Queen is more active here on f3 where it can go to g3 at some instances and also mainly prevents Black's regrouping of pieces by b5-Bb7 due to the blow with e5. Moreover, after long castling which is coming next, the d-file is left free for the Rook to operate.   Having said that, here if  8.Qe2  like in the line of 7...Nbd7, it fails to  8...h6  9.Bh4  Nxe4  10.Bxe7  Nxc3  That's the problem when the Black Bishop is on e7. So beware!! And don't fall into this cunning trap. }
+8... Qc7
+{ Keeping control over the e5 square.  8...Nbd7  9.O-O-O  Qc7  leads to the same story. }
+9. O-O-O Nbd7
+{ Next, Black will follow it with ...b5-Bb7. This is an ideal Black setup. The only question is whether he is in time before White starts the attack. }
+10. g4
+{ And here Anish has recommended two directions in his course. One is  10...h6  and the other one is  10...b5  . }
+10... b5
+{ So if Black achieves his ideal setup: that is Bishop on b7 then ...b4 is a strong threat. White should already act quickly here not to lose the momentum for the attack. }
+11. Bxf6 { White gives the Bishop to roll the g-pawn. } 11... Nxf6 12. g5
+{ The main point behind capturing on f6 is to advance our pawns as far as possible, focusing on the Black King and making short castling quite dangerous for Black. }
+12... Nd7 13. f5 { Seizing the initiative. } 13... Bxg5+
+{ Capturing the pawn is one of the mainlines here. } 14. Kb1 O-O
+{ At some point Black players tried this move as well to hold the game but White got a pleasant edge. }
+15. fxe6 Nb6
+{ 15...fxe6  is a blunder due to  16.Qg2  and White wins as Black is unable to cope with double threats: his Bishop on g5 is hanging and the pawn on e6 as well. }
+16. Nd5 { Yes, squeezing in. } 16... Nxd5 17. exd5 { Dominating pawns. } 17...
+fxe6 18. Qg4 e5
+{ The only sensible move, otherwise White will take the pawn on e6 next. } 19.
+Ne6
+{ And here comes the impressive novelty. Before, only  19.Qxg5  was played and play might continue with  19...exd4  20.Bd3  g6  21.Rhf1  Qg7  22.Rxf8  Qxf8  and though it looks dangerous for Black he is doing fine in the ensuing complications. One enthralling line here is  23.Bxg6  hxg6  24.Qxg6  Qg7  25  Qe8  Kh7  26.Rf1  threatening Rf7 to win the Queen  26...Kh6  27.Qe1  and here comes the mind-blowing defensive resource of  27...Kh5!!  and Black holds. }
+19... Bh6 20. Qe2 { Drifting way from the pin along the c8-g4 diagonal. } 20...
+Bxe6 21. dxe6
+{ Followed by Bg2 and White is taking over thanks to his monster on e6. } *
+
+[Event "?"]
+[Site "?"]
+[Date "????.??.??"]
+[Round "42"]
+[White "Quickstarter Guide Part 1: Sicilian Defence"]
+[Black "Najdorf Sicilian: Mainline with 13.f5 O-O"]
+[Result "*"]
+
+1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6
+{ The Najdorf!! The opening is named after the Polish-Argentine grandmaster, Miguel Najdorf, although he was not the first strong player to play the variation. Many players have lived by the Najdorf, notably Bobby Fischer and Garry Kasparov and recently Mr. Anish Giri :@@EndBracket@@ has been a successful ambassador of this opening.   He not only made an impressive course but also lived through this opening for so many years. And one more @@StartBracket@@ actually three more :@@EndBracket@@@@EndBracket@@ name comes to my mind: Maxim Vachier Lagrave @@StartBracket@@MVL@@EndBracket@@, one person but three names, lol, who made an immense contribution to this opening by playing it consistently over the years. }
+6. Bg5
+{ I was struggling with my choice against the Najdorf and it took the most of my time to come up with a direction. I was mainly hesitating between 6. Be3 the English attack and 6. Bg5, and finally decided to dive deep into the ocean of crazy razor sharp positions after 6. Bg5. Yes, we enter into the world of topsy-turvy battles. This is the most principled mainline, which always has a dangerous reputation and indeed it still holds to the test of being deadly as you can witness the recent duel between Caruana-Vachier in Candidates 2020-2021 where it proved its worth.   I have seen many Najdorf players being afraid to face this move but the only point is that it involves a lot of theory and long lines. But at some point, if you want to be a good chess player, you have to employ principled main lines and of course, when you play principled lines it is bound to happen that you have to enter long lines. The point of the move 6. Bg5 is obviously to keep pressure on the f6 Knight and follow up with f4-Qf3 and long castle. }
+6... e6
+{ This looks logical as now  6...e5  doesn't make sense. Everywhere else Black has both these options of 6...e6 and 6...e5 but only here it narrows down to one that is 6...e6 as with the Bishop on g5 already, it would look dubious to weaken the d5 square since the f6 Knight is already pinned. }
+7. f4 { The immediate threat is e5 to trap the Knight on f6 which is pinned. }
+7... Be7 { Looks logical to unpin the Knight on f6. } 8. Qf3
+{ The Queen is more active here on f3 where it can go to g3 at some instances and also mainly prevents Black's regrouping of pieces by b5-Bb7 due to the blow with e5. Moreover, after long castling which is coming next, the d-file is left free for the Rook to operate.   Having said that, here if  8.Qe2  like in the line of 7...Nbd7, it fails to  8...h6  9.Bh4  Nxe4  10.Bxe7  Nxc3  That's the problem when the Black Bishop is on e7. So beware!! And don't fall into this cunning trap. }
+8... Qc7
+{ Keeping control over the e5 square.  8...Nbd7  9.O-O-O  Qc7  leads to the same story. }
+9. O-O-O Nbd7
+{ Next, Black will follow it with ...b5-Bb7. This is an ideal Black setup. The only question is whether he is in time before White starts the attack. }
+10. g4
+{ And here Anish has recommended two directions in his course. One is  10...h6  and the other one is  10...b5  . }
+10... b5
+{ So if Black achieves his ideal setup: that is Bishop on b7 then ...b4 is a strong threat. White should already act quickly here not to lose the momentum for the attack. }
+11. Bxf6 { White gives the Bishop to roll the g-pawn. } 11... Nxf6 12. g5
+{ The main point behind capturing on f6 is to advance our pawns as far as possible, focusing on the Black King and making short castling quite dangerous for Black. }
+12... Nd7 13. f5 { Seizing the initiative. } 13... O-O
+{ The Modern line developed in the late 20s. At first, though it looks very dangerous for Black to castle with our pawn already advanced much further but Black with computer-like defense parries the attack. This was one of the main recommendations of the Twitter King, Anish Giri in his Chessable course. }
+14. Rg1
+{ Simple chess, holding the g5 pawn and threatening f6 next. The Rook belongs on the g-file.  14.Qh5  b4  15.Rd3  is crazy, leading to concrete forced stuff, but Black is holding there with computer-like defense. So we are not heading there as it is already well analyzed and explored @@StartBracket@@and concluded to be drawn, in fact@@EndBracket@@. }
+14... b4
+{ Disturbing the Knight on c3 before playing e5. Otherwise White will get the square d5 for his c3 Knight. }
+15. Nce2 e5
+{ Pushing both the Knights back as they were creating a ruckus in Black's camp. }
+16. f6 { Time to strike. No more of this going back business. } 16... exd4
+{ The only move, otherwise, the d4 Knight will head to f5. } 17. fxe7 Re8 18.
+Nxd4
+{ The main move. Apart from this,  18.Nf4  and  18.e5  which are two really good tries from White's side as discussed in alternative variations in the main Najdorf chapter. }
+18... g6
+{ Black is relieved with this move that the Nf5 jump is stopped, or so he thought... }
+19. Nf5
+{ Played in four correspondence games where White won all of them. Brilliant statistics. }
+19... gxf5 20. exf5 Bb7 21. Qe3
+{ Supporting the e7 pawn and next, we will seal it with f6. This seems like a good moment to stop. In the theoretical chapter, the analysis continues for a couple of moves more. }
+*

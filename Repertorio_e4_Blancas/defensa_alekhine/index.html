@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Entrenador de Aperturas v1.0.0</title>
+<link rel="icon" href="../shared/imgs/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../shared/imgs/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../shared/imgs/favicon-16.png">
+<link rel="stylesheet" href="../shared/css/blast.css">
+<link rel="stylesheet" href="../shared/css/styles.css">
+<script>
+(function(){try{var t=localStorage.getItem('chess_sys_ui_theme');document.documentElement.setAttribute('data-ui-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-ui-theme','light');}})();
+</script>
+</head>
+<body>
+<div class="app-shell">
+
+<!-- ══════════════════════════════════════════
+     BARRA LATERAL (SIDEBAR)
+══════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-top">
+      <div class="sidebar-brand-title-block" onclick="showTab('overview')" style="cursor:pointer">
+        <div class="brand-subtitle">Entrenador de Aperturas v1.0.0</div>
+        <div class="brand-opening-name" id="h-name">Alekhine Defense</div>
+      </div>
+      <button class="sidebar-hamburger" id="sidebar-hamburger" onclick="toggleMobileSidebar()" aria-label="Alternar menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="sidebar-collapsible" id="sidebar-collapsible">
+    <div class="sidebar-stats">
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-val" id="h-mastery">0%</span>
+        <span class="sidebar-stat-lbl">Dominio</span>
+      </div>
+      <div class="sidebar-stat">
+        <span class="sidebar-stat-val" id="h-streak">0</span>
+        <span class="sidebar-stat-lbl">Racha</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Navegación</div>
+      <a class="nav-item" href="../index.html">
+        <span class="nav-icon">⌂</span> Catálogo Principal
+      </a>
+
+      <div class="nav-section-label u-inline-1">Estudio</div>
+      <button class="nav-item active" data-tab="overview" onclick="showTab('overview')">
+        <span class="nav-icon">◈</span> Resumen
+      </button>
+      <button class="nav-item" data-tab="replay" onclick="showTab('replay')">
+        <span class="nav-icon">▶</span> Catálogo de Variantes
+      </button>
+      
+      <div class="nav-section-label u-inline-1">Práctica</div>
+      <button class="nav-item" data-tab="variations" onclick="showTab('variations')">
+        <span class="nav-icon">⟳</span> Adivina el Movimiento
+      </button>
+      <button class="nav-item" data-tab="reconstruction" onclick="showTab('reconstruction')">
+        <span class="nav-icon">♜</span> Memorizar Variante
+      </button>
+
+      <div class="nav-section-label u-inline-1">Sistema de Aprendizaje</div>
+      <button class="nav-item" data-tab="daily" onclick="showTab('daily')">
+        <span class="nav-icon">📅</span> Plan Diario
+      </button>
+      <button class="nav-item" data-tab="progress" onclick="showTab('progress')">
+        <span class="nav-icon">📈</span> Progreso
+      </button>
+    </nav>
+
+    <div class="sidebar-nav" style="flex:0;padding-top:4px">
+      <div class="nav-section-label u-inline-1">Información</div>
+      <button class="nav-item" onclick="openModal('modal-guide')">
+        <span class="nav-icon">📖</span> Guía de Uso
+      </button>
+      <button class="nav-item" onclick="openModal('modal-credits')">
+        <span class="nav-icon">⚖</span> Créditos y Licencia
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="sidebar-footer-btn" onclick="openModal('modal-settings')">
+        ⚙ Configuración
+      </button>
+      <div class="sidebar-res-note">
+        🖥 Resolución mínima recomendada: <strong>1800×1600 px</strong>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════
+     CONTENIDO PRINCIPAL
+══════════════════════════════════════════ -->
+<div class="main-content">
+
+  <!-- Barra Superior -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-sm sidebar-toggle-desktop" id="sidebar-collapse-btn" onclick="toggleDesktopSidebar()" title="Mostrar u ocultar el menú lateral" aria-label="Mostrar u ocultar menú">
+          ☰ Menú
+        </button>
+        <div class="topbar-breadcrumb">
+          <span class="crumb-root">Entrenador de Aperturas v1.0.0</span>
+          <span class="crumb-sep">›</span>
+          <span class="crumb-active" id="topbar-tab-label">Resumen</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost btn-sm" href="../index.html" title="Regresar al catálogo principal de aperturas">⌂ Catálogo Principal</a>
+        <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('replay')">Catálogo de Variantes</button>
+        <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('overview')">Resumen</button>
+        <button class="btn btn-primary btn-sm" onclick="showTab('daily')">Plan Diario</button>
+      </div>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: RESUMEN (DOMINIO DEL REPERTORIO Y LÍNEAS)
+══════════════════════════════════════════════ -->
+<section class="view active" id="view-overview">
+<div class="view-inner">
+  <div class="u-inline-8">
+    <div class="section-eye" id="ov-subtitle">Sistema de Aperturas de Ajedrez</div>
+    <div class="section-title"><span id="ov-name">Alekhine Defense</span></div>
+    <div class="page-title-rule"></div>
+    <div class="u-inline-9" id="ov-tags"></div>
+  </div>
+
+  <!-- Dominio General del Repertorio -->
+  <div class="panel overview-summary-panel" style="margin-bottom:20px">
+    <div class="panel-label">Dominio del Repertorio</div>
+    <div class="u-inline-15">
+      <div class="prog-bar u-inline-16"><div class="prog-fill u-inline-17" id="ov-prog"></div></div>
+      <div class="mono u-inline-18" id="ov-pct">0%</div>
+    </div>
+    <div class="overview-stats-4">
+      <div class="stat-card u-inline-20"><div class="stat-val u-inline-21" id="ov-s-vars">0</div><div class="stat-lbl">Variantes</div></div>
+      <div class="stat-card u-inline-20"><div class="stat-val green u-inline-21" id="ov-s-mast">0</div><div class="stat-lbl">Dominadas</div></div>
+      <div class="stat-card u-inline-20"><div class="stat-val u-inline-21" id="ov-s-drills">0</div><div class="stat-lbl">Intentos</div></div>
+      <div class="stat-card u-inline-20"><div class="stat-val gold u-inline-21" id="ov-s-streak">0</div><div class="stat-lbl">Días Racha</div></div>
+    </div>
+  </div>
+
+  <!-- Dominio por Línea -->
+  <div class="panel" style="margin-bottom:22px">
+    <div class="panel-label">Dominio por Línea</div>
+    <div id="ov-line-mastery"></div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: CATÁLOGO DE VARIANTES
+══════════════════════════════════════════════ -->
+<section class="view" id="view-replay">
+<div class="view-inner">
+  <div class="section-eye">Modo de Estudio</div>
+  <div class="section-title">Catálogo de Variantes</div>
+  <div class="page-title-rule"></div>
+
+  <div id="ov-list-view">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <div class="cta-label">Explorador de Variantes</div>
+        <div class="cta-desc">Selecciona cualquier variante del repertorio para recorrerla jugada a jugada.</div>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" onclick="ovOpenVar(randVarIdx())">🎲 Variante Aleatoria</button>
+      </div>
+    </div>
+    <div id="ov-var-list"></div>
+  </div>
+
+  <div id="ov-study-view" style="display:none">
+  <div class="board-workspace-grid">
+    <!-- Columna Izquierda: Tablero y Barra de Botones Consistente -->
+    <div class="board-col">
+      <div class="board-outer">
+        <div class="cg-wrap-board" id="ov-board"></div>
+      </div>
+      <div class="board-controls board-controls-compact">
+        <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="ovReset()" title="Ir al inicio de la variante" aria-label="Ir al inicio">|&lt;-</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="ovStep(-1)" title="Retroceder una media jugada" aria-label="Jugada anterior">&lt;</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="ovStep(1)" title="Avanzar una media jugada" aria-label="Jugada siguiente">&gt;</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="ovFwd()" title="Ir al final de la variante" aria-label="Ir al final">-&gt;|</button>
+        <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="ovFlip()" title="Girar tablero" aria-label="Girar tablero">⇅</button>
+      </div>
+    </div>
+
+    <!-- Columna Derecha: Encabezado y Notación -->
+    <div>
+      <div style="margin-bottom:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div>
+            <div style="font-size:16px;color:var(--navy);font-weight:700" id="ov-var-title">—</div>
+            <div style="font-size:11px;color:var(--text-faint)" id="ov-var-meta"></div>
+          </div>
+          <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
+            <button type="button" class="help-tooltip-btn" aria-label="Ayuda del Catálogo de Variantes">?</button>
+            <div class="help-tooltip-bubble">Usa los botones inferiores o haz clic directamente sobre cualquier jugada o subvariante para navegar por la línea y revisar sus anotaciones.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pgn-line pgn-scroll-panel" id="ov-pgn"></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: ADIVINA EL MOVIMIENTO
+══════════════════════════════════════════════ -->
+<section class="view" id="view-variations">
+<div class="view-inner">
+  <div class="section-eye">Modo de Práctica</div>
+  <div class="section-title">Adivina el Movimiento</div>
+  <div class="page-title-rule"></div>
+
+  <div id="vt-list-view">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <div class="cta-label">Adivina el Movimiento — Reconocer y Recordar</div>
+        <div class="cta-desc">Elige una variante. Se te mostrarán posiciones aleatorias de esa línea con el nombre siempre visible. Tu objetivo es reconocer la posición y ejecutar la siguiente jugada correcta (10 posiciones por intento, busca el 100% sin pistas).</div>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" onclick="recallStart(randVarIdx())">🎲 Variante Aleatoria</button>
+      </div>
+    </div>
+    <div class="panel-label" style="margin-top:4px">Elige una Variante para Practicar:</div>
+    <div id="vt-list" style="margin-top:10px"></div>
+  </div>
+
+  <div id="vt-train-view" style="display:none">
+    <div class="board-workspace-grid">
+      <div class="board-col">
+        <div class="board-outer">
+          <div class="cg-wrap-board" id="vt-board"></div>
+        </div>
+        <div class="board-controls board-controls-compact">
+          <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="vtFlip()" title="Girar tablero" aria-label="Girar tablero">⇅</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="vtHint()" id="vt-hint-btn" title="Mostrar pista progresiva" aria-label="Mostrar pista">👁 Pista</button>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="recallNextPos()" title="Saltar a la siguiente posición" aria-label="Saltar posición">→</button>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:12px">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span style="font-size:16px;color:var(--navy);font-weight:700" id="vt-name">—</span>
+            <span class="eco-pill" id="vt-eco-tag" style="display:none"></span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+          <div class="mode-explainer" style="margin:0">Posición aleatoria de esta variante. ¿Cuál es la siguiente jugada?</div>
+          <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
+            <button type="button" class="help-tooltip-btn" aria-label="Ayuda de Adivina el Movimiento">?</button>
+            <div class="help-tooltip-bubble">Identifica la posición mostrada en el tablero y realiza la siguiente jugada teórica correcta arrastrando la pieza o haciendo clic en origen y destino.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-label" id="vt-status-label">¿Cuál es la siguiente jugada?</div>
+          <div id="vt-status" style="font-size:14px;color:var(--text-muted);margin-bottom:8px">Realiza la jugada/movimiento que sigue en la variante.</div>
+          <div id="vt-fb"></div>
+          <div id="vt-after-answer" style="display:none;margin-top:10px">
+            <div class="pgn-line" id="vt-answer-pgn" style="margin-bottom:10px"></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="recallNextPos()" style="width:100%;justify-content:center">Siguiente Posición →</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-label">Progreso de la Sesión</div>
+          <div class="stats-grid sg3" style="gap:8px;margin-bottom:10px">
+            <div class="stat-card" style="padding:10px"><div class="stat-val" style="font-size:20px" id="vt-done">0</div><div class="stat-lbl">Vistas</div></div>
+            <div class="stat-card" style="padding:10px"><div class="stat-val green" style="font-size:20px" id="vt-correct">0</div><div class="stat-lbl">Aciertos</div></div>
+            <div class="stat-card" style="padding:10px"><div class="stat-val red" style="font-size:20px" id="vt-wrong">0</div><div class="stat-lbl">Errores</div></div>
+          </div>
+          <div class="prog-bar" style="height:4px"><div class="prog-fill green" id="vt-prog" style="width:0%"></div></div>
+          <div class="mono" style="font-size:10px;color:var(--text-faint);margin-top:3px" id="vt-prog-txt">0/10 posiciones (0% precisión)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: MEMORIZAR VARIANTE
+══════════════════════════════════════════════ -->
+<section class="view" id="view-reconstruction">
+<div class="view-inner">
+  <div class="section-eye">Modo de Práctica</div>
+  <div class="section-title">Memorizar Variante</div>
+  <div class="page-title-rule"></div>
+  <div id="rc-intro">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <div class="cta-label">Memorizar Variante — Juega la Línea Completa</div>
+        <div class="cta-desc">Juega toda la variante desde la jugada 1 como en una partida real. El entrenador responderá automáticamente por el rival. Completa la secuencia de memoria sin ayudas para dominar la línea.</div>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-primary" onclick="rcStartRandom()">🎲 Variante Aleatoria</button>
+      </div>
+    </div>
+    <div class="panel-label" style="margin-top:4px">O elige una variante:</div>
+    <div id="rc-var-list" style="margin-top:10px"></div>
+  </div>
+
+  <div id="rc-active" style="display:none">
+    <div class="board-workspace-grid">
+      <div class="board-col">
+        <div class="board-outer">
+          <div class="cg-wrap-board" id="rc-board"></div>
+        </div>
+        <div class="board-controls board-controls-compact">
+          <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="rcFlip()" title="Girar tablero" aria-label="Girar tablero">⇅</button>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="rcReset()" title="Reiniciar variante" aria-label="Reiniciar variante">↺</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="rcHint()" id="rc-hint-btn" title="Mostrar pista progresiva" aria-label="Mostrar pista">👁 Pista</button>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:12px">
+          <div>
+            <div style="font-size:16px;color:var(--navy);font-weight:700" id="rc-var-name">—</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+          <div class="mode-explainer" id="rc-instruction-text" style="margin:0">Juegas con Negras. Reproduce la variante de memoria.</div>
+          <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
+            <button type="button" class="help-tooltip-btn" aria-label="Ayuda de interacción">?</button>
+            <div class="help-tooltip-bubble">Arrastra una pieza hasta su casilla destino o haz clic en la pieza y luego en la casilla para realizar tu jugada.</div>
+          </div>
+        </div>
+        <div class="panel" style="margin-bottom:12px">
+          <div class="panel-label" id="rc-status-lbl">Tu Turno</div>
+          <div id="rc-status" style="font-size:14px;color:var(--text-muted)">Esperando tu movimiento...</div>
+          <div id="rc-fb"></div>
+        </div>
+        <div class="panel">
+          <div class="pgn-line" id="rc-history" style="min-height:28px"></div>
+          <div style="margin-top:10px">
+            <div class="prog-bar" style="height:4px"><div class="prog-fill green" id="rc-prog" style="width:0%"></div></div>
+            <div style="font-size:10px;color:var(--text-faint);margin-top:3px" id="rc-prog-txt">0/0 jugadas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: PLAN DIARIO
+══════════════════════════════════════════════ -->
+<section class="view" id="view-daily">
+<div class="view-inner">
+  <div class="section-eye">Sistema de Aprendizaje</div>
+  <div class="section-title">Plan Diario</div>
+  <div class="page-title-rule"></div>
+  <div class="cta-banner" id="daily-main-banner">
+    <div class="cta-text">
+      <div class="cta-label">Entrenamiento Diario</div>
+      <div class="cta-desc" id="daily-cta-desc">Completa las tareas de hoy en orden. Cada tarea te llevará directamente al modo correspondiente.</div>
+    </div>
+    <div class="cta-actions">
+      <button class="btn btn-primary" id="daily-start-btn" onclick="dailyStartCurrent()">▶ Comenzar Entrenamiento</button>
+    </div>
+  </div>
+
+  <div class="panel u-inline-79">
+    <div class="u-inline-80">
+      <div class="panel-label u-inline-58">Progreso Semanal</div>
+      <span class="mono u-inline-48" id="week-label">Días 1–7</span>
+    </div>
+    <div class="day-strip" id="week-strip"></div>
+  </div>
+
+  <div class="panel u-inline-79">
+    <div class="u-inline-81">
+      <div class="panel-label u-inline-58">Seguimiento de 30 Días</div>
+      <span class="mono u-inline-59" id="month-done-lbl">0/30 días</span>
+    </div>
+    <div class="month-dots" id="month-dots"></div>
+  </div>
+
+  <div class="panel u-inline-79">
+    <div class="u-inline-82">
+      <div class="panel-label u-inline-58" id="today-plan-label">Plan de Hoy — Día 1</div>
+    </div>
+    <div id="daily-plan-items"></div>
+    <div id="daily-next-area" class="u-inline-83">
+      <button class="btn btn-primary u-inline-23" id="daily-next-btn" onclick="dailyNextTask()">→ Siguiente Tarea</button>
+    </div>
+    <div class="u-inline-25">
+      <button class="btn btn-gold" id="daily-complete-btn" onclick="markDayComplete()">✓ Marcar Día Completado</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     PESTAÑA: PROGRESO
+══════════════════════════════════════════════ -->
+<section class="view" id="view-progress">
+<div class="view-inner">
+  <div class="section-eye">Estadísticas de Entrenamiento</div>
+  <div class="section-title">Tu Progreso</div>
+  <div class="page-title-rule"></div>
+  <div class="panel progress-day-panel">
+    <div class="panel-label">Registro de Días</div>
+    <div id="p-day-tracker" class="progress-day-tracker"></div>
+  </div>
+
+  <div class="stats-grid sg4 u-inline-86">
+    <div class="stat-card"><div class="stat-val" id="p-mastery">0%</div><div class="stat-lbl">Dominio</div></div>
+    <div class="stat-card"><div class="stat-val green" id="p-acc">0%</div><div class="stat-lbl">Precisión</div></div>
+    <div class="stat-card"><div class="stat-val gold" id="p-streak">0</div><div class="stat-lbl">Días Racha</div></div>
+    <div class="stat-card"><div class="stat-val" id="p-total">0</div><div class="stat-lbl">Ejercicios Totales</div></div>
+  </div>
+
+  <div class="progress-two-col">
+    <div>
+      <div class="sep-label"><span>Por Variante</span></div>
+      <div class="progress-checklist-help">Progreso general de aprendizaje por cada variante. Haz clic para practicarla en Memorizar Variante.</div>
+      <div id="p-var-list"></div>
+    </div>
+    <div>
+      <div class="sep-label"><span>Control Manual de Dominio</span></div>
+      <div class="progress-checklist-help">Usa esta lista para marcar manualmente las líneas que ya juegas con confianza.</div>
+      <div class="panel">
+        <div id="ov-checklist"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sep-label"><span>Logros</span></div>
+  <div id="achievements"></div>
+
+  <div class="u-inline-87">
+    <button class="btn btn-ghost btn-sm u-inline-88" onclick="openModal('modal-reset')">⚠ Reiniciar Todo el Progreso</button>
+  </div>
+</div>
+</section>
+
+</div><!-- .main-content -->
+</div><!-- .app-shell -->
+
+<!-- MODAL DE CONFIGURACIÓN -->
+<div class="modal-overlay" id="modal-settings">
+  <div class="modal-box modal-box-wide">
+    <div class="modal-title">Configuración</div>
+    <div class="modal-scroll-body">
+      <div class="u-inline-79">
+        <div class="panel-label">Bando que Juegas (orientación del tablero)</div>
+        <div class="u-inline-89">
+          <button class="btn btn-sm u-inline-90" id="side-w" onclick="setSide('white', true)">⬜ Blancas</button>
+          <button class="btn btn-sm u-inline-90" id="side-b" onclick="setSide('black', true)">⬛ Negras</button>
+        </div>
+      </div>
+
+      <div class="u-inline-79">
+        <div class="panel-label">Tema de la interfaz (Claro / Oscuro)</div>
+        <div class="u-inline-89">
+          <button class="btn btn-sm u-inline-90" id="uitheme-light" onclick="setUiThemePref('light', false)">☀ Modo Claro</button>
+          <button class="btn btn-sm u-inline-90" id="uitheme-dark" onclick="setUiThemePref('dark', false)">☾ Modo Oscuro</button>
+        </div>
+      </div>
+
+      <div class="u-inline-79">
+        <div class="panel-label">Estilo de Tablero</div>
+        <div class="u-inline-89" style="flex-wrap:wrap">
+          <button class="btn btn-sm u-inline-90" id="btheme-classic" onclick="setBoardThemePref('classic', true)">
+            <span class="theme-swatch"><span style="background:#f0d9b5"></span><span style="background:#b58863"></span></span> Clásico
+          </button>
+          <button class="btn btn-sm u-inline-90" id="btheme-gray" onclick="setBoardThemePref('gray', true)">
+            <span class="theme-swatch"><span style="background:#dee3e6"></span><span style="background:#8ca2ad"></span></span> Gris (Lichess)
+          </button>
+          <button class="btn btn-sm u-inline-90" id="btheme-green" onclick="setBoardThemePref('green', true)">
+            <span class="theme-swatch"><span style="background:#eeeed2"></span><span style="background:#769656"></span></span> Verde (Chess.com)
+          </button>
+        </div>
+      </div>
+
+      <div class="u-inline-79">
+        <div class="panel-label">Estilo de Piezas</div>
+        <div class="piece-grid-selector">
+          <button class="btn btn-sm piece-opt-btn" id="pset-merida-shadow" onclick="setPieceSetPref('merida-shadow', true)">
+            <img src="../shared/pieces/merida-shadow/wn.png" alt="Merida Shadow">
+            <span>Merida Shadow</span>
+          </button>
+          <button class="btn btn-sm piece-opt-btn" id="pset-merida-new" onclick="setPieceSetPref('merida-new', true)">
+            <img src="../shared/pieces/merida-new/wn.svg" alt="Merida Vector">
+            <span>Merida Vector</span>
+          </button>
+          <button class="btn btn-sm piece-opt-btn" id="pset-alpha" onclick="setPieceSetPref('alpha', true)">
+            <img src="../shared/pieces/alpha/wn.svg" alt="Alpha">
+            <span>Alpha</span>
+          </button>
+          <button class="btn btn-sm piece-opt-btn" id="pset-chessmonk" onclick="setPieceSetPref('chessmonk', true)">
+            <img src="../shared/pieces/chessmonk/wn.svg" alt="Chessmonk">
+            <span>Chessmonk</span>
+          </button>
+          <button class="btn btn-sm piece-opt-btn" id="pset-leipzig" onclick="setPieceSetPref('leipzig', true)">
+            <img src="../shared/pieces/leipzig/wn.svg" alt="Leipzig">
+            <span>Leipzig</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="u-inline-79">
+        <div class="panel-label">Notación Algebraica en Pantalla</div>
+        <div class="u-inline-89">
+          <button class="btn btn-sm u-inline-90" id="not-es" onclick="setNotationLang('es', true)">🇪🇸 Español (C, A, T, D, R)</button>
+          <button class="btn btn-sm u-inline-90" id="not-en" onclick="setNotationLang('en', true)">🌐 Internacional (N, B, R, Q, K)</button>
+        </div>
+      </div>
+
+      <div class="u-inline-79">
+        <div class="panel-label">Dibujo en el Tablero (flechas y círculos con clic derecho)</div>
+        <div class="u-inline-89">
+          <button class="btn btn-sm u-inline-90" id="draw-on" onclick="setBoardDrawingPref(true, true)">✏️ Activado</button>
+          <button class="btn btn-sm u-inline-90" id="draw-off" onclick="setBoardDrawingPref(false, true)">🚫 Desactivado</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="u-inline-91">
+      <button class="btn btn-primary u-inline-90" onclick="saveSettings()">Guardar</button>
+      <button class="btn btn-ghost u-inline-90" onclick="closeModal('modal-settings')">Cancelar</button>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+      <div class="panel-label" style="color:var(--red);margin-bottom:6px">Zona de Peligro</div>
+      <button class="btn btn-red btn-sm" onclick="closeModal('modal-settings');openModal('modal-reset')">⚠ Reiniciar Todo el Progreso</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE REINICIO -->
+<div class="modal-overlay" id="modal-reset">
+  <div class="modal-box">
+    <div class="modal-title u-inline-92">⚠ Reiniciar Todo el Progreso</div>
+    <p class="u-inline-93">Todas las estadísticas de sesión y datos de dominio se eliminarán permanentemente.</p>
+    <div class="u-inline-89">
+      <button class="btn btn-red u-inline-90" onclick="doReset()">Reiniciar Todo</button>
+      <button class="btn btn-ghost u-inline-90" onclick="closeModal('modal-reset')">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE GUÍA DE USO -->
+<div class="modal-overlay" id="modal-guide">
+  <div class="modal-box modal-box-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="modal-title" style="margin:0">📖 Guía de Uso por Sección</div>
+      <button class="btn btn-ghost btn-xs" onclick="closeModal('modal-guide')">✕ Cerrar</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="guide-item">
+        <div class="guide-item-title">◈ Resumen</div>
+        <p>Muestra el dominio general del repertorio y el progreso individual por cada línea seleccionada para estudio.</p>
+      </div>
+      <div class="guide-item">
+        <div class="guide-item-title">▶ Catálogo de Variantes</div>
+        <p>Permite seleccionar cualquier variante del repertorio y recorrerla jugada a jugada en el tablero completo con comentarios e insignias tácticas.</p>
+      </div>
+      <div class="guide-item">
+        <div class="guide-item-title">⟳ Adivina el Movimiento</div>
+        <p>Presenta 10 posiciones aleatorias dentro de una variante seleccionada (con su nombre visible) para que encuentres y ejecutes la siguiente jugada correcta.</p>
+      </div>
+      <div class="guide-item">
+        <div class="guide-item-title">♜ Memorizar Variante</div>
+        <p>Pone a prueba tu dominio completo: debes reproducir la línea entera desde la jugada 1 de memoria mientras el entrenador responde automáticamente por el bando contrario.</p>
+      </div>
+      <div class="guide-item">
+        <div class="guide-item-title">📅 Plan Diario y 📈 Progreso</div>
+        <p>Organiza tu estudio diario a razón de 1 variante por sesión diaria con seguimiento de 30 días, estadísticas de precisión, control manual de líneas dominadas y logros desbloqueables.</p>
+      </div>
+      <div class="guide-item">
+        <div class="guide-item-title">🖥 Requisitos de Visualización</div>
+        <p>Para una visualización óptima del tablero interactivo, la notación PGN y los paneles laterales de forma simultánea, se recomienda una <strong>resolución recomendada de pantalla de 1800×1600 px</strong>.</p>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:right">
+      <button class="btn btn-primary" onclick="closeModal('modal-guide')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE CRÉDITOS Y LICENCIA -->
+<div class="modal-overlay" id="modal-credits">
+  <div class="modal-box modal-box-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="modal-title" style="margin:0">⚖ Créditos y Licencia de Uso</div>
+      <button class="btn btn-ghost btn-xs" onclick="closeModal('modal-credits')">✕ Cerrar</button>
+    </div>
+    <div class="modal-scroll-body">
+      <div class="guide-item">
+        <div class="guide-item-title">📌 Créditos del Proyecto</div>
+        <ul class="ov-bullet-list" style="margin-top:6px">
+          <li><strong>Idea original:</strong> Concepto tomado y adaptado del Entrenador de Aperturas incluido al adquirir el paquete <em>Entrenador de Aperturas</em>.</li>
+          <li><strong>Dirección del proyecto, redacción de requerimientos, auditoría independiente y contribuciones de código:</strong> <strong>Raúl Oramas Bustillos</strong> (<a href="mailto:roramas@gmail.com" style="color:var(--navy);text-decoration:underline">roramas@gmail.com</a>).</li>
+          <li><strong>Generación automática de código:</strong> <strong>Gemini (IA de Google)</strong>, bajo las especificaciones, revisión y supervisión del autor del proyecto.</li>
+          <li><strong>Auditoría independiente y apoyo en la redacción de requerimientos:</strong> <strong>ChatGPT (OpenAI)</strong>.</li>
+          <li><strong>Bibliotecas y recursos de terceros:</strong> Utiliza <code>python-chess</code> (<code>chess</code> y <code>chess.pgn</code>, de Niklas Fiekas, licencia GNU GPL v3.0+) para el procesamiento PGN en Python, y conjuntos gráficos de piezas de terceros en <code>shared/pieces/</code>. El renderizador visual del tablero (<code>shared/js/board.js</code>) no emplea bibliotecas externas.</li>
+        </ul>
+      </div>
+      <div class="guide-item" style="border-left:4px solid var(--gold);background:var(--gold-glow)">
+        <div class="guide-item-title" style="color:var(--amber)">📜 Licencia GNU GPL v3.0 (GPL-3.0-only)</div>
+        <p style="margin-bottom:8px">
+          Este proyecto se distribuye bajo los términos de la <strong>GNU General Public License, versión 3.0 (GNU GPL v3.0)</strong>. Copyright (C) 2026 Raúl Oramas Bustillos.
+        </p>
+        <ul class="ov-bullet-list">
+          <li><strong>Libertades:</strong> Permite utilizar, estudiar, modificar y redistribuir el programa, incluso con fines comerciales, siempre que se respeten las condiciones de la licencia.</li>
+          <li><strong>Condiciones (copyleft):</strong> Cualquier copia o versión modificada que se distribuya debe conservar los avisos de copyright y créditos, facilitar el código fuente correspondiente y licenciarse bajo GNU GPL v3.0 (ver archivo <code>LICENSE</code>).</li>
+          <li><strong>Componentes de terceros:</strong> Esta licencia no sustituye las licencias propias de bibliotecas externas, datos ECO o conjuntos gráficos de piezas incluidos en el repositorio.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:right">
+      <button class="btn btn-primary" onclick="closeModal('modal-credits')">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIBRERÍA COMPARTIDA LOCAL -->
+<script src="../shared/libs/chess.js"></script>
+<!-- DATOS DE LA APERTURA -->
+<script src="opening_data.js"></script>
+<!-- MÓDULOS ES DE LA APLICACIÓN -->
+<script type="module" src="../shared/js/app.js"></script>
+</body>
+</html>
