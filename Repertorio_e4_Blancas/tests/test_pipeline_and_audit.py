@@ -86,7 +86,7 @@ class TestVerificarProyecto(unittest.TestCase):
                 pdir = root / "shared" / "pieces" / set_name
                 pdir.mkdir(parents=True, exist_ok=True)
                 for code in CONST.PIECE_CODES:
-                    if set_name == "alpha" and code == "wk":
+                    if set_name == "leipzig" and code == "wk":
                         continue
                     (pdir / f"{code}.{ext}").write_text("ok", encoding="utf-8")
 
@@ -131,7 +131,7 @@ class TestVerificarProyecto(unittest.TestCase):
 
             errors, _ = vp.run_audit(root_dir=root, verbose=False)
             joined = "\n".join(errors)
-            self.assertIn("shared/pieces/alpha/wk.svg", joined)
+            self.assertIn("shared/pieces/leipzig/wk.svg", joined)
             self.assertIn("./shared/img/", joined)
             self.assertIn("../shared/img/", joined)
             self.assertIn("Desincronización en 'name'", joined)
@@ -144,6 +144,8 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         self.assertNotIn(r"/^[0-9]\$/", board_js)
         self.assertIn("/^[a-h][1-8]$/", board_js)
         self.assertIn("/^[0-9]$/", board_js)
+        self.assertIn("applyDragHighlights(", board_js)
+        self.assertIn("piece-drag-ghost", board_js)
 
     def test_config_js_version_matches_const(self) -> None:
         config_js = (PROJECT_ROOT / "shared" / "js" / "config.js").read_text(encoding="utf-8")
@@ -169,6 +171,8 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         self.assertIn("#0f172a", styles_css)
         self.assertIn("#1e293b", styles_css)
         self.assertIn(".board-controls.board-controls-compact", styles_css)
+        self.assertIn(".piece-drag-ghost", styles_css)
+        self.assertIn(".sq.drag-over", styles_css)
         self.assertNotIn(".modal-box-analysis", styles_css)
 
     def test_opening_htmls_have_v100_compact_controls_theme_and_no_experimental_analysis(self) -> None:
@@ -236,6 +240,135 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         server_py = (PROJECT_ROOT / "iniciar_servidor_local.py").read_text(encoding="utf-8")
         self.assertIn('"Cross-Origin-Opener-Policy", "same-origin"', server_py)
         self.assertIn('"Cross-Origin-Embedder-Policy", "require-corp"', server_py)
+
+    def test_stockfish_assets_config_and_core_modules(self) -> None:
+        sf_dir = PROJECT_ROOT / "shared" / "libs" / "stockfish"
+        self.assertTrue((sf_dir / "stockfish-19-lite-single.js").is_file())
+        wasm_path = sf_dir / "stockfish-19-lite-single.wasm"
+        self.assertTrue(wasm_path.is_file())
+        self.assertGreater(wasm_path.stat().st_size, 1_000_000)
+        self.assertTrue((sf_dir / "LICENSE").is_file())
+
+        config_js = (PROJECT_ROOT / "shared" / "js" / "config.js").read_text(encoding="utf-8")
+        for expected in (
+            "STOCKFISH_DIFFICULTY_LEVELS",
+            "STOCKFISH_TIME_CONTROLS",
+            "STOCKFISH_CONFIG",
+            "STOCKFISH_STATUS_LABELS",
+            "stockfish-19-lite-single.js",
+            "beginner:",
+            "intermediate:",
+            "advanced:",
+            "master:",
+            "blitz_3_2:",
+            "blitz_5_3:",
+            "rapid_10_5:",
+            "rapid_15_10:",
+            "Tu turno",
+            "Stockfish está pensando...",
+            "Turno de Stockfish",
+            "Entrenamiento terminado",
+        ):
+            self.assertIn(expected, config_js)
+
+        self.assertNotIn("alpha", CONST.PIECE_SETS_SPEC)
+        self.assertFalse((PROJECT_ROOT / "shared" / "pieces" / "alpha").exists())
+        self.assertNotIn("'alpha':", config_js)
+
+        clock_js = (PROJECT_ROOT / "shared" / "js" / "chess_clock.js").read_text(encoding="utf-8")
+        for token in ("class ChessClock", "formatClockMs(", "configure(", "start(", "switchTurn(", "stop(", "getSnapshot("):
+            self.assertIn(token, clock_js)
+
+        engine_js = (PROJECT_ROOT / "shared" / "js" / "stockfish_engine.js").read_text(encoding="utf-8")
+        for token in ("class StockfishEngine", "setSkillLevel(", "requestBestMove(", "terminate()", "isready", "readyok"):
+            self.assertIn(token, engine_js)
+
+        session_js = (PROJECT_ROOT / "shared" / "js" / "stockfish_session.js").read_text(encoding="utf-8")
+        for token in (
+            "class StockfishTrainerSession",
+            "prepareVariant(",
+            "getConfigSnapshot(",
+            "applyConfigAndStart(",
+            "buildSessionPgn(",
+            "setDifficulty(",
+            "setTimeControl(",
+            "startSession(",
+            "restartToSetup(",
+            "finish()",
+            "destroy()",
+        ):
+            self.assertIn(token, session_js)
+
+    def test_opening_htmls_have_stockfish_tab_below_reconstruction_and_controls(self) -> None:
+        for folder in ("defensa_alekhine", "defensa_siciliana"):
+            html_doc = (PROJECT_ROOT / folder / "index.html").read_text(encoding="utf-8")
+            rec_pos = html_doc.find('data-tab="reconstruction"')
+            sf_pos = html_doc.find('data-tab="stockfish"')
+            daily_pos = html_doc.find('data-tab="daily"')
+            self.assertGreater(rec_pos, -1)
+            self.assertGreater(sf_pos, rec_pos, f"Stockfish debe ir debajo de Memorizar Variante en {folder}")
+            self.assertLess(sf_pos, daily_pos, f"Stockfish debe ir dentro de Práctica antes de Plan Diario en {folder}")
+            self.assertNotIn('id="pset-alpha"', html_doc)
+            self.assertNotIn("Jugadas de la sesión (temporal)", html_doc)
+            self.assertEqual(html_doc.count('class="active-variant-header"'), 4)
+
+            for marker in (
+                "Entrenar contra Stockfish",
+                "🏠",
+                "📋",
+                "📚",
+                "🎯",
+                "📚 Catálogo de Variantes",
+                "📋 Resumen",
+                "📅 Plan Diario",
+                'id="view-stockfish"',
+                'id="sf-list-view"',
+                'id="sf-play-view"',
+                'id="modal-stockfish-config"',
+                'id="sf-mode-random"',
+                'id="sf-mode-specific"',
+                'id="sf-color-white"',
+                'id="sf-color-black"',
+                'id="sf-diff-beginner"',
+                'id="sf-diff-intermediate"',
+                'id="sf-diff-advanced"',
+                'id="sf-diff-master"',
+                'id="sf-tc-none"',
+                'id="sf-tc-blitz_3_2"',
+                'id="sf-tc-blitz_5_3"',
+                'id="sf-tc-rapid_10_5"',
+                'id="sf-tc-rapid_15_10"',
+                'id="sf-clock-panel"',
+                'id="sf-clock-engine-time"',
+                'id="sf-clock-user-time"',
+                'id="sf-turn-badge"',
+                'id="sf-turn-text"',
+                'id="sf-history"',
+                "Jugadas del entrenamiento",
+                'id="sf-download-pgn-btn"',
+                'onclick="sfDownloadPgn()"',
+                'aria-label="Ayuda de Entrenar contra Stockfish"',
+                'onclick="sfOpenConfigModal()"',
+                'onclick="sfApplyConfig()"',
+                'onclick="sfRestart()"',
+                'onclick="sfFinish()"',
+            ):
+                self.assertIn(marker, html_doc, f"Falta '{marker}' en {folder}/index.html")
+
+    def test_stockfish_app_integration_does_not_touch_stats_and_cleans_up_on_tab_change(self) -> None:
+        app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("defaultRepertoireSide,", app_js)
+        self.assertIn("if (id !== 'stockfish' && sfSession)", app_js)
+
+        match = re.search(
+            r"PESTAÑA: ENTRENAR CONTRA STOCKFISH([\s\S]*?)PESTAÑA: PLAN DIARIO",
+            app_js,
+        )
+        self.assertIsNotNone(match)
+        sf_block = match.group(1)
+        self.assertNotIn("plies", sf_block)
+        for forbidden_stat_call in ("recordResult(", "markMastered(", "updateStreak(", "markTaskDoneByKey(", "saveData("):
+            self.assertNotIn(forbidden_stat_call, sf_block)
 
 
 if __name__ == "__main__":

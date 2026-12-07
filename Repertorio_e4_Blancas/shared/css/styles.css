@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════
-   CHESS OPENING TRAINER — Design System (v1.0.0)
+   CHESS OPENING TRAINER — Design System (v1.1.0)
    Raúl Oramas Bustillos
 ══════════════════════════════════════════════ */
 
@@ -1974,6 +1974,213 @@ blockquote,
   .sg4, .sg3, .sg2, .overview-stats-4 { grid-template-columns: 1fr 1fr !important; }
   .var-row { flex-wrap: wrap !important; gap: 0.4rem !important; }
   .var-moves { max-width: 100% !important; width: 100% !important; }
+}
+
+.sf-turn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid var(--border-med);
+  background: var(--surface-low);
+  color: var(--navy);
+}
+
+.sf-turn-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.sf-turn-badge.is-user {
+  background: var(--green-dim);
+  border-color: rgba(22, 101, 52, 0.35);
+  color: var(--green);
+}
+
+.sf-turn-badge.is-thinking,
+.sf-turn-badge.is-engine {
+  background: var(--gold-dim);
+  border-color: rgba(180, 83, 9, 0.38);
+  color: var(--amber);
+}
+
+.sf-turn-badge.is-thinking .sf-turn-dot {
+  animation: sf-pulse 1s ease-in-out infinite;
+}
+
+.sf-turn-badge.is-finished {
+  background: var(--surface-mid);
+  border-color: var(--border-str);
+  color: var(--text-muted);
+}
+
+.sf-setup-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.sf-pgn-picker {
+  max-height: 185px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-low);
+}
+
+.sf-option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf-option-grid .btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.sf-clock-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sf-clock-box {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-med);
+  background: var(--surface-low);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sf-clock-box.is-active {
+  border-color: var(--green);
+  background: var(--green-dim);
+}
+
+.sf-clock-box.is-low {
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+
+.sf-clock-box.is-flagged {
+  border-color: var(--red);
+  background: var(--red-dim);
+}
+
+.sf-clock-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sf-clock-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.sf-clock-box.is-low .sf-clock-time {
+  color: var(--amber);
+}
+
+.sf-clock-box.is-flagged .sf-clock-time {
+  color: var(--red);
+}
+
+.active-variant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--navy);
+}
+
+.active-variant-title-group {
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.active-variant-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.active-variant-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sf-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.sf-history-header .panel-label {
+  margin-bottom: 0;
+}
+
+/* Drag-and-drop interactivo del tablero */
+.chessboard.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.chessboard.is-dragging .sq.drag-origin img.piece-merida {
+  opacity: 0.25;
+}
+
+.chessboard .sq.drag-over {
+  box-shadow: inset 0 0 0 3px rgba(21, 128, 61, 0.85);
+}
+
+.piece-drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) scale(1.08);
+  pointer-events: none;
+  z-index: 9999;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.35));
+}
+
+@keyframes sf-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
 }
 
 /* ── 16. Extracted Inline Utilities ── */

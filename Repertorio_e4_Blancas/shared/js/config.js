@@ -1,13 +1,14 @@
-// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.0.0)
+// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.1.0)
 'use strict';
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 
 const TAB_LABELS = {
   overview: 'Resumen',
   replay: 'Catálogo de Variantes',
   variations: 'Adivina el Movimiento',
   reconstruction: 'Memorizar Variante',
+  stockfish: 'Entrenar contra Stockfish',
   daily: 'Plan Diario',
   progress: 'Progreso'
 };
@@ -37,7 +38,6 @@ const UI_THEME_STORAGE_KEY = 'chess_sys_ui_theme';
 const PIECE_SETS = {
   'merida-shadow': { label: 'Merida Shadow', ext: 'png' },
   'merida-new':    { label: 'Merida Vector', ext: 'svg' },
-  'alpha':         { label: 'Alpha',         ext: 'svg' },
   'chessmonk':     { label: 'Chessmonk',     ext: 'svg' },
   'leipzig':       { label: 'Leipzig',       ext: 'svg' }
 };
@@ -96,6 +96,37 @@ const PRACTICE_DEFAULTS = {
   defaultDrillSkip: 2
 };
 
+const STOCKFISH_DIFFICULTY_LEVELS = {
+  beginner:     { label: 'Principiante', skillLevel: 1,  depth: 4,    movetimeMs: 250  },
+  intermediate: { label: 'Intermedio',   skillLevel: 6,  depth: 8,    movetimeMs: 450  },
+  advanced:     { label: 'Avanzado',     skillLevel: 13, depth: 12,   movetimeMs: 750  },
+  master:       { label: 'Maestro',      skillLevel: 20, depth: null, movetimeMs: 1200 }
+};
+
+const STOCKFISH_TIME_CONTROLS = {
+  none:        { label: 'Sin reloj',  shortLabel: 'Sin reloj', initialSec: 0,   incrementSec: 0  },
+  blitz_3_2:   { label: '3+2 Blitz',  shortLabel: '3+2',       initialSec: 180, incrementSec: 2  },
+  blitz_5_3:   { label: '5+3 Blitz',  shortLabel: '5+3',       initialSec: 300, incrementSec: 3  },
+  rapid_10_5:  { label: '10+5 Rápida', shortLabel: '10+5',     initialSec: 600, incrementSec: 5  },
+  rapid_15_10: { label: '15+10 Rápida', shortLabel: '15+10',   initialSec: 900, incrementSec: 10 }
+};
+
+const STOCKFISH_CONFIG = {
+  workerPath: '../shared/libs/stockfish/stockfish-19-lite-single.js',
+  defaultDifficulty: 'intermediate',
+  defaultTimeControl: 'none',
+  skillLevel: STOCKFISH_DIFFICULTY_LEVELS.intermediate.skillLevel,
+  movetimeMs: STOCKFISH_DIFFICULTY_LEVELS.intermediate.movetimeMs,
+  initTimeoutMs: 15000
+};
+
+const STOCKFISH_STATUS_LABELS = {
+  userTurn: 'Tu turno',
+  thinking: 'Stockfish está pensando...',
+  engineTurn: 'Turno de Stockfish',
+  finished: 'Entrenamiento terminado'
+};
+
 export {
   APP_VERSION,
   TAB_LABELS,
@@ -107,5 +138,9 @@ export {
   PGN_NAG_SYMBOLS,
   BOARD_ARROW_COLORS,
   BOARD_SOLID_COLORS,
-  PRACTICE_DEFAULTS
+  PRACTICE_DEFAULTS,
+  STOCKFISH_DIFFICULTY_LEVELS,
+  STOCKFISH_TIME_CONTROLS,
+  STOCKFISH_CONFIG,
+  STOCKFISH_STATUS_LABELS
 };

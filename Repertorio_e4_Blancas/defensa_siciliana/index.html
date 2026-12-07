@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Entrenador de Aperturas v1.0.0</title>
+  <title>Entrenador de Aperturas v1.1.0</title>
   <link rel="icon" href="../shared/imgs/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../shared/imgs/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../shared/imgs/favicon-16.png">
@@ -26,7 +26,7 @@
       <div class="sidebar-brand">
         <div class="sidebar-brand-top">
           <div class="sidebar-brand-title-block" onclick="showTab('overview')" style="cursor:pointer">
-            <div class="brand-subtitle">Entrenador de Aperturas v1.0.0</div>
+            <div class="brand-subtitle">Entrenador de Aperturas v1.1.0</div>
             <div class="brand-opening-name" id="h-name">Sicilian Defense</div>
           </div>
           <button class="sidebar-hamburger" id="sidebar-hamburger" onclick="toggleMobileSidebar()"
@@ -51,23 +51,26 @@
         <nav class="sidebar-nav">
           <div class="nav-section-label">Navegación</div>
           <a class="nav-item" href="../index.html">
-            <span class="nav-icon">⌂</span> Catálogo Principal
+            <span class="nav-icon">🏠</span> Catálogo Principal
           </a>
 
           <div class="nav-section-label u-inline-1">Estudio</div>
           <button class="nav-item active" data-tab="overview" onclick="showTab('overview')">
-            <span class="nav-icon">◈</span> Resumen
+            <span class="nav-icon">📋</span> Resumen
           </button>
           <button class="nav-item" data-tab="replay" onclick="showTab('replay')">
-            <span class="nav-icon">▶</span> Catálogo de Variantes
+            <span class="nav-icon">📚</span> Catálogo de Variantes
           </button>
 
           <div class="nav-section-label u-inline-1">Práctica</div>
           <button class="nav-item" data-tab="variations" onclick="showTab('variations')">
-            <span class="nav-icon">⟳</span> Adivina el Movimiento
+            <span class="nav-icon">🎯</span> Adivina el Movimiento
           </button>
           <button class="nav-item" data-tab="reconstruction" onclick="showTab('reconstruction')">
             <span class="nav-icon">♜</span> Memorizar Variante
+          </button>
+          <button class="nav-item" data-tab="stockfish" onclick="showTab('stockfish')">
+            <span class="nav-icon">⚔</span> Entrenar contra Stockfish
           </button>
 
           <div class="nav-section-label u-inline-1">Sistema de Aprendizaje</div>
@@ -115,17 +118,17 @@
               ☰ Menú
             </button>
             <div class="topbar-breadcrumb">
-              <span class="crumb-root">Entrenador de Aperturas v1.0.0</span>
+              <span class="crumb-root">Entrenador de Aperturas v1.1.0</span>
               <span class="crumb-sep">›</span>
               <span class="crumb-active" id="topbar-tab-label">Resumen</span>
             </div>
           </div>
           <div class="topbar-actions">
-            <a class="btn btn-ghost btn-sm" href="../index.html" title="Regresar al catálogo principal de aperturas">⌂
+            <a class="btn btn-ghost btn-sm" href="../index.html" title="Regresar al catálogo principal de aperturas">🏠
               Catálogo Principal</a>
-            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('replay')">Catálogo de Variantes</button>
-            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('overview')">Resumen</button>
-            <button class="btn btn-primary btn-sm" onclick="showTab('daily')">Plan Diario</button>
+            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('replay')">📚 Catálogo de Variantes</button>
+            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('overview')">📋 Resumen</button>
+            <button class="btn btn-primary btn-sm" onclick="showTab('daily')">📅 Plan Diario</button>
           </div>
         </div>
       </div>
@@ -203,6 +206,18 @@
           </div>
 
           <div id="ov-study-view" style="display:none">
+            <div class="active-variant-header">
+              <div class="active-variant-title-group">
+                <div class="active-variant-title" id="ov-var-title">—</div>
+                <div class="active-variant-meta" id="ov-var-meta"></div>
+              </div>
+              <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
+                <button type="button" class="help-tooltip-btn"
+                  aria-label="Ayuda del Catálogo de Variantes">?</button>
+                <div class="help-tooltip-bubble">Usa los botones inferiores o haz clic directamente sobre
+                  cualquier jugada o subvariante para navegar por la línea y revisar sus anotaciones.</div>
+              </div>
+            </div>
             <div class="board-workspace-grid">
               <!-- Columna Izquierda: Tablero y Barra de Botones Consistente -->
               <div class="board-col">
@@ -223,23 +238,8 @@
                 </div>
               </div>
 
-              <!-- Columna Derecha: Encabezado y Notación -->
+              <!-- Columna Derecha: Notación -->
               <div>
-                <div style="margin-bottom:12px">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                    <div>
-                      <div style="font-size:16px;color:var(--navy);font-weight:700" id="ov-var-title">—</div>
-                      <div style="font-size:11px;color:var(--text-faint)" id="ov-var-meta"></div>
-                    </div>
-                    <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
-                      <button type="button" class="help-tooltip-btn"
-                        aria-label="Ayuda del Catálogo de Variantes">?</button>
-                      <div class="help-tooltip-bubble">Usa los botones inferiores o haz clic directamente sobre
-                        cualquier jugada o subvariante para navegar por la línea y revisar sus anotaciones.</div>
-                    </div>
-                  </div>
-                </div>
-
                 <div class="panel">
                   <div class="pgn-line pgn-scroll-panel" id="ov-pgn"></div>
                 </div>
@@ -275,6 +275,14 @@
           </div>
 
           <div id="vt-train-view" style="display:none">
+            <div class="active-variant-header">
+              <div class="active-variant-title-group">
+                <div class="active-variant-title">
+                  <span id="vt-name">—</span>
+                  <span class="eco-pill" id="vt-eco-tag" style="display:none"></span>
+                </div>
+              </div>
+            </div>
             <div class="board-workspace-grid">
               <div class="board-col">
                 <div class="board-outer">
@@ -290,12 +298,6 @@
                 </div>
               </div>
               <div>
-                <div style="margin-bottom:12px">
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-size:16px;color:var(--navy);font-weight:700" id="vt-name">—</span>
-                    <span class="eco-pill" id="vt-eco-tag" style="display:none"></span>
-                  </div>
-                </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
                   <div class="mode-explainer" style="margin:0">Posición aleatoria de esta variante. ¿Cuál es la
                     siguiente jugada?</div>
@@ -371,6 +373,11 @@
           </div>
 
           <div id="rc-active" style="display:none">
+            <div class="active-variant-header">
+              <div class="active-variant-title-group">
+                <div class="active-variant-title" id="rc-var-name">—</div>
+              </div>
+            </div>
             <div class="board-workspace-grid">
               <div class="board-col">
                 <div class="board-outer">
@@ -386,11 +393,6 @@
                 </div>
               </div>
               <div>
-                <div style="margin-bottom:12px">
-                  <div>
-                    <div style="font-size:16px;color:var(--navy);font-weight:700" id="rc-var-name">—</div>
-                  </div>
-                </div>
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
                   <div class="mode-explainer" id="rc-instruction-text" style="margin:0">Juegas con Negras. Reproduce la
                     variante de memoria.</div>
@@ -414,6 +416,99 @@
                     <div style="font-size:10px;color:var(--text-faint);margin-top:3px" id="rc-prog-txt">0/0 jugadas
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+     PESTAÑA: ENTRENAR CONTRA STOCKFISH (RF-XX)
+══════════════════════════════════════════════ -->
+      <section class="view" id="view-stockfish">
+        <div class="view-inner">
+          <div class="section-eye">Modo de Práctica</div>
+          <div class="section-title">Entrenar contra Stockfish</div>
+          <div class="page-title-rule"></div>
+
+          <div id="sf-list-view">
+            <div class="cta-banner">
+              <div class="cta-text">
+                <div class="cta-label">Entrenar contra Stockfish</div>
+                <div class="cta-desc">Practica la variante seleccionada enfrentándote al motor de ajedrez. Las partidas son temporales y no modifican tus estadísticas ni generan archivos PGN.</div>
+              </div>
+              <div class="cta-actions">
+                <button type="button" class="btn btn-primary" onclick="sfSelectVar(randVarIdx())">🎲 Variante Aleatoria</button>
+              </div>
+            </div>
+            <div class="panel-label" style="margin-top:4px">Elige una variante para entrenar contra el motor:</div>
+            <div id="sf-var-list" style="margin-top:10px"></div>
+          </div>
+
+          <div id="sf-play-view" style="display:none">
+            <div class="active-variant-header">
+              <div class="active-variant-title-group">
+                <div class="active-variant-title" id="sf-play-var-name">—</div>
+                <div class="active-variant-meta" id="sf-play-meta"></div>
+              </div>
+            </div>
+            <div class="board-workspace-grid">
+              <div class="board-col">
+                <div class="board-outer">
+                  <div class="cg-wrap-board" id="sf-board"></div>
+                </div>
+                <div class="board-controls board-controls-compact">
+                  <button type="button" class="btn btn-ghost btn-sm btn-icon-nav" onclick="sfFlip()" title="Girar tablero" aria-label="Girar tablero">⇅</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="sfOpenConfigModal()" title="Configurar posición inicial, color, nivel y reloj">⚙ Configurar</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="sfRestart()" title="Reiniciar y elegir nueva posición, color, nivel o reloj">↺ Reiniciar</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="sfFinish()" title="Finalizar sesión y regresar al inicio">■ Finalizar</button>
+                </div>
+              </div>
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px">
+                  <div class="mode-explainer" style="margin:0">Practica esta variante contra Stockfish. Usa Configurar para cambiar posición inicial, color, nivel o reloj.</div>
+                  <div class="help-tooltip-wrap" onclick="this.classList.toggle('is-open')">
+                    <button type="button" class="help-tooltip-btn" aria-label="Ayuda de Entrenar contra Stockfish">?</button>
+                    <div class="help-tooltip-bubble">Arrastra una pieza o haz clic en origen y destino cuando indique «Tu turno». Pulsa «⚙ Configurar» para elegir posición aleatoria o específica, bando, nivel de dificultad y control de tiempo. Las partidas no afectan tus estadísticas y puedes descargar el PGN en cualquier momento.</div>
+                  </div>
+                </div>
+
+                <div class="panel" id="sf-clock-panel" style="display:none;margin-bottom:12px">
+                  <div class="panel-label">Reloj de la partida</div>
+                  <div class="sf-clock-grid">
+                    <div class="sf-clock-box" id="sf-clock-engine-box">
+                      <span class="sf-clock-label" id="sf-clock-engine-label">Stockfish</span>
+                      <span class="sf-clock-time" id="sf-clock-engine-time">05:00</span>
+                    </div>
+                    <div class="sf-clock-box" id="sf-clock-user-box">
+                      <span class="sf-clock-label" id="sf-clock-user-label">Tú</span>
+                      <span class="sf-clock-time" id="sf-clock-user-time">05:00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel" style="margin-bottom:12px">
+                  <div class="panel-label">Estado del turno</div>
+                  <div class="sf-turn-badge is-user" id="sf-turn-badge" role="status" aria-live="polite">
+                    <span class="sf-turn-dot" aria-hidden="true"></span>
+                    <span id="sf-turn-text">Tu turno</span>
+                  </div>
+                  <div class="sf-setup-note" id="sf-turn-detail"></div>
+                  <div id="sf-fb" style="margin-top:8px"></div>
+                </div>
+
+                <div class="panel" style="margin-bottom:12px">
+                  <div class="sf-history-header">
+                    <div class="panel-label">Jugadas del entrenamiento</div>
+                    <button type="button" class="btn btn-ghost btn-xs" id="sf-download-pgn-btn" onclick="sfDownloadPgn()" title="Descargar las jugadas de esta sesión en formato PGN">⬇ Descargar PGN</button>
+                  </div>
+                  <div class="pgn-line sf-pgn-picker" id="sf-history"></div>
+                </div>
+
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="sfOpenConfigModal()">⚙ Configurar sesión</button>
+                  <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="sfFinish()">■ Finalizar</button>
                 </div>
               </div>
             </div>
@@ -589,10 +684,6 @@
               <img src="../shared/pieces/merida-new/wn.svg" alt="Merida Vector">
               <span>Merida Vector</span>
             </button>
-            <button class="btn btn-sm piece-opt-btn" id="pset-alpha" onclick="setPieceSetPref('alpha', true)">
-              <img src="../shared/pieces/alpha/wn.svg" alt="Alpha">
-              <span>Alpha</span>
-            </button>
             <button class="btn btn-sm piece-opt-btn" id="pset-chessmonk" onclick="setPieceSetPref('chessmonk', true)">
               <img src="../shared/pieces/chessmonk/wn.svg" alt="Chessmonk">
               <span>Chessmonk</span>
@@ -637,6 +728,70 @@
     </div>
   </div>
 
+  <!-- MODAL DE CONFIGURACIÓN DE ENTRENAMIENTO CONTRA STOCKFISH -->
+  <div class="modal-overlay" id="modal-stockfish-config" role="dialog" aria-modal="true" aria-labelledby="sf-config-modal-title">
+    <div class="modal-box modal-box-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px">
+        <div>
+          <div class="modal-title" id="sf-config-modal-title" style="margin:0">⚔ Configurar entrenamiento contra Stockfish</div>
+          <div class="sf-setup-note" id="sf-config-var-title" style="margin-top:2px">—</div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-xs" onclick="closeModal('modal-stockfish-config')">✕ Cerrar</button>
+      </div>
+      <div class="modal-scroll-body">
+        <div class="panel" style="margin:0">
+          <div class="panel-label">1. Modalidad de posición inicial</div>
+          <div class="u-inline-89">
+            <button type="button" class="btn btn-sm u-inline-90 btn-primary" id="sf-mode-random" onclick="sfSetMode('random')">🎲 Posición aleatoria</button>
+            <button type="button" class="btn btn-sm u-inline-90 btn-ghost" id="sf-mode-specific" onclick="sfSetMode('specific')">🎯 Posición específica</button>
+          </div>
+          <p class="sf-setup-note" id="sf-random-note">Al iniciar, el sistema elegirá aleatoriamente una posición válida dentro de esta variante.</p>
+          <div id="sf-specific-wrap" style="display:none;margin-top:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+              <span class="sf-setup-note" id="sf-setup-pos-label" style="margin:0">Posición inicial</span>
+              <button type="button" class="btn btn-ghost btn-xs" onclick="sfSelectPly(0)">Posición inicial (antes de 1.)</button>
+            </div>
+            <div class="pgn-line sf-pgn-picker" id="sf-setup-pgn"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin:0">
+          <div class="panel-label">2. Color con el que jugarás</div>
+          <div class="u-inline-89">
+            <button type="button" class="btn btn-sm u-inline-90 btn-primary" id="sf-color-white" onclick="sfSetColor('white')">⬜ Blancas</button>
+            <button type="button" class="btn btn-sm u-inline-90 btn-ghost" id="sf-color-black" onclick="sfSetColor('black')">⬛ Negras</button>
+          </div>
+          <p class="sf-setup-note" id="sf-default-color-note">Color asignado por la apertura: Blancas.</p>
+        </div>
+
+        <div class="panel" style="margin:0">
+          <div class="panel-label">3. Nivel de dificultad</div>
+          <div class="sf-option-grid">
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-diff-beginner" onclick="sfSetDifficulty('beginner')">Principiante</button>
+            <button type="button" class="btn btn-sm btn-primary" id="sf-diff-intermediate" onclick="sfSetDifficulty('intermediate')">Intermedio</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-diff-advanced" onclick="sfSetDifficulty('advanced')">Avanzado</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-diff-master" onclick="sfSetDifficulty('master')">Maestro</button>
+          </div>
+        </div>
+
+        <div class="panel" style="margin:0">
+          <div class="panel-label">4. Control de tiempo</div>
+          <div class="sf-option-grid">
+            <button type="button" class="btn btn-sm btn-primary" id="sf-tc-none" onclick="sfSetTimeControl('none')">Sin reloj</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-tc-blitz_3_2" onclick="sfSetTimeControl('blitz_3_2')">3+2</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-tc-blitz_5_3" onclick="sfSetTimeControl('blitz_5_3')">5+3</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-tc-rapid_10_5" onclick="sfSetTimeControl('rapid_10_5')">10+5</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sf-tc-rapid_15_10" onclick="sfSetTimeControl('rapid_15_10')">15+10</button>
+          </div>
+        </div>
+      </div>
+      <div class="u-inline-91">
+        <button type="button" class="btn btn-primary u-inline-90" onclick="sfApplyConfig()">▶ Aplicar e iniciar</button>
+        <button type="button" class="btn btn-ghost u-inline-90" onclick="closeModal('modal-stockfish-config')">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL DE REINICIO -->
   <div class="modal-overlay" id="modal-reset">
     <div class="modal-box">
@@ -658,17 +813,17 @@
       </div>
       <div class="modal-scroll-body">
         <div class="guide-item">
-          <div class="guide-item-title">◈ Resumen</div>
+          <div class="guide-item-title">📋 Resumen</div>
           <p>Muestra el dominio general del repertorio y el progreso individual por cada línea seleccionada para
             estudio.</p>
         </div>
         <div class="guide-item">
-          <div class="guide-item-title">▶ Catálogo de Variantes</div>
+          <div class="guide-item-title">📚 Catálogo de Variantes</div>
           <p>Permite seleccionar cualquier variante del repertorio y recorrerla jugada a jugada en el tablero completo
             con comentarios e insignias tácticas.</p>
         </div>
         <div class="guide-item">
-          <div class="guide-item-title">⟳ Adivina el Movimiento</div>
+          <div class="guide-item-title">🎯 Adivina el Movimiento</div>
           <p>Presenta 10 posiciones aleatorias dentro de una variante seleccionada (con su nombre visible) para que
             encuentres y ejecutes la siguiente jugada correcta.</p>
         </div>
@@ -676,6 +831,11 @@
           <div class="guide-item-title">♜ Memorizar Variante</div>
           <p>Pone a prueba tu dominio completo: debes reproducir la línea entera desde la jugada 1 de memoria mientras
             el entrenador responde automáticamente por el bando contrario.</p>
+        </div>
+        <div class="guide-item">
+          <div class="guide-item-title">⚔ Entrenar contra Stockfish</div>
+          <p>Permite practicar cualquier variante jugando contra el motor Stockfish desde una posición aleatoria o una
+            jugada específica, eligiendo Blancas o Negras, sin alterar estadísticas ni guardar PGN.</p>
         </div>
         <div class="guide-item">
           <div class="guide-item-title">📅 Plan Diario y 📈 Progreso</div>
@@ -716,8 +876,10 @@
                 (OpenAI)</strong>.</li>
             <li><strong>Bibliotecas y recursos de terceros:</strong> Utiliza <code>python-chess</code>
               (<code>chess</code> y <code>chess.pgn</code>, de Niklas Fiekas, licencia GNU GPL v3.0+) para el
-              procesamiento PGN en Python, y conjuntos gráficos de piezas de terceros en <code>shared/pieces/</code>. El
-              renderizador visual del tablero (<code>shared/js/board.js</code>) no emplea bibliotecas externas.</li>
+              procesamiento PGN en Python, <strong>Stockfish Web</strong> (<code>stockfish-19-lite-single</code>,
+              Stockfish Team / <code>nmrugg/stockfish.js</code>, licencia GNU GPL v3.0) como motor local en Web Worker,
+              y conjuntos gráficos de piezas de terceros en <code>shared/pieces/</code>. El renderizador visual del
+              tablero (<code>shared/js/board.js</code>) no emplea bibliotecas externas.</li>
           </ul>
         </div>
         <div class="guide-item" style="border-left:4px solid var(--gold);background:var(--gold-glow)">

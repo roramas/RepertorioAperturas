@@ -1,4 +1,4 @@
-// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.0.0)
+// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.1.0)
 'use strict';
 
 import {
@@ -7,7 +7,9 @@ import {
   BOARD_THEMES,
   UI_THEMES,
   PIECE_SETS,
-  PRACTICE_DEFAULTS
+  PRACTICE_DEFAULTS,
+  STOCKFISH_DIFFICULTY_LEVELS,
+  STOCKFISH_TIME_CONTROLS
 } from './config.js';
 
 import {
@@ -15,6 +17,7 @@ import {
   chessAt,
   findMoveDetailsForSan,
   SK,
+  defaultRepertoireSide,
   loadData,
   saveData,
   recordResult,
@@ -41,6 +44,7 @@ import {
 
 import { createVisualBoard } from './board.js';
 import { ChessGameViewer } from './game_viewer.js';
+import { StockfishTrainerSession, formatPlyLabel } from './stockfish_session.js';
 
 import {
   renderPgn,
@@ -674,6 +678,281 @@ function rcUpdateProg() {
 }
 
 /* ════════════════════════════════════════
+   PESTAÑA: ENTRENAR CONTRA STOCKFISH (RF-XX)
+   Independiente de estadísticas (RF-07); descarga PGN manual opcional
+════════════════════════════════════════ */
+let sfSession = null;
+let sfDraft = null;
+
+function ensureSfSession() {
+  if (!sfSession) {
+    sfSession = new StockfishTrainerSession({
+      playBoardContainerId: 'sf-board',
+      historyContainerId: 'sf-history',
+      getNotationLang,
+      getPieceImageUrl,
+      isDrawingEnabled: isBoardDrawingEnabled,
+      onStatusChange: sfRenderPlayStatus,
+      onClockChange: sfRenderClock,
+      onError: (msg) => showFB('sf-fb', 'err', escapeHtml(msg))
+    });
+  }
+  return sfSession;
+}
+
+function renderStockfishList() {
+  const listEl = document.getElementById('sf-var-list');
+  if (!listEl) return;
+  listEl.innerHTML = naturalVarOrder().map(({ i }) => {
+    const v = OPENING_DATA.variations[i];
+    return `<div class="var-row" data-var-idx="${i}" onclick="sfSelectVar(${i})">
+      <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
+    </div>`;
+  }).join('');
+}
+
+function initStockfish() {
+  closeModal('modal-stockfish-config');
+  if (sfSession) sfSession.destroy();
+  sfDraft = null;
+  document.getElementById('sf-list-view').style.display = '';
+  document.getElementById('sf-play-view').style.display = 'none';
+  clearFB('sf-fb');
+  renderStockfishList();
+}
+
+function sfBackToList() {
+  closeModal('modal-stockfish-config');
+  if (sfSession) sfSession.finish();
+  sfDraft = null;
+  document.getElementById('sf-list-view').style.display = '';
+  document.getElementById('sf-play-view').style.display = 'none';
+  clearFB('sf-fb');
+  renderStockfishList();
+}
+
+function sfSelectVar(idx) {
+  const v = OPENING_DATA.variations[+idx];
+  if (!v) return;
+  const session = ensureSfSession();
+  const openingColor = defaultRepertoireSide();
+
+  document.getElementById('sf-list-view').style.display = 'none';
+  document.getElementById('sf-play-view').style.display = '';
+  clearFB('sf-fb');
+
+  const playNameEl = document.getElementById('sf-play-var-name');
+  if (playNameEl) playNameEl.innerHTML = `${escapeHtml(v.name)}${ecoPillHtml(v.eco)}`;
+
+  session.prepareVariant({
+    name: v.name,
+    eco: v.eco || '',
+    moves: v.moves || [],
+    defaultColor: openingColor,
+    resetDefaults: true
+  });
+  session.startSession();
+}
+
+function sfRenderConfigModal() {
+  if (!sfDraft || !sfDraft.variant) return;
+  const moves = sfDraft.variant.moves || [];
+
+  const titleEl = document.getElementById('sf-config-var-title');
+  if (titleEl) titleEl.innerHTML = `${escapeHtml(sfDraft.variant.name)}${ecoPillHtml(sfDraft.variant.eco)}`;
+
+  const randBtn = document.getElementById('sf-mode-random');
+  const specBtn = document.getElementById('sf-mode-specific');
+  const specWrap = document.getElementById('sf-specific-wrap');
+  const randNote = document.getElementById('sf-random-note');
+  if (randBtn) randBtn.className = 'btn btn-sm u-inline-90 ' + (sfDraft.startMode === 'random' ? 'btn-primary' : 'btn-ghost');
+  if (specBtn) specBtn.className = 'btn btn-sm u-inline-90 ' + (sfDraft.startMode === 'specific' ? 'btn-primary' : 'btn-ghost');
+  if (specWrap) specWrap.style.display = sfDraft.startMode === 'specific' ? '' : 'none';
+  if (randNote) randNote.style.display = sfDraft.startMode === 'random' ? '' : 'none';
+
+  const wBtn = document.getElementById('sf-color-white');
+  const bBtn = document.getElementById('sf-color-black');
+  if (wBtn) wBtn.className = 'btn btn-sm u-inline-90 ' + (sfDraft.userColor === 'white' ? 'btn-primary' : 'btn-ghost');
+  if (bBtn) bBtn.className = 'btn btn-sm u-inline-90 ' + (sfDraft.userColor === 'black' ? 'btn-primary' : 'btn-ghost');
+
+  Object.keys(STOCKFISH_DIFFICULTY_LEVELS).forEach(key => {
+    const btn = document.getElementById(`sf-diff-${key}`);
+    if (btn) btn.className = 'btn btn-sm ' + (sfDraft.difficultyKey === key ? 'btn-primary' : 'btn-ghost');
+  });
+
+  Object.keys(STOCKFISH_TIME_CONTROLS).forEach(key => {
+    const btn = document.getElementById(`sf-tc-${key}`);
+    if (btn) btn.className = 'btn btn-sm ' + (sfDraft.timeControlKey === key ? 'btn-primary' : 'btn-ghost');
+  });
+
+  const defNote = document.getElementById('sf-default-color-note');
+  if (defNote) {
+    const defLabel = sfDraft.defaultColor === 'white' ? 'Blancas' : 'Negras';
+    const curLabel = sfDraft.userColor === 'white' ? 'Blancas' : 'Negras';
+    defNote.textContent = `Color asignado por la apertura: ${defLabel}. Jugarás con: ${curLabel}.`;
+  }
+
+  const posLbl = document.getElementById('sf-setup-pos-label');
+  if (posLbl) {
+    const previewChess = chessAt(moves, sfDraft.selectedPly);
+    const turnLbl = previewChess.turn() === 'w' ? 'Blancas' : 'Negras';
+    const plyLabel = formatPlyLabel(moves, sfDraft.selectedPly, getNotationLang());
+    posLbl.textContent = `${plyLabel} · Turno inicial: ${turnLbl}`;
+  }
+
+  if (sfDraft.startMode === 'specific') {
+    renderPgn(
+      'sf-setup-pgn',
+      moves,
+      sfDraft.selectedPly - 1,
+      (idx) => sfSelectPly(idx + 1),
+      [],
+      null,
+      null,
+      getNotationLang()
+    );
+  }
+}
+
+function sfOpenConfigModal() {
+  if (!sfSession || !sfSession.variant) return;
+  sfDraft = sfSession.getConfigSnapshot();
+  sfRenderConfigModal();
+  openModal('modal-stockfish-config');
+}
+
+function sfSetMode(mode) {
+  if (!sfDraft) return;
+  sfDraft.startMode = mode === 'specific' ? 'specific' : 'random';
+  sfRenderConfigModal();
+}
+
+function sfSelectPly(ply) {
+  if (!sfDraft || !sfDraft.variant) return;
+  const maxPly = (sfDraft.variant.moves || []).length;
+  const requested = Math.max(0, Math.min(maxPly, Number(ply) || 0));
+  sfDraft.startMode = 'specific';
+  sfDraft.selectedPly = sfDraft.validPlies.includes(requested)
+    ? requested
+    : sfDraft.validPlies[sfDraft.validPlies.length - 1];
+  sfRenderConfigModal();
+}
+
+function sfSetColor(color) {
+  if (!sfDraft) return;
+  sfDraft.userColor = color === 'black' ? 'black' : 'white';
+  sfRenderConfigModal();
+}
+
+function sfSetDifficulty(levelKey) {
+  if (!sfDraft || !STOCKFISH_DIFFICULTY_LEVELS[levelKey]) return;
+  sfDraft.difficultyKey = levelKey;
+  sfRenderConfigModal();
+}
+
+function sfSetTimeControl(timeControlKey) {
+  if (!sfDraft || !STOCKFISH_TIME_CONTROLS[timeControlKey]) return;
+  sfDraft.timeControlKey = timeControlKey;
+  sfRenderConfigModal();
+}
+
+function sfApplyConfig() {
+  if (!sfSession || !sfDraft) return;
+  const cfg = { ...sfDraft };
+  closeModal('modal-stockfish-config');
+  clearFB('sf-fb');
+  sfSession.applyConfigAndStart(cfg);
+}
+
+function sfDownloadPgn() {
+  if (!sfSession || !sfSession.initialFen) return;
+  const pgnText = sfSession.buildSessionPgn();
+  if (!pgnText) return;
+  const rawName = (sfSession.variant?.name || 'entrenamiento').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const filename = `stockfish_${rawName || 'sesion'}.pgn`;
+  const blob = new Blob([pgnText], { type: 'application/x-chess-pgn;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showFB('sf-fb', 'ok', `✓ PGN descargado (${escapeHtml(filename)}).`);
+}
+
+function sfRenderClock(clockState) {
+  const panel = document.getElementById('sf-clock-panel');
+  if (!panel) return;
+  if (!clockState || !clockState.enabled) {
+    panel.style.display = 'none';
+    return;
+  }
+  panel.style.display = '';
+
+  const userIsWhite = clockState.userColor !== 'black';
+  const userSideKey = userIsWhite ? 'white' : 'black';
+  const engineSideKey = userIsWhite ? 'black' : 'white';
+
+  const applyClockBox = (prefix, sideKey, labelText) => {
+    const box = document.getElementById(`sf-clock-${prefix}-box`);
+    const lbl = document.getElementById(`sf-clock-${prefix}-label`);
+    const timeEl = document.getElementById(`sf-clock-${prefix}-time`);
+    const isWhite = sideKey === 'white';
+    const isActive = clockState.running && clockState.activeSide === sideKey;
+    const isLow = isWhite ? clockState.whiteLow : clockState.blackLow;
+    const isFlagged = clockState.flaggedSide === sideKey;
+
+    if (lbl) lbl.textContent = labelText;
+    if (timeEl) timeEl.textContent = isWhite ? clockState.whiteText : clockState.blackText;
+    if (box) {
+      box.className = `sf-clock-box${isFlagged ? ' is-flagged' : isLow ? ' is-low' : isActive ? ' is-active' : ''}`;
+    }
+  };
+
+  applyClockBox('engine', engineSideKey, `Stockfish (${engineSideKey === 'white' ? 'Blancas' : 'Negras'})`);
+  applyClockBox('user', userSideKey, `Tú (${userSideKey === 'white' ? 'Blancas' : 'Negras'})`);
+}
+
+function sfRenderPlayStatus(info) {
+  const badge = document.getElementById('sf-turn-badge');
+  const textEl = document.getElementById('sf-turn-text');
+  const detailEl = document.getElementById('sf-turn-detail');
+  const metaEl = document.getElementById('sf-play-meta');
+
+  if (badge) {
+    const clsMap = {
+      userTurn: 'is-user',
+      thinking: 'is-thinking',
+      engineTurn: 'is-engine',
+      finished: 'is-finished'
+    };
+    badge.className = `sf-turn-badge ${clsMap[info.statusKey] || 'is-finished'}`;
+  }
+  if (textEl) textEl.textContent = info.label;
+  if (detailEl) detailEl.textContent = info.detail || '';
+  if (metaEl) {
+    const colorLbl = info.userColor === 'white' ? 'Blancas' : 'Negras';
+    const diffLbl = info.difficultyLabel || 'Intermedio';
+    const tcLbl = info.timeControlLabel || 'Sin reloj';
+    metaEl.textContent = `Juegas con ${colorLbl} · Nivel: ${diffLbl} · Ritmo: ${tcLbl} · Inicio: ${info.initialPlyLabel}`;
+  }
+}
+
+function sfFlip() {
+  if (sfSession) sfSession.flipBoard();
+}
+
+function sfRestart() {
+  sfOpenConfigModal();
+}
+
+function sfFinish() {
+  sfBackToList();
+}
+
+/* ════════════════════════════════════════
    PESTAÑA: PLAN DIARIO
 ════════════════════════════════════════ */
 const DAILY_VAR_COUNT = PRACTICE_DEFAULTS.dailyVarCount;
@@ -698,7 +977,7 @@ function buildDailyTasks() {
     const v = OPENING_DATA.variations[i];
     tasks.push({
       key: `replay_${i}`,
-      icon: '▶',
+      icon: '📚',
       title: `Catálogo de Variantes — ${v.name}`,
       desc: `Repasa ${v.name} jugada a jugada en Catálogo de Variantes.`,
       tab: 'replay',
@@ -709,7 +988,7 @@ function buildDailyTasks() {
     });
     tasks.push({
       key: `recall_${i}`,
-      icon: '⟳',
+      icon: '🎯',
       title: `Adivina el Movimiento — ${v.name}`,
       desc: `Ejercicio de 10 posiciones para ${v.name}. Busca el 100%.`,
       tab: 'variations',
@@ -800,8 +1079,8 @@ function genDailyPlan() {
 
     html += `<div class="plan-var-group${varComplete ? ' var-group-done' : ''}" style="margin-bottom:14px">
       <div class="panel-label" style="font-size:11px;margin-bottom:6px;color:var(--text-muted)">${escapeHtml(v.name)}${ecoPillHtml(v.eco)} ${varComplete ? '<span style="color:var(--green)">✓</span>' : ''}</div>
-      ${makeTaskRow(rpKey, rpDone, rpIdx === firstUndone, '▶', 'Explorar en Catálogo de Variantes', `Recorre ${escapeHtml(v.name)} jugada a jugada.`)}
-      ${makeTaskRow(rcKey, rcDone, rcIdx === firstUndone, '⟳', 'Adivina el Movimiento', 'Ejercicio de 10 posiciones — busca el 100%.')}
+      ${makeTaskRow(rpKey, rpDone, rpIdx === firstUndone, '📚', 'Explorar en Catálogo de Variantes', `Recorre ${escapeHtml(v.name)} jugada a jugada.`)}
+      ${makeTaskRow(rcKey, rcDone, rcIdx === firstUndone, '🎯', 'Adivina el Movimiento', 'Ejercicio de 10 posiciones — busca el 100%.')}
       ${makeTaskRow(reKey, reDone, reIdx === firstUndone, '♜', 'Memorizar Variante', 'Juega la línea completa de memoria.')}
     </div>`;
   });
@@ -990,6 +1269,10 @@ function setBoardDrawingPref(enabled, noSave = false) {
       if (!val) ovViewer.clearUserShapes();
       else ovViewer.syncBoard();
     }
+    if (sfSession) {
+      if (!val) sfSession.clearUserShapes();
+      else sfSession.syncBoards();
+    }
     [vtS.iboard, rcS.iboard].forEach(ctrl => {
       if (!ctrl) return;
       if (!val && typeof ctrl.clearUserShapes === 'function') {
@@ -1105,6 +1388,7 @@ function saveSettings() {
   closeModal('modal-settings');
 
   if (ovViewer) ovViewer.setOrientation(side);
+  if (sfSession) sfSession.syncBoards();
   [vtS.iboard, rcS.iboard].forEach(ctrl => {
     if (!ctrl) return;
     ctrl.setOrientation(side);
@@ -1134,11 +1418,15 @@ const TAB_INIT = {
   replay: initReplay,
   variations: initVariations,
   reconstruction: initReconstruction,
+  stockfish: initStockfish,
   daily: initDaily,
   progress: initProgress
 };
 
 function showTab(id) {
+  if (id !== 'stockfish' && sfSession) {
+    sfSession.destroy();
+  }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));
   const view = document.getElementById('view-' + id);
@@ -1192,6 +1480,7 @@ function restoreDesktopSidebarState() {
 
 window.addEventListener('resize', () => {
   if (ovViewer) ovViewer.syncBoard();
+  if (sfSession) sfSession.syncBoards();
   if (vtS.iboard) vtS.iboard.sync();
   if (rcS.iboard) rcS.iboard.sync();
 });
@@ -1246,6 +1535,19 @@ Object.assign(window, {
   rcFlip,
   rcReset,
   rcEnd,
+  sfSelectVar,
+  sfBackToList,
+  sfOpenConfigModal,
+  sfSetMode,
+  sfSelectPly,
+  sfSetColor,
+  sfSetDifficulty,
+  sfSetTimeControl,
+  sfApplyConfig,
+  sfDownloadPgn,
+  sfFlip,
+  sfRestart,
+  sfFinish,
   dailyStartCurrent,
   dailyGoTaskByKey,
   dailyNextTask,

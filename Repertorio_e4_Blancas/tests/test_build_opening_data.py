@@ -22,12 +22,15 @@ import build_opening_data as bod  # noqa: E402
 
 class TestConstAndHelpers(unittest.TestCase):
     def test_const_version_and_shared_imgs_dir(self) -> None:
-        self.assertEqual(CONST.APP_VERSION, "1.0.0")
+        self.assertEqual(CONST.APP_VERSION, "1.1.0")
         self.assertTrue(CONST.SHARED_IMG_DIR.is_dir())
         self.assertEqual(CONST.SHARED_IMG_DIR.name, "imgs")
         self.assertIn("tests", CONST.EXCLUDED_ROOT_DIRS)
         self.assertIn("shared/js/game_viewer.js", CONST.DECOUPLED_CORE_JS_FILES)
         self.assertIn("shared/js/chess_utils.js", CONST.DECOUPLED_CORE_JS_FILES)
+        self.assertIn("shared/js/chess_clock.js", CONST.DECOUPLED_CORE_JS_FILES)
+        self.assertIn("shared/js/stockfish_engine.js", CONST.DECOUPLED_CORE_JS_FILES)
+        self.assertIn("shared/js/stockfish_session.js", CONST.DECOUPLED_CORE_JS_FILES)
 
     def test_slugify(self) -> None:
         self.assertEqual(bod.slugify("Defensa Siciliana: Najdorf"), "defensa_siciliana_najdorf")

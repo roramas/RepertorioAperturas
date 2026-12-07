@@ -61,11 +61,29 @@ function moveMatchesExpected(from, to, san, expectedSan, preMoveChess) {
   return false;
 }
 
+function parseUciMove(uci) {
+  const raw = String(uci || '').trim().toLowerCase();
+  const match = raw.match(/^([a-h][1-8])([a-h][1-8])([qrbn])?$/);
+  if (!match) return null;
+  return {
+    from: match[1],
+    to: match[2],
+    promotion: match[3] || undefined
+  };
+}
+
+function moveToUci(moveObj) {
+  if (!moveObj || !moveObj.from || !moveObj.to) return '';
+  return `${moveObj.from}${moveObj.to}${moveObj.promotion ? String(moveObj.promotion).toLowerCase() : ''}`;
+}
+
 export {
   formatSan,
   normalizeSan,
   chessAt,
   getLegalDestsMap,
   findMoveDetailsForSan,
-  moveMatchesExpected
+  moveMatchesExpected,
+  parseUciMove,
+  moveToUci
 };

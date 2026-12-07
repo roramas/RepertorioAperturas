@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-iniciar_servidor_local.py (v1.0.0)
+iniciar_servidor_local.py (v1.1.0)
 ==================================
 Servidor web HTTP local ligero para ejecutar el entorno piloto del
 Entrenador de Aperturas usando las constantes centralizadas de `CONST.py`.

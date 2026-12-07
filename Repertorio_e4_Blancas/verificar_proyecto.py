@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-verificar_proyecto.py (v1.0.0)
+verificar_proyecto.py (v1.1.0)
 ==============================
 Auditoría integral para el proyecto Entrenador de Aperturas usando
 las constantes centralizadas de `CONST.py`.

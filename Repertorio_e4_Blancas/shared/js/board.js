@@ -1,4 +1,4 @@
-// shared/js/board.js — Renderizador visual responsivo del tablero, flechas, círculos y números circulados (v1.0.0)
+// shared/js/board.js — Renderizador visual responsivo del tablero, flechas, círculos y números circulados (v1.1.0)
 // Módulo desacoplado: recibe dependencias opcionales por configuración sin acoplarse a storage.js ni OPENING_DATA.
 'use strict';
 
@@ -39,6 +39,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
   let dragFrom = null;
   let pointerDownSq = null;
   let rightDragFrom = null;
+  let dragState = null;
   let hintTimer = null;
 
   function clearHintTimer() {
@@ -46,6 +47,122 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       clearTimeout(hintTimer);
       hintTimer = null;
     }
+  }
+
+  function squareFromClientPoint(clientX, clientY) {
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const colIdx = Math.floor(((clientX - rect.left) / rect.width) * 8);
+    const rowIdx = Math.floor(((clientY - rect.top) / rect.height) * 8);
+    if (colIdx < 0 || colIdx >= 8 || rowIdx < 0 || rowIdx >= 8) return null;
+    const isFlipped = orientation === 'black';
+    const fReal = isFlipped ? 7 - colIdx : colIdx;
+    const rReal = isFlipped ? rowIdx : 7 - rowIdx;
+    return 'abcdefgh'[fReal] + '12345678'[rReal];
+  }
+
+  function applyDragHighlights(fromSq, dests) {
+    el.querySelectorAll('.sq').forEach(node => {
+      const nSq = node.dataset.sq;
+      node.classList.remove('selected', 'legal', 'occupied', 'drag-origin', 'drag-over');
+      if (nSq === fromSq) {
+        node.classList.add('selected', 'drag-origin');
+      } else if (dests.includes(nSq)) {
+        node.classList.add('legal');
+        if (node.querySelector('img.piece-merida')) {
+          node.classList.add('occupied');
+        }
+      }
+    });
+  }
+
+  function cleanupDrag() {
+    window.removeEventListener('pointermove', onWindowPointerMove);
+    window.removeEventListener('pointerup', onWindowPointerUp);
+    window.removeEventListener('pointercancel', onWindowPointerCancel);
+    if (dragState?.ghostEl && dragState.ghostEl.parentNode) {
+      dragState.ghostEl.parentNode.removeChild(dragState.ghostEl);
+    }
+    el.classList.remove('is-dragging');
+    dragState = null;
+  }
+
+  function onWindowPointerMove(ev) {
+    if (!dragState) return;
+    const dx = ev.clientX - dragState.startX;
+    const dy = ev.clientY - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) >= 4) {
+      dragState.moved = true;
+      const rect = el.getBoundingClientRect();
+      const sqSize = Math.max(36, Math.round(rect.width / 8));
+      const ghost = document.createElement('img');
+      ghost.className = 'piece-drag-ghost';
+      ghost.src = resolvePieceImageUrl(dragState.piece.color, dragState.piece.type);
+      ghost.alt = '';
+      ghost.draggable = false;
+      ghost.style.width = `${sqSize}px`;
+      ghost.style.height = `${sqSize}px`;
+      document.body.appendChild(ghost);
+      dragState.ghostEl = ghost;
+      el.classList.add('is-dragging');
+    }
+    if (!dragState.moved) return;
+    if (dragState.ghostEl) {
+      dragState.ghostEl.style.left = `${ev.clientX}px`;
+      dragState.ghostEl.style.top = `${ev.clientY}px`;
+    }
+    const overSq = squareFromClientPoint(ev.clientX, ev.clientY);
+    const validOver = overSq && dragState.dests.includes(overSq) ? overSq : null;
+    if (dragState.hoverSq !== validOver) {
+      if (dragState.hoverSq) {
+        el.querySelector(`.sq[data-sq="${dragState.hoverSq}"]`)?.classList.remove('drag-over');
+      }
+      if (validOver) {
+        el.querySelector(`.sq[data-sq="${validOver}"]`)?.classList.add('drag-over');
+      }
+      dragState.hoverSq = validOver;
+    }
+  }
+
+  function onWindowPointerUp(ev) {
+    if (!dragState || ev.button !== 0) return;
+    const state = dragState;
+    cleanupDrag();
+    pointerDownSq = null;
+    dragFrom = null;
+
+    const dropSq = squareFromClientPoint(ev.clientX, ev.clientY);
+    if (!state.moved || dropSq === state.from) {
+      const currentLegal = selectedSq ? (getLegalDestsMap(currentChess).get(selectedSq) || []) : [];
+      handleSquareSelection(state.from, state.piece, currentLegal);
+      return;
+    }
+
+    if (!locked && dropSq && state.dests.includes(dropSq)) {
+      const moveObj = currentChess.move({ from: state.from, to: dropSq, promotion: 'q' });
+      selectedSq = null;
+      if (moveObj) {
+        userShapes = [];
+        lastMove = [moveObj.from, moveObj.to];
+        lastMoveBrush = 'default';
+        lastMoveBadge = '';
+        sync();
+        if (opts.onMove) opts.onMove(moveObj.from, moveObj.to, moveObj.san, currentChess, moveObj);
+        return;
+      }
+    }
+
+    selectedSq = null;
+    sync();
+  }
+
+  function onWindowPointerCancel() {
+    if (!dragState) return;
+    cleanupDrag();
+    pointerDownSq = null;
+    dragFrom = null;
+    selectedSq = null;
+    sync();
   }
 
   function getEffectiveShapes() {
@@ -132,6 +249,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
         const isLight = (r + f) % 2 === 1;
         const piece = board[7 - r]?.[f];
         const div = document.createElement('div');
+        div.dataset.sq = sq;
         let cls = `sq ${isLight ? 'light' : 'dark'}`;
         if (Array.isArray(lastMove) && lastMove.length === 2) {
           if (sq === lastMove[0]) cls += ` last-from lm-${lastMoveBrush}`;
@@ -174,8 +292,24 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
           pointerDownSq = sq;
           if (locked) return;
           const allowed = opts.allowedColor || currentChess.turn();
-          if (piece && piece.color === allowed && (getLegalDestsMap(currentChess).get(sq) || []).length > 0) {
+          const legalForSq = getLegalDestsMap(currentChess).get(sq) || [];
+          if (piece && piece.color === allowed && legalForSq.length > 0) {
+            ev.preventDefault();
             dragFrom = sq;
+            applyDragHighlights(sq, legalForSq);
+            dragState = {
+              from: sq,
+              piece,
+              dests: legalForSq,
+              startX: ev.clientX,
+              startY: ev.clientY,
+              moved: false,
+              ghostEl: null,
+              hoverSq: null
+            };
+            window.addEventListener('pointermove', onWindowPointerMove);
+            window.addEventListener('pointerup', onWindowPointerUp);
+            window.addEventListener('pointercancel', onWindowPointerCancel);
           }
         });
 
@@ -188,17 +322,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
             }
             const orig = rightDragFrom;
             rightDragFrom = null;
-            let destSq = sq;
-            const rect = el.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0) {
-              const colIdx = Math.floor(((ev.clientX - rect.left) / rect.width) * 8);
-              const rowIdx = Math.floor(((ev.clientY - rect.top) / rect.height) * 8);
-              if (colIdx >= 0 && colIdx < 8 && rowIdx >= 0 && rowIdx < 8) {
-                const fReal = isFlipped ? 7 - colIdx : colIdx;
-                const rReal = isFlipped ? rowIdx : 7 - rowIdx;
-                destSq = FN[fReal] + RN[rReal];
-              }
-            }
+            const destSq = squareFromClientPoint(ev.clientX, ev.clientY) || sq;
             const brush = brushFromMouseEvent(ev);
             if (orig === destSq) {
               toggleUserShape(orig, null, brush);
@@ -208,29 +332,13 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
             return;
           }
 
-          if (ev.button !== 0) return;
+          if (ev.button !== 0 || dragState || pointerDownSq === null) return;
           const downSq = pointerDownSq;
-          const from = dragFrom;
           pointerDownSq = null;
           dragFrom = null;
 
           if (downSq === sq) {
             handleSquareSelection(sq, piece, legalDests);
-            return;
-          }
-
-          if (locked || !from || from === sq) return;
-          const legal = getLegalDestsMap(currentChess).get(from) || [];
-          if (!legal.includes(sq)) return;
-          const moveObj = currentChess.move({ from, to: sq, promotion: 'q' });
-          selectedSq = null;
-          if (moveObj) {
-            userShapes = [];
-            lastMove = [moveObj.from, moveObj.to];
-            lastMoveBrush = 'default';
-            lastMoveBadge = '';
-            sync();
-            if (opts.onMove) opts.onMove(moveObj.from, moveObj.to, moveObj.san, currentChess, moveObj);
           }
         });
 
@@ -386,6 +494,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
   return {
     sync,
     setPosition(nextChess, nextOpts = {}) {
+      cleanupDrag();
       if (nextChess) currentChess = nextChess;
       if (nextOpts.lastMove !== undefined) lastMove = nextOpts.lastMove;
       if (nextOpts.lastMoveBrush !== undefined) lastMoveBrush = nextOpts.lastMoveBrush;
@@ -445,9 +554,10 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
         sync();
       }, 2400);
     },
-    lock() { locked = true; selectedSq = null; sync(); },
+    lock() { cleanupDrag(); locked = true; selectedSq = null; sync(); },
     unlock() { locked = false; selectedSq = null; sync(); },
     destroy() {
+      cleanupDrag();
       clearHintTimer();
       selectedSq = null;
       dragFrom = null;

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-CONST.py — Constantes globales y rutas centralizadas (v1.0.0)
+CONST.py — Constantes globales y rutas centralizadas (v1.1.0)
 =============================================================
 Única fuente de verdad para los scripts Python del Entrenador de Aperturas:
 - `iniciar_servidor_local.py`
@@ -31,7 +31,7 @@ SHARED_PIECES_DIR: Path = SHARED_DIR / "pieces"
 # ---------------------------------------------------------------------------
 # Versión de la aplicación
 # ---------------------------------------------------------------------------
-FALLBACK_VERSION: str = "1.0.0"
+FALLBACK_VERSION: str = "1.1.0"
 
 
 def get_app_version() -> str:
@@ -120,7 +120,6 @@ PIECE_CODES: tuple[str, ...] = tuple(
 PIECE_SETS_SPEC: dict[str, str] = {
     "merida-shadow": "png",
     "merida-new": "svg",
-    "alpha": "svg",
     "chessmonk": "svg",
     "leipzig": "svg",
 }
@@ -130,11 +129,17 @@ REQUIRED_SHARED_FILES: tuple[str, ...] = (
     "shared/css/blast.css",
     "shared/css/styles.css",
     "shared/libs/chess.js",
+    "shared/libs/stockfish/stockfish-19-lite-single.js",
+    "shared/libs/stockfish/stockfish-19-lite-single.wasm",
+    "shared/libs/stockfish/LICENSE",
     "shared/js/config.js",
     "shared/js/chess_utils.js",
     "shared/js/board.js",
     "shared/js/pgn.js",
     "shared/js/game_viewer.js",
+    "shared/js/chess_clock.js",
+    "shared/js/stockfish_engine.js",
+    "shared/js/stockfish_session.js",
     "shared/js/storage.js",
     "shared/js/app.js",
 )
@@ -145,6 +150,9 @@ DECOUPLED_CORE_JS_FILES: tuple[str, ...] = (
     "shared/js/board.js",
     "shared/js/pgn.js",
     "shared/js/game_viewer.js",
+    "shared/js/chess_clock.js",
+    "shared/js/stockfish_engine.js",
+    "shared/js/stockfish_session.js",
 )
 
 REQUIRED_OPENING_FILES: tuple[str, ...] = (
