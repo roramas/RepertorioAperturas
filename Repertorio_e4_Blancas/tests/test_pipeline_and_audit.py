@@ -370,6 +370,66 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         for forbidden_stat_call in ("recordResult(", "markMastered(", "updateStreak(", "markTaskDoneByKey(", "saveData("):
             self.assertNotIn(forbidden_stat_call, sf_block)
 
+    def test_jca_core_module_board_overlay_and_views_integration(self) -> None:
+        self.assertIn("shared/js/jca.js", CONST.REQUIRED_SHARED_FILES)
+        self.assertIn("shared/js/jca.js", CONST.DECOUPLED_CORE_JS_FILES)
+
+        jca_js = (PROJECT_ROOT / "shared" / "js" / "jca.js").read_text(encoding="utf-8")
+        for token in (
+            "JCA_MODES",
+            "PIECE_VALUES",
+            "STOCKFISH_TOP3_DEFAULTS",
+            "getDirectAttackersToSquare(",
+            "flipFenTurn(",
+            "evaluateSquareExchange(",
+            "detectHangingPieces(",
+            "detectNewThreatsFromPrevPosition(",
+            "analyzeJcaPosition(",
+            "buildJcaShapes(",
+            "formatEngineScore(",
+            "formatPvLineToSan(",
+            "buildStockfishTopLines(",
+            "buildStockfishShapes(",
+            "findMatchingStockfishMove(",
+            "class JcaBoardController",
+            "No mostrar análisis",
+            "Analizar idea del rival (JCA)",
+            "JCA + Respuestas de Stockfish (Top 3)",
+        ):
+            self.assertIn(token, jca_js)
+
+        engine_js = (PROJECT_ROOT / "shared" / "js" / "stockfish_engine.js").read_text(encoding="utf-8")
+        self.assertIn("parseUciInfoLine(", engine_js)
+        self.assertIn("requestMultiPvAnalysis(", engine_js)
+
+        board_js = (PROJECT_ROOT / "shared" / "js" / "board.js").read_text(encoding="utf-8")
+        self.assertIn("setAnalysisShapes(", board_js)
+        self.assertIn("clearAnalysisShapes(", board_js)
+
+        viewer_js = (PROJECT_ROOT / "shared" / "js" / "game_viewer.js").read_text(encoding="utf-8")
+        self.assertIn("getBoardController()", viewer_js)
+        self.assertIn("hasLastMove:", viewer_js)
+
+        app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("import { JcaBoardController } from './jca.js';", app_js)
+        self.assertIn("groupName: 'jca-ov-mode'", app_js)
+        self.assertIn("mountContainerEl: rightColEl", app_js)
+        self.assertNotIn("groupName: 'jca-sf-mode'", app_js)
+        self.assertNotIn("groupName: 'jca-vt-mode'", app_js)
+        self.assertNotIn("groupName: 'jca-rc-mode'", app_js)
+
+        styles_css = (PROJECT_ROOT / "shared" / "css" / "styles.css").read_text(encoding="utf-8")
+        for selector in (
+            "#ov-study-view .ov-right-col",
+            ".jca-panel",
+            ".jca-radio-group",
+            ".jca-radio-option",
+            ".jca-summary",
+            ".jca-sf-lines",
+            ".jca-sf-line",
+        ):
+            self.assertIn(selector, styles_css)
+
 
 if __name__ == "__main__":
     unittest.main()

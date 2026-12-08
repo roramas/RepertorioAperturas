@@ -4,6 +4,32 @@
 
 import { STOCKFISH_CONFIG } from './config.js';
 
+function parseUciInfoLine(line) {
+  if (!line || !line.startsWith('info ')) return null;
+  const pvIdx = line.indexOf(' pv ');
+  if (pvIdx === -1) return null;
+
+  const head = line.slice(0, pvIdx);
+  const pvRaw = line.slice(pvIdx + 4).trim();
+  if (!pvRaw) return null;
+  const pv = pvRaw.split(/\s+/).filter(Boolean);
+  if (!pv.length) return null;
+
+  const depthMatch = head.match(/\bdepth\s+(\d+)/);
+  const multiPvMatch = head.match(/\bmultipv\s+(\d+)/);
+  const scoreMatch = head.match(/\bscore\s+(cp|mate)\s+(-?\d+)/);
+  const isBound = /\b(?:lowerbound|upperbound)\b/.test(head);
+
+  return {
+    depth: depthMatch ? Number(depthMatch[1]) : 0,
+    multipv: multiPvMatch ? Number(multiPvMatch[1]) : 1,
+    scoreType: scoreMatch ? scoreMatch[1] : 'cp',
+    scoreValue: scoreMatch ? Number(scoreMatch[2]) : 0,
+    isBound,
+    pv
+  };
+}
+
 class StockfishEngine {
   constructor(options = {}) {
     this.workerPath = options.workerPath || STOCKFISH_CONFIG.workerPath;
@@ -17,6 +43,7 @@ class StockfishEngine {
     this._ready = false;
     this._initPromise = null;
     this._appliedSkillLevel = null;
+    this._appliedMultiPv = null;
     this._requestSeq = 0;
     this._pending = null;
     this._waiters = [];
@@ -57,6 +84,19 @@ class StockfishEngine {
         this._waiters = remaining;
       }
 
+      if (line.startsWith('info ') && this._pending && this._pending.captureMultiPv) {
+        if (this._pending.requestId === this._requestSeq) {
+          const parsed = parseUciInfoLine(line);
+          if (parsed && parsed.multipv >= 1 && parsed.multipv <= this._pending.multiPv) {
+            const existing = this._pending.multiPvLines.get(parsed.multipv);
+            const skipBound = existing && !existing.isBound && parsed.isBound && parsed.depth <= existing.depth;
+            if (!skipBound) {
+              this._pending.multiPvLines.set(parsed.multipv, parsed);
+            }
+          }
+        }
+      }
+
       if (line.startsWith('bestmove') && this._pending) {
         const current = this._pending;
         const parts = line.split(/\s+/);
@@ -65,9 +105,23 @@ class StockfishEngine {
         this._pending = null;
         clearTimeout(current.timer);
         if (current.requestId === this._requestSeq) {
-          current.resolve({ bestmove, cancelled: false });
+          if (current.captureMultiPv) {
+            let lines = Array.from(current.multiPvLines.values())
+              .sort((a, b) => a.multipv - b.multipv)
+              .slice(0, current.multiPv);
+            if (!lines.length && bestmove) {
+              lines = [{ multipv: 1, depth: 1, scoreType: 'cp', scoreValue: 0, isBound: false, pv: [bestmove] }];
+            }
+            current.resolve({ bestmove, lines, cancelled: false });
+          } else {
+            current.resolve({ bestmove, cancelled: false });
+          }
         } else {
-          current.resolve({ bestmove: null, cancelled: true });
+          current.resolve(
+            current.captureMultiPv
+              ? { bestmove: null, lines: [], cancelled: true }
+              : { bestmove: null, cancelled: true }
+          );
         }
       }
     }
@@ -103,7 +157,11 @@ class StockfishEngine {
       const prev = this._pending;
       this._pending = null;
       clearTimeout(prev.timer);
-      prev.resolve({ bestmove: null, cancelled: true });
+      prev.resolve(
+        prev.captureMultiPv
+          ? { bestmove: null, lines: [], cancelled: true }
+          : { bestmove: null, cancelled: true }
+      );
     }
   }
 
@@ -141,6 +199,7 @@ class StockfishEngine {
       const skill = Math.max(0, Math.min(20, Number(this.skillLevel) || 0));
       this._post(`setoption name Skill Level value ${skill}`);
       this._appliedSkillLevel = skill;
+      this._appliedMultiPv = 1;
       this._post('ucinewgame');
 
       const readyOk = this._waitForLine(
@@ -181,6 +240,10 @@ class StockfishEngine {
     if (this._appliedSkillLevel !== this.skillLevel) {
       this._post(`setoption name Skill Level value ${this.skillLevel}`);
       this._appliedSkillLevel = this.skillLevel;
+    }
+    if (this._appliedMultiPv !== 1) {
+      this._post('setoption name MultiPV value 1');
+      this._appliedMultiPv = 1;
     }
 
     // Sincronizar con readyok antes de iniciar el cálculo para descartar respuestas previas
@@ -224,6 +287,74 @@ class StockfishEngine {
     });
   }
 
+  async requestMultiPvAnalysis({ fen, multiPv = 3, depth = 12, movetimeMs = 550, skillLevel = 20 } = {}) {
+    await this.init();
+    this.stop();
+
+    const safeMultiPv = Math.max(1, Math.min(5, Math.floor(Number(multiPv) || 3)));
+    const safeSkill = Math.max(0, Math.min(20, Number(skillLevel ?? 20)));
+    const requestId = ++this._requestSeq;
+    const safeFen = String(fen || '').trim();
+    if (!safeFen) {
+      return { bestmove: null, lines: [], cancelled: false };
+    }
+
+    if (this._appliedSkillLevel !== safeSkill) {
+      this._post(`setoption name Skill Level value ${safeSkill}`);
+      this._appliedSkillLevel = safeSkill;
+    }
+    if (this._appliedMultiPv !== safeMultiPv) {
+      this._post(`setoption name MultiPV value ${safeMultiPv}`);
+      this._appliedMultiPv = safeMultiPv;
+    }
+
+    const syncReady = this._waitForLine(
+      line => line === 'readyok',
+      this.initTimeoutMs,
+      'El motor no quedó listo antes de analizar las variantes.'
+    );
+    this._post('isready');
+    try {
+      await syncReady;
+    } catch {
+      return { bestmove: null, lines: [], cancelled: true };
+    }
+
+    if (requestId !== this._requestSeq || !this._worker) {
+      return { bestmove: null, lines: [], cancelled: true };
+    }
+
+    const timeBudget = Math.max(150, Number(movetimeMs) || 550);
+    const safeDepth = depth !== null && depth !== undefined && Number(depth) > 0
+      ? Math.floor(Number(depth))
+      : 12;
+    const goCmd = `go depth ${safeDepth} movetime ${timeBudget}`;
+    const hardTimeout = Math.max(this.initTimeoutMs, timeBudget + 8000);
+
+    return new Promise((resolve) => {
+      const pending = {
+        requestId,
+        captureMultiPv: true,
+        multiPv: safeMultiPv,
+        multiPvLines: new Map(),
+        resolve,
+        timer: setTimeout(() => {
+          if (this._pending === pending) {
+            this._pending = null;
+            this._post('stop');
+            const lines = Array.from(pending.multiPvLines.values())
+              .sort((a, b) => a.multipv - b.multipv)
+              .slice(0, safeMultiPv);
+            resolve({ bestmove: lines[0]?.pv?.[0] || null, lines, cancelled: false });
+          }
+        }, hardTimeout)
+      };
+      this._pending = pending;
+      this._post(`position fen ${safeFen}`);
+      this._post(goCmd);
+    });
+  }
+
   stop() {
     this._cancelPendingSearch();
     if (this._worker) {
@@ -253,7 +384,8 @@ class StockfishEngine {
     this._ready = false;
     this._initPromise = null;
     this._appliedSkillLevel = null;
+    this._appliedMultiPv = null;
   }
 }
 
-export { StockfishEngine };
+export { StockfishEngine, parseUciInfoLine };

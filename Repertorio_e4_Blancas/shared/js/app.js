@@ -45,6 +45,7 @@ import {
 import { createVisualBoard } from './board.js';
 import { ChessGameViewer } from './game_viewer.js';
 import { StockfishTrainerSession, formatPlyLabel } from './stockfish_session.js';
+import { JcaBoardController } from './jca.js';
 
 import {
   renderPgn,
@@ -121,6 +122,33 @@ function initOverview() {
 ════════════════════════════════════════ */
 let ovS = { varIdx: 0, initialized: false };
 let ovViewer = null;
+let ovJca = null;
+
+function ensureOvJca() {
+  if (!ovJca) {
+    const pgnPanelEl = document.getElementById('ov-pgn')?.closest('.panel');
+    const rightColEl = pgnPanelEl ? pgnPanelEl.parentElement : null;
+    if (rightColEl) {
+      rightColEl.classList.add('ov-right-col');
+      pgnPanelEl.classList.add('ov-pgn-panel');
+      ovJca = new JcaBoardController({
+        mountContainerEl: rightColEl,
+        groupName: 'jca-ov-mode',
+        getNotationLang
+      });
+    }
+  }
+  return ovJca;
+}
+
+function ovSyncJca(state) {
+  const jca = ensureOvJca();
+  if (!jca) return;
+  if (ovViewer) {
+    jca.setBoardController(ovViewer.getBoardController());
+  }
+  jca.updatePosition(state);
+}
 
 function ensureOvViewer() {
   if (!ovViewer) {
@@ -131,13 +159,15 @@ function ensureOvViewer() {
       locked: true,
       getNotationLang,
       getPieceImageUrl,
-      isDrawingEnabled: isBoardDrawingEnabled
+      isDrawingEnabled: isBoardDrawingEnabled,
+      onStateChange: ovSyncJca
     });
   }
   return ovViewer;
 }
 
 function initReplay() {
+  if (ovJca) ovJca.reset({ terminateEngine: true });
   const listEl = document.getElementById('ov-var-list');
   if (listEl) {
     const d = loadData();
@@ -157,6 +187,7 @@ function initReplay() {
 }
 
 function ovBackList() {
+  if (ovJca) ovJca.reset({ terminateEngine: true });
   document.getElementById('ov-list-view').style.display = '';
   document.getElementById('ov-study-view').style.display = 'none';
   initReplay();
@@ -178,6 +209,8 @@ function ovLoadVar(idx) {
     titleEl.innerHTML = `${escapeHtml(v.name)}${ecoPillHtml(v.eco)}`;
   }
   if (metaEl) metaEl.textContent = '';
+  const jca = ensureOvJca();
+  if (jca) jca.reset();
   const viewer = ensureOvViewer();
   viewer.loadLine({
     moves: v ? v.moves : [],
@@ -1426,6 +1459,9 @@ const TAB_INIT = {
 function showTab(id) {
   if (id !== 'stockfish' && sfSession) {
     sfSession.destroy();
+  }
+  if (id !== 'replay' && ovJca) {
+    ovJca.reset({ terminateEngine: true });
   }
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(t => t.classList.remove('active'));

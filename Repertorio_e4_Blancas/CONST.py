@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-CONST.py — Constantes globales y rutas centralizadas (v1.1.0)
+CONST.py — Constantes globales y rutas centralizadas (v1.1.1)
 =============================================================
 Única fuente de verdad para los scripts Python del Entrenador de Aperturas:
 - `iniciar_servidor_local.py`
@@ -31,7 +31,7 @@ SHARED_PIECES_DIR: Path = SHARED_DIR / "pieces"
 # ---------------------------------------------------------------------------
 # Versión de la aplicación
 # ---------------------------------------------------------------------------
-FALLBACK_VERSION: str = "1.1.0"
+FALLBACK_VERSION: str = "1.1.1"
 
 
 def get_app_version() -> str:
@@ -135,6 +135,7 @@ REQUIRED_SHARED_FILES: tuple[str, ...] = (
     "shared/js/config.js",
     "shared/js/chess_utils.js",
     "shared/js/board.js",
+    "shared/js/jca.js",
     "shared/js/pgn.js",
     "shared/js/game_viewer.js",
     "shared/js/chess_clock.js",
@@ -148,6 +149,7 @@ DECOUPLED_CORE_JS_FILES: tuple[str, ...] = (
     "shared/js/config.js",
     "shared/js/chess_utils.js",
     "shared/js/board.js",
+    "shared/js/jca.js",
     "shared/js/pgn.js",
     "shared/js/game_viewer.js",
     "shared/js/chess_clock.js",

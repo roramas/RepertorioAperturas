@@ -33,6 +33,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
   let lastMoveBadge = opts.lastMoveBadge || '';
   let showLastMoveArrow = opts.showLastMoveArrow === true;
   let customShapes = opts.shapes || [];
+  let analysisShapes = Array.isArray(opts.analysisShapes) ? [...opts.analysisShapes] : [];
   let userShapes = [];
   let locked = !!opts.locked;
   let selectedSq = null;
@@ -354,7 +355,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
 
     const drawAllowed = checkDrawingEnabled();
     const hasLastMoveArrow = showLastMoveArrow && Array.isArray(lastMove) && lastMove.length === 2 && lastMove[0] !== lastMove[1];
-    const allShapes = [...getEffectiveShapes(), ...(drawAllowed ? userShapes : [])];
+    const allShapes = [...getEffectiveShapes(), ...analysisShapes, ...(drawAllowed ? userShapes : [])];
 
     if (hasLastMoveArrow || allShapes.length) {
       const svgNS = 'http://www.w3.org/2000/svg';
@@ -430,11 +431,13 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
         if (sh.label !== undefined && sh.label !== null && /^[0-9]$/.test(String(sh.label).trim())) {
           const digit = String(sh.label).trim();
           const group = document.createElementNS(svgNS, 'g');
+          const radius = sh.radius ? String(sh.radius) : '26';
+          const fontSize = sh.fontSize ? String(sh.fontSize) : '30';
 
           const disc = document.createElementNS(svgNS, 'circle');
           disc.setAttribute('cx', cx1);
           disc.setAttribute('cy', cy1);
-          disc.setAttribute('r', '26');
+          disc.setAttribute('r', radius);
           disc.setAttribute('fill', BOARD_SOLID_COLORS[bKey]);
           disc.setAttribute('stroke', '#ffffff');
           disc.setAttribute('stroke-width', '3.5');
@@ -447,7 +450,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
           text.setAttribute('dominant-baseline', 'central');
           text.setAttribute('fill', '#ffffff');
           text.setAttribute('font-family', 'Arial, Helvetica, sans-serif');
-          text.setAttribute('font-size', '30');
+          text.setAttribute('font-size', fontSize);
           text.setAttribute('font-weight', '800');
           text.textContent = digit;
           group.appendChild(text);
@@ -464,6 +467,9 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
           circle.setAttribute('fill', 'none');
           circle.setAttribute('stroke', BOARD_SOLID_COLORS[bKey]);
           circle.setAttribute('stroke-width', '6.5');
+          if (sh.opacity !== undefined && sh.opacity !== null) {
+            circle.setAttribute('opacity', String(sh.opacity));
+          }
           svg.appendChild(circle);
           return;
         }
@@ -480,7 +486,11 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
         line.setAttribute('x1', sx); line.setAttribute('y1', sy);
         line.setAttribute('x2', ex); line.setAttribute('y2', ey);
         line.setAttribute('stroke', BOARD_SOLID_COLORS[bKey]);
-        line.setAttribute('stroke-width', '11');
+        line.setAttribute('stroke-width', sh.strokeWidth ? String(sh.strokeWidth) : '11');
+        if (sh.dashed) line.setAttribute('stroke-dasharray', '14 10');
+        if (sh.opacity !== undefined && sh.opacity !== null) {
+          line.setAttribute('opacity', String(sh.opacity));
+        }
         line.setAttribute('stroke-linecap', 'round');
         line.setAttribute('marker-end', `url(#${boardId}-ah-${bKey})`);
         svg.appendChild(line);
@@ -502,6 +512,9 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       if (nextOpts.shapes !== undefined) {
         clearHintTimer();
         customShapes = nextOpts.shapes || [];
+      }
+      if (nextOpts.analysisShapes !== undefined) {
+        analysisShapes = Array.isArray(nextOpts.analysisShapes) ? [...nextOpts.analysisShapes] : [];
       }
       if (nextOpts.clearUserShapes !== false) userShapes = [];
       selectedSq = null;
@@ -531,6 +544,15 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
     setShapes(shapes) {
       clearHintTimer();
       customShapes = shapes || [];
+      sync();
+    },
+    setAnalysisShapes(shapes) {
+      analysisShapes = Array.isArray(shapes) ? [...shapes] : [];
+      sync();
+    },
+    clearAnalysisShapes() {
+      if (!analysisShapes.length) return;
+      analysisShapes = [];
       sync();
     },
     clearShapes() {
@@ -563,6 +585,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       dragFrom = null;
       pointerDownSq = null;
       rightDragFrom = null;
+      analysisShapes = [];
       userShapes = [];
       el.innerHTML = '';
     }

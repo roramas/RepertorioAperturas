@@ -2,6 +2,22 @@
 
 Todos los cambios relevantes del proyecto se documentan en este archivo.
 
+## [1.1.1] — 2026-12-07 (Análisis JCA y Respuestas Top 3 de Stockfish en Catálogo de Variantes)
+
+### Nuevas funcionalidades (`RF-JCA-01`)
+- **Módulo desacoplado [`shared/js/jca.js`](shared/js/jca.js):** registrado en `CONST.py` como parte del núcleo reutilizable (sin dependencias de `OPENING_DATA`, `localStorage` ni `storage.js`):
+  - **Análisis de la idea del rival (JCA):** identifica jaques activos, jaques legales disponibles (directos, por captura, descubiertos y dobles) y capturas legales (incluyendo *en passant*, promociones deduplicadas y respeto de clavadas).
+  - **Defensores reales, rayos X y evaluación SEE (`evaluateSquareExchange`, `detectHangingPieces`):** distingue piezas atacadas suficientemente defendidas (círculo rojo) de piezas sin defensa o con defensa insuficiente / baterías rayos X / defensores clavados (círculo **amarillo** prioritario).
+  - **Detección de amenazas nuevas (`detectNewThreatsFromPrevPosition`):** compara la posición anterior (`prevFen`) con la actual para resaltar las amenazas creadas específicamente por la última jugada (*«movió con idea de...»*), atenuando las preexistentes y generando un resumen didáctico en español.
+  - **JCA + Respuestas de Stockfish (Top 3):** superpone a las amenazas rojas del rival las **3 mejores respuestas de Stockfish** (`MultiPV = 3`, `depth 12` / `movetime 550 ms`) mediante **flechas azules de grosor uniforme**, círculos numerados `1`, `2`, `3` en la casilla destino (configurables vía `showRankBadges`) y listado de líneas `1)`, `2)`, `3)` de 4–5 jugadas en el idioma de notación activo (`es`/`en`). Incluye inicio perezoso del Web Worker, *debounce* (`250 ms`), caché LRU en memoria por FEN y cancelación limpia.
+  - **Indicador de coincidencia con el motor (`findMatchingStockfishMove`):** cuando la jugada realizada coincide con alguna de las 3 sugerencias de Stockfish de la posición anterior, la resalta con un **círculo verde** en su casilla destino y una insignia verde en el panel.
+- **Capa SVG independiente en [`shared/js/board.js`](shared/js/board.js):** añadido `analysisShapes` (`setAnalysisShapes` / `clearAnalysisShapes`) con soporte opcional de flechas punteadas, `opacity`, `radius` y `fontSize` sin sobrescribir anotaciones PGN ni dibujos del usuario.
+- **Soporte MultiPV en [`shared/js/stockfish_engine.js`](shared/js/stockfish_engine.js):** añadido `requestMultiPvAnalysis()` y `parseUciInfoLine()` con filtrado de `lowerbound`/`upperbound` y cancelación segura por `requestId`.
+- **Ubicación y diseño visual (`shared/js/app.js`, `shared/css/styles.css`):** integrado exclusivamente en *Catálogo de Variantes*, debajo del panel PGN y alineado al borde inferior de los botones de navegación en escritorio, con soporte completo para Modo Claro y Modo Oscuro.
+
+### Pruebas y auditoría
+- Ampliada la suite de pruebas en `tests/test_pipeline_and_audit.py` (**27 pruebas unitarias**) y auditoría automática del desacoplamiento de `shared/js/jca.js` mediante `verificar_proyecto.py`.
+
 ## [1.1.0] — 2026-12-06 (Base Modular Desacoplada, Stockfish 19 Web, Reloj y Refinamiento UI)
 
 ### Arquitectura base desacoplada

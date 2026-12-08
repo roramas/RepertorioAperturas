@@ -22,7 +22,7 @@ import build_opening_data as bod  # noqa: E402
 
 class TestConstAndHelpers(unittest.TestCase):
     def test_const_version_and_shared_imgs_dir(self) -> None:
-        self.assertEqual(CONST.APP_VERSION, "1.1.0")
+        self.assertEqual(CONST.APP_VERSION, "1.1.1")
         self.assertTrue(CONST.SHARED_IMG_DIR.is_dir())
         self.assertEqual(CONST.SHARED_IMG_DIR.name, "imgs")
         self.assertIn("tests", CONST.EXCLUDED_ROOT_DIRS)

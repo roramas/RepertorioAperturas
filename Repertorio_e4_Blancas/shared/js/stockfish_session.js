@@ -55,6 +55,7 @@ class StockfishTrainerSession {
       ? options.isDrawingEnabled
       : undefined;
     this.onStatusChange = typeof options.onStatusChange === 'function' ? options.onStatusChange : null;
+    this.onPositionChange = typeof options.onPositionChange === 'function' ? options.onPositionChange : null;
     this.onSetupChange = typeof options.onSetupChange === 'function' ? options.onSetupChange : null;
     this.onClockChange = typeof options.onClockChange === 'function' ? options.onClockChange : null;
     this.onError = typeof options.onError === 'function' ? options.onError : null;
@@ -88,6 +89,9 @@ class StockfishTrainerSession {
     this.initialPly = 0;
     this.initialFen = '';
     this.chess = null;
+    this.lastMove = null;
+    this.prevFen = null;
+    this._lastKnownFen = '';
     this.uciMoves = [];
     this.sanMoves = [];
     this.previewBoardCtrl = null;
@@ -158,6 +162,26 @@ class StockfishTrainerSession {
       turnToMove: previewChess.turn() === 'w' ? 'white' : 'black',
       fen: previewChess.fen()
     });
+  }
+
+  _emitPositionChange() {
+    if (this.onPositionChange) {
+      this.onPositionChange(this.getPositionState());
+    }
+  }
+
+  getPlayBoardController() {
+    return this.playBoardCtrl;
+  }
+
+  getPositionState() {
+    return {
+      phase: this.phase,
+      fen: this.chess ? this.chess.fen() : '',
+      prevFen: this.prevFen || null,
+      hasLastMove: Boolean(Array.isArray(this.lastMove) && this.lastMove.length === 2),
+      lastMove: Array.isArray(this.lastMove) ? [...this.lastMove] : null
+    };
   }
 
   _emitStatus(statusKey, detail = '') {
@@ -422,6 +446,9 @@ class StockfishTrainerSession {
     this.initialPly = 0;
     this.initialFen = '';
     this.chess = null;
+    this.lastMove = null;
+    this.prevFen = null;
+    this._lastKnownFen = '';
     this.uciMoves = [];
     this.sanMoves = [];
 
@@ -495,6 +522,11 @@ class StockfishTrainerSession {
 
     const prevHist = baseChess.history({ verbose: true });
     const prevLast = prevHist[prevHist.length - 1];
+    this.lastMove = prevLast ? [prevLast.from, prevLast.to] : null;
+    this.prevFen = chosenPly > 0
+      ? chessAt(this.variant.moves, chosenPly - 1, this.ChessCtor).fen()
+      : null;
+    this._lastKnownFen = this.chess.fen();
     const allowedColor = this.userColor === 'black' ? 'b' : 'w';
 
     this.playBoardCtrl = createVisualBoard(this.playBoardContainer, this.chess, {
@@ -508,6 +540,7 @@ class StockfishTrainerSession {
     });
 
     this._renderSessionHistory();
+    this._emitPositionChange();
 
     if (this.chess.game_over()) {
       this._concludeGame(describeGameOver(this.chess));
@@ -529,10 +562,15 @@ class StockfishTrainerSession {
   _handleUserMove(token, from, to, san, moveObj) {
     if (token !== this._sessionToken || this.phase !== 'playing' || !this.chess) return;
 
+    this.prevFen = this._lastKnownFen || null;
+    this._lastKnownFen = this.chess.fen();
+    this.lastMove = [from, to];
+
     const uci = moveToUci(moveObj || { from, to });
     if (uci) this.uciMoves.push(uci);
     this.sanMoves.push(san);
     this._renderSessionHistory();
+    this._emitPositionChange();
 
     if (this.chess.game_over()) {
       this._concludeGame(describeGameOver(this.chess));
@@ -582,12 +620,16 @@ class StockfishTrainerSession {
       }
 
       const parsed = parseUciMove(result.bestmove);
+      const beforeEngineFen = this.chess.fen();
       const applied = parsed ? this.chess.move(parsed) : null;
       if (!applied) {
         this._concludeGame(`No se pudo aplicar la respuesta del motor (${result.bestmove}).`);
         return;
       }
 
+      this.prevFen = beforeEngineFen;
+      this._lastKnownFen = this.chess.fen();
+      this.lastMove = [applied.from, applied.to];
       this.uciMoves.push(result.bestmove);
       this.sanMoves.push(applied.san);
 
@@ -595,6 +637,7 @@ class StockfishTrainerSession {
         this.playBoardCtrl.setLastMove(applied.from, applied.to, 'default');
       }
       this._renderSessionHistory();
+      this._emitPositionChange();
 
       if (this.chess.game_over()) {
         this._concludeGame(describeGameOver(this.chess));
@@ -661,8 +704,12 @@ class StockfishTrainerSession {
     this.initialPly = 0;
     this.initialFen = '';
     this.chess = null;
+    this.lastMove = null;
+    this.prevFen = null;
+    this._lastKnownFen = '';
     this.uciMoves = [];
     this.sanMoves = [];
+    this._emitPositionChange();
     this._emitStatus('finished', 'Sesión finalizada.');
   }
 
@@ -689,6 +736,9 @@ class StockfishTrainerSession {
     this.variant = null;
     this.phase = 'idle';
     this.chess = null;
+    this.lastMove = null;
+    this.prevFen = null;
+    this._lastKnownFen = '';
     this.uciMoves = [];
     this.sanMoves = [];
   }

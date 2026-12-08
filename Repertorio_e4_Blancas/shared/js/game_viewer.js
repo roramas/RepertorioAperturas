@@ -211,6 +211,10 @@ class ChessGameViewer {
     return this.orientation;
   }
 
+  getBoardController() {
+    return this.boardCtrl;
+  }
+
   syncBoard() {
     if (this.boardCtrl) this.boardCtrl.sync();
   }
@@ -232,6 +236,29 @@ class ChessGameViewer {
     bind(flipBtn, () => this.flip());
   }
 
+  _resolvePrevFen() {
+    if (!this.displayChess) return null;
+    const hist = this.displayChess.history({ verbose: true });
+    if (!hist.length) return null;
+    if (
+      this.subvar &&
+      this.nodes[this.subvar.branchAt]?.subvariations?.[this.subvar.subIdx]
+    ) {
+      const sv = this.nodes[this.subvar.branchAt].subvariations[this.subvar.subIdx];
+      const prevChess = chessAt(this.moves, this.subvar.branchAt, this.ChessCtor);
+      for (let k = 0; k < this.subvar.subMoveIdx && k < sv.moves.length; k++) {
+        if (!prevChess.move(sv.moves[k], { sloppy: true })) break;
+      }
+      return prevChess.fen();
+    }
+    if (this.moveIdx <= 1) {
+      return new this.ChessCtor().fen();
+    }
+    const prevNodeFen = this.nodes[this.moveIdx - 2]?.fen;
+    if (prevNodeFen) return prevNodeFen;
+    return chessAt(this.moves, this.moveIdx - 1, this.ChessCtor).fen();
+  }
+
   getState() {
     const hist = this.displayChess ? this.displayChess.history({ verbose: true }) : [];
     const lastMv = hist[hist.length - 1] || null;
@@ -240,6 +267,8 @@ class ChessGameViewer {
       totalMoves: this.moves.length,
       subvar: this.subvar ? { ...this.subvar } : null,
       fen: this.displayChess ? this.displayChess.fen() : '',
+      prevFen: lastMv ? this._resolvePrevFen() : null,
+      hasLastMove: Boolean(lastMv),
       orientation: this.orientation,
       lastMove: lastMv ? [lastMv.from, lastMv.to] : null
     };

@@ -1,4 +1,4 @@
-# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.0` Base Modular)
+# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.1` Base Modular + JCA)
 
 > **Nota:** `CONST.py` incluye `"docs"` y `"tests"` dentro de `EXCLUDED_ROOT_DIRS`. Por lo tanto, la documentación en `docs/` y las pruebas en `tests/` no interfieren con `build_opening_data.py`, `generar_indice.py` ni `verificar_proyecto.py`.
 
@@ -7,7 +7,7 @@
 El sistema está diseñado como una **clase base reutilizable** para aplicaciones web educativas de ajedrez, organizada en tres capas estrictamente desacopladas:
 
 1. **Capa de compilación y automatización (Python):** scripts de construcción, generación del catálogo raíz, auditoría y servidor local (`CONST.py`, `build_opening_data.py`, `generar_indice.py`, `verificar_proyecto.py`, `iniciar_servidor_local.py`).
-2. **Núcleo reutilizable de ajedrez en frontend (`shared/js/` — Core):** módulos ES puros y autocontenidos (`config.js`, `chess_utils.js`, `board.js`, `pgn.js`, `game_viewer.js`, `chess_clock.js`, `stockfish_engine.js`, `stockfish_session.js`) que encapsulan el tablero visual, los controles de navegación, la memoria interna de jugadas/subvariantes, la notación PGN, el reloj con incremento y las sesiones de juego contra Stockfish en Web Worker. **No dependen de `OPENING_DATA`, `localStorage` ni `storage.js`**, por lo que pueden copiarse o reutilizarse como base en otros proyectos (táctica, finales, visores de partidas, cursos).
+2. **Núcleo reutilizable de ajedrez en frontend (`shared/js/` — Core):** módulos ES puros y autocontenidos (`config.js`, `chess_utils.js`, `board.js`, `jca.js`, `pgn.js`, `game_viewer.js`, `chess_clock.js`, `stockfish_engine.js`, `stockfish_session.js`) que encapsulan el tablero visual, el análisis táctico JCA/SEE y Top 3 de Stockfish, los controles de navegación, la memoria interna de jugadas/subvariantes, la notación PGN, el reloj con incremento y las sesiones de juego contra Stockfish en Web Worker. **No dependen de `OPENING_DATA`, `localStorage` ni `storage.js`**, por lo que pueden copiarse o reutilizarse como base en otros proyectos (táctica, finales, visores de partidas, cursos).
 3. **Capa de aplicación de aperturas (`shared/js/storage.js` y `shared/js/app.js`):** consume `OPENING_DATA`, gestiona la persistencia en `localStorage`, las 7 vistas del entrenador (*Resumen*, *Catálogo de Variantes*, *Adivina el Movimiento*, *Memorizar Variante*, *Entrenar contra Stockfish*, *Plan Diario* y *Progreso*) y el selector de preferencias (incluyendo Modo Claro / Oscuro).
 
 ```mermaid
@@ -43,7 +43,7 @@ flowchart TB
 
 ```text
 ├── CONST.py                     # Constantes globales, rutas, núcleo desacoplado y reglas de auditoría
-├── version.txt                  # Versión oficial del sistema (1.1.0)
+├── version.txt                  # Versión oficial del sistema (1.1.1)
 ├── requirements.txt             # Dependencias de Python (python-chess>=1.10.0)
 ├── README.md                    # Guía de instalación, uso del núcleo reutilizable y Git/GitHub
 ├── CHANGELOG.md                 # Registro de cambios por versión
@@ -72,6 +72,7 @@ flowchart TB
 │   │   ├── config.js            # [CORE] Constantes de interfaz, temas, piezas, NAG y colores SVG
 │   │   ├── chess_utils.js       # [CORE] Utilidades puras de ajedrez (SAN, chessAt, legales)
 │   │   ├── board.js             # [CORE] Renderizador del tablero, piezas, clic/arrastre y capa SVG
+│   │   ├── jca.js               # [CORE] Análisis táctico JCA (jaques, capturas, SEE/colgando, diff) y Stockfish Top 3
 │   │   ├── pgn.js               # [CORE] Renderizado PGN, subvariantes, formas y pistas
 │   │   ├── game_viewer.js       # [CORE] Clase base ChessGameViewer (memoria + tablero + PGN + controles)
 │   │   ├── chess_clock.js       # [CORE] Reloj ChessClock con delta real, incremento y detección de bandera
@@ -147,7 +148,8 @@ Ubicado en `<apertura>/pgn/variations/resumen_apertura.txt`, admite las seccione
 | :--- | :--- | :--- |
 | `shared/js/config.js` | **CORE** | Centraliza `APP_VERSION`, `TAB_LABELS`, `BOARD_THEMES`, `UI_THEMES`, `UI_THEME_STORAGE_KEY`, `PIECE_SETS`, `PGN_NAG_SYMBOLS`, colores SVG y parámetros de práctica. |
 | `shared/js/chess_utils.js` | **CORE** | Utilidades puras sin DOM ni estado global: `formatSan`, `normalizeSan`, `chessAt`, `getLegalDestsMap`, `findMoveDetailsForSan` y `moveMatchesExpected`. |
-| `shared/js/board.js` | **CORE** | `createVisualBoard(containerOrId, chess, opts)`: renderiza tablero de 64 casillas, clic y drag-and-drop interactivo (resaltado inmediato de origen y destinos legales, pieza flotante y resalte de destino al arrastrar), dibujo con clic derecho y capa SVG. Recibe `getPieceImageUrl` e `isDrawingEnabled` por inyección de dependencias. |
+| `shared/js/board.js` | **CORE** | `createVisualBoard(containerOrId, chess, opts)`: renderiza tablero de 64 casillas, clic y drag-and-drop interactivo (resaltado inmediato de origen y destinos legales, pieza flotante y resalte de destino al arrastrar), dibujo con clic derecho y capas SVG independientes (`customShapes`, `analysisShapes`, `userShapes`). Recibe `getPieceImageUrl` e `isDrawingEnabled` por inyección de dependencias. |
+| `shared/js/jca.js` | **CORE** | Análisis táctico JCA (`analyzeJcaPosition`, `evaluateSquareExchange` SEE con rayos X y clavadas, `detectHangingPieces`, `detectNewThreatsFromPrevPosition`), sugerencias Top 3 de Stockfish con caché LRU y *debounce*, indicador verde de coincidencia (`findMatchingStockfishMove`) y controlador desacoplado `JcaBoardController`. |
 | `shared/js/pgn.js` | **CORE** | Renderiza notación PGN, subvariantes, NAGs, comentarios, extracción múltiple de formas y pistas en dos pasos, recibiendo el idioma de notación por parámetro (`'es'`/`'en'`). |
 | `shared/js/game_viewer.js` | **CORE** | Clase base **`ChessGameViewer`**: encapsula la memoria interna de jugadas (`moves`, `nodes`, `moveIdx`, `subvar`, `mainChess`, `displayChess`), el controlador de tablero, la sincronización del visor PGN y la vinculación de controles de navegación. |
 | `shared/js/chess_clock.js` | **CORE** | Clase **`ChessClock`** y `formatClockMs`: reloj de ajedrez desacoplado basado en delta de tiempo real, soporte de incremento por jugada, aviso de apuro (`< 20 s`) y evento de caída de bandera (`onFlag`). |

@@ -1,7 +1,7 @@
-// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.1.0)
+// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.1.1)
 'use strict';
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 
 const TAB_LABELS = {
   overview: 'Resumen',
