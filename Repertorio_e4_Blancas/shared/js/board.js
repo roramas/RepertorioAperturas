@@ -34,6 +34,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
   let showLastMoveArrow = opts.showLastMoveArrow === true;
   let customShapes = opts.shapes || [];
   let analysisShapes = Array.isArray(opts.analysisShapes) ? [...opts.analysisShapes] : [];
+  let analysisBadges = Array.isArray(opts.analysisBadges) ? [...opts.analysisBadges] : [];
   let userShapes = [];
   let locked = !!opts.locked;
   let selectedSq = null;
@@ -281,6 +282,18 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
           badge.textContent = lastMoveBadge;
           div.appendChild(badge);
         }
+        const aBadge = analysisBadges.find(b => b && b.sq === sq);
+        if (aBadge) {
+          if (aBadge.highlight) {
+            div.classList.add(`sq-analysis-${aBadge.brush || 'blue'}`);
+          }
+          const badgeEl = document.createElement('span');
+          const hasPgnBadge = Array.isArray(lastMove) && lastMove.length === 2 && sq === lastMove[1] && Boolean(lastMoveBadge);
+          badgeEl.className = `sq-analysis-badge badge-${aBadge.brush || 'blue'}${hasPgnBadge ? ' is-offset' : ''}`;
+          badgeEl.textContent = aBadge.text || '✓';
+          if (aBadge.title) badgeEl.title = aBadge.title;
+          div.appendChild(badgeEl);
+        }
 
         div.addEventListener('pointerdown', ev => {
           if (ev.button === 2) {
@@ -516,6 +529,9 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       if (nextOpts.analysisShapes !== undefined) {
         analysisShapes = Array.isArray(nextOpts.analysisShapes) ? [...nextOpts.analysisShapes] : [];
       }
+      if (nextOpts.analysisBadges !== undefined) {
+        analysisBadges = Array.isArray(nextOpts.analysisBadges) ? [...nextOpts.analysisBadges] : [];
+      }
       if (nextOpts.clearUserShapes !== false) userShapes = [];
       selectedSq = null;
       sync();
@@ -555,6 +571,15 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       analysisShapes = [];
       sync();
     },
+    setAnalysisBadges(badges) {
+      analysisBadges = Array.isArray(badges) ? [...badges] : [];
+      sync();
+    },
+    clearAnalysisBadges() {
+      if (!analysisBadges.length) return;
+      analysisBadges = [];
+      sync();
+    },
     clearShapes() {
       clearHintTimer();
       customShapes = [];
@@ -586,6 +611,7 @@ function createVisualBoard(containerOrId, chess, opts = {}) {
       pointerDownSq = null;
       rightDragFrom = null;
       analysisShapes = [];
+      analysisBadges = [];
       userShapes = [];
       el.innerHTML = '';
     }

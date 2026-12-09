@@ -1,4 +1,4 @@
-# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.1` Base Modular + JCA)
+# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.2` Base Modular + JCA-Stockfish)
 
 > **Nota:** `CONST.py` incluye `"docs"` y `"tests"` dentro de `EXCLUDED_ROOT_DIRS`. Por lo tanto, la documentación en `docs/` y las pruebas en `tests/` no interfieren con `build_opening_data.py`, `generar_indice.py` ni `verificar_proyecto.py`.
 
@@ -43,7 +43,7 @@ flowchart TB
 
 ```text
 ├── CONST.py                     # Constantes globales, rutas, núcleo desacoplado y reglas de auditoría
-├── version.txt                  # Versión oficial del sistema (1.1.1)
+├── version.txt                  # Versión oficial del sistema (1.1.2)
 ├── requirements.txt             # Dependencias de Python (python-chess>=1.10.0)
 ├── README.md                    # Guía de instalación, uso del núcleo reutilizable y Git/GitHub
 ├── CHANGELOG.md                 # Registro de cambios por versión
@@ -148,8 +148,8 @@ Ubicado en `<apertura>/pgn/variations/resumen_apertura.txt`, admite las seccione
 | :--- | :--- | :--- |
 | `shared/js/config.js` | **CORE** | Centraliza `APP_VERSION`, `TAB_LABELS`, `BOARD_THEMES`, `UI_THEMES`, `UI_THEME_STORAGE_KEY`, `PIECE_SETS`, `PGN_NAG_SYMBOLS`, colores SVG y parámetros de práctica. |
 | `shared/js/chess_utils.js` | **CORE** | Utilidades puras sin DOM ni estado global: `formatSan`, `normalizeSan`, `chessAt`, `getLegalDestsMap`, `findMoveDetailsForSan` y `moveMatchesExpected`. |
-| `shared/js/board.js` | **CORE** | `createVisualBoard(containerOrId, chess, opts)`: renderiza tablero de 64 casillas, clic y drag-and-drop interactivo (resaltado inmediato de origen y destinos legales, pieza flotante y resalte de destino al arrastrar), dibujo con clic derecho y capas SVG independientes (`customShapes`, `analysisShapes`, `userShapes`). Recibe `getPieceImageUrl` e `isDrawingEnabled` por inyección de dependencias. |
-| `shared/js/jca.js` | **CORE** | Análisis táctico JCA (`analyzeJcaPosition`, `evaluateSquareExchange` SEE con rayos X y clavadas, `detectHangingPieces`, `detectNewThreatsFromPrevPosition`), sugerencias Top 3 de Stockfish con caché LRU y *debounce*, indicador verde de coincidencia (`findMatchingStockfishMove`) y controlador desacoplado `JcaBoardController`. |
+| `shared/js/board.js` | **CORE** | `createVisualBoard(containerOrId, chess, opts)`: renderiza tablero de 64 casillas, clic y drag-and-drop interactivo (resaltado inmediato de origen y destinos legales, pieza flotante y resalte de destino al arrastrar), dibujo con clic derecho, capas SVG independientes (`customShapes`, `analysisShapes`, `userShapes`) e insignias de análisis (`analysisBadges`). Recibe `getPieceImageUrl` e `isDrawingEnabled` por inyección de dependencias. |
+| `shared/js/jca.js` | **CORE** | Análisis táctico JCA-Stockfish (`analyzeTacticalPosition`, `detectPins`, `evaluateSquareExchange` SEE con rayos X y clavadas, `classifyEngineScore`, `buildMatchLegendInfo`), sugerencias Top 3 de Stockfish con caché LRU y *debounce*, barra vertical de evaluación y controlador ON/OFF `JcaBoardController`. |
 | `shared/js/pgn.js` | **CORE** | Renderiza notación PGN, subvariantes, NAGs, comentarios, extracción múltiple de formas y pistas en dos pasos, recibiendo el idioma de notación por parámetro (`'es'`/`'en'`). |
 | `shared/js/game_viewer.js` | **CORE** | Clase base **`ChessGameViewer`**: encapsula la memoria interna de jugadas (`moves`, `nodes`, `moveIdx`, `subvar`, `mainChess`, `displayChess`), el controlador de tablero, la sincronización del visor PGN y la vinculación de controles de navegación. |
 | `shared/js/chess_clock.js` | **CORE** | Clase **`ChessClock`** y `formatClockMs`: reloj de ajedrez desacoplado basado en delta de tiempo real, soporte de incremento por jugada, aviso de apuro (`< 20 s`) y evento de caída de bandera (`onFlag`). |

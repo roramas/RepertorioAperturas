@@ -2,6 +2,25 @@
 
 Todos los cambios relevantes del proyecto se documentan en este archivo.
 
+## [1.1.2] — 2026-12-08 (Refinamiento Análisis Táctico JCA-Stockfish, Barra de Evaluación y UX PGN)
+
+### Nuevas funcionalidades y refinamiento (`RF-JCA-02`)
+- **Interfaz simplificada ON/OFF en *Catálogo de Variantes* (`shared/js/jca.js`, `shared/css/styles.css`):**
+  - Renombrada la sección a **«Análisis Táctico JCA-Stockfish»** y sustituido el grupo de radio buttons por un control único **ON / OFF** (*«Analizar Posición»*, estado inicial **OFF**; retirada de la UI la opción independiente *«Analizar idea del rival (JCA)»*, conservando la lógica interna).
+  - Nueva etiqueta clara de sugerencias: **`3 mejores opciones [iniciales] (4–5 jugadas) — Turno: Blancas/Negras`**.
+- **Barra vertical de evaluación (`shared/js/jca.js`, `shared/js/app.js`, `shared/css/styles.css`):**
+  - Incorporada a la izquierda del tablero en **Catálogo de Variantes** únicamente cuando *Analizar Posición* está en **ON**, reutilizando la evaluación cacheada de Stockfish, adaptándose a la orientación del tablero (`⇅`) sin relanzar búsquedas y compatible con Modo Claro y Modo Oscuro.
+- **Escala de evaluación estándar y leyendas de coincidencia (`classifyEngineScore`, `formatLastMoveLabel`, `buildMatchLegendInfo`):**
+  - Interpretación estándar desde la perspectiva de Blancas: `(=)`, `(+/=)`, `(=/+)`, `(+/-)`, `(-/+)`, `(+-)`, `(-+)` (incluyendo mate forzado), sin clasificar jugadas como buenas, imprecisiones, errores o *blunders*.
+  - Leyenda de jugada realizada diferenciada en **azul** (*«coincide con Stockfish»*) y **gris neutro** (*«no coincide con Stockfish»*).
+- **Separación estricta de canales visuales (`shared/js/board.js`, `shared/js/jca.js`):**
+  - **Stockfish (azul):** 3 flechas azules de grosor uniforme + discos `1`, `2`, `3`, e **insignia independiente en esquina (`analysisBadges`)** con resaltado azul para la coincidencia con el motor (desplazándose automáticamente si hay un NAG PGN, sin tapar nunca los círculos JCA).
+  - **Análisis táctico JCA v2 (`analyzeTacticalPosition`, `buildTacticalJcaShapes`, `detectPins`, `isPieceActiveForUndefended`):** solo **círculos** (sin flechas JCA), con filtro de relevancia para piezas activas sin defensores (**amarillo**), debilidades `atacantes >= defensores` / `SEE > 0` / **clavadas absolutas y relativas** / jaques disponibles seguros (**rojo**) y fortalezas bajo tensión `atacantes < defensores` (**verde**, con leyenda `Fortaleza (casilla)`).
+
+### Correcciones y UX
+- **Scroll automático al inicio del PGN (`shared/js/pgn.js`):** al regresar a la posición inicial mediante `|<-` (o retrocediendo a ply 0), el área de jugadas vuelve automáticamente a `top: 0` mostrando de inmediato la jugada `1.`.
+- **Metadatos de visor (`shared/js/game_viewer.js`):** `getState()` expone `lastMoveSan` para construir leyendas tácticas exactas.
+
 ## [1.1.1] — 2026-12-07 (Análisis JCA y Respuestas Top 3 de Stockfish en Catálogo de Variantes)
 
 ### Nuevas funcionalidades (`RF-JCA-01`)

@@ -381,20 +381,27 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
             "STOCKFISH_TOP3_DEFAULTS",
             "getDirectAttackersToSquare(",
             "flipFenTurn(",
+            "isPieceActiveForUndefended(",
+            "detectPins(",
             "evaluateSquareExchange(",
             "detectHangingPieces(",
             "detectNewThreatsFromPrevPosition(",
             "analyzeJcaPosition(",
+            "analyzeTacticalPosition(",
             "buildJcaShapes(",
+            "buildTacticalJcaShapes(",
             "formatEngineScore(",
+            "classifyEngineScore(",
+            "formatLastMoveLabel(",
+            "buildMatchLegendInfo(",
             "formatPvLineToSan(",
             "buildStockfishTopLines(",
             "buildStockfishShapes(",
             "findMatchingStockfishMove(",
             "class JcaBoardController",
-            "No mostrar análisis",
-            "Analizar idea del rival (JCA)",
-            "JCA + Respuestas de Stockfish (Top 3)",
+            "Análisis Táctico JCA-Stockfish",
+            "Analizar Posición",
+            "3 mejores opciones iniciales (4–5 jugadas)",
         ):
             self.assertIn(token, jca_js)
 
@@ -405,15 +412,23 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         board_js = (PROJECT_ROOT / "shared" / "js" / "board.js").read_text(encoding="utf-8")
         self.assertIn("setAnalysisShapes(", board_js)
         self.assertIn("clearAnalysisShapes(", board_js)
+        self.assertIn("setAnalysisBadges(", board_js)
+        self.assertIn("clearAnalysisBadges(", board_js)
 
         viewer_js = (PROJECT_ROOT / "shared" / "js" / "game_viewer.js").read_text(encoding="utf-8")
         self.assertIn("getBoardController()", viewer_js)
         self.assertIn("hasLastMove:", viewer_js)
+        self.assertIn("lastMoveSan:", viewer_js)
+
+        pgn_js = (PROJECT_ROOT / "shared" / "js" / "pgn.js").read_text(encoding="utf-8")
+        self.assertIn("else if (!activeEl && activeIdx < 0)", pgn_js)
+        self.assertIn("el.scrollTo({ top: 0, behavior: 'auto' });", pgn_js)
 
         app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
         self.assertIn("import { JcaBoardController } from './jca.js';", app_js)
         self.assertIn("groupName: 'jca-ov-mode'", app_js)
         self.assertIn("mountContainerEl: rightColEl", app_js)
+        self.assertIn("evalBarBoardOuterEl: boardOuterEl", app_js)
         self.assertNotIn("groupName: 'jca-sf-mode'", app_js)
         self.assertNotIn("groupName: 'jca-vt-mode'", app_js)
         self.assertNotIn("groupName: 'jca-rc-mode'", app_js)
@@ -422,11 +437,16 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         for selector in (
             "#ov-study-view .ov-right-col",
             ".jca-panel",
-            ".jca-radio-group",
-            ".jca-radio-option",
+            ".jca-toggle-btn",
+            ".jca-switch-track",
+            ".jca-eval-bar",
             ".jca-summary",
+            ".jca-sf-header",
+            ".jca-sf-match.is-match",
+            ".jca-sf-match.is-nomatch",
             ".jca-sf-lines",
             ".jca-sf-line",
+            ".sq-analysis-badge",
         ):
             self.assertIn(selector, styles_css)
 

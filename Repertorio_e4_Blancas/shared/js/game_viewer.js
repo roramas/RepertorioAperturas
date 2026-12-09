@@ -270,7 +270,8 @@ class ChessGameViewer {
       prevFen: lastMv ? this._resolvePrevFen() : null,
       hasLastMove: Boolean(lastMv),
       orientation: this.orientation,
-      lastMove: lastMv ? [lastMv.from, lastMv.to] : null
+      lastMove: lastMv ? [lastMv.from, lastMv.to] : null,
+      lastMoveSan: lastMv ? lastMv.san : null
     };
   }
 

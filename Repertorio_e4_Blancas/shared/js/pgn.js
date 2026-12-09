@@ -265,6 +265,8 @@ function renderPgn(elId, moves, activeIdx = -1, onClickMove = null, nodes = [], 
   if (activeEl && el.scrollHeight > el.clientHeight) {
     const top = activeEl.offsetTop - el.offsetTop - Math.floor(el.clientHeight / 2) + 12;
     el.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  } else if (!activeEl && activeIdx < 0) {
+    el.scrollTo({ top: 0, behavior: 'auto' });
   }
 }
 

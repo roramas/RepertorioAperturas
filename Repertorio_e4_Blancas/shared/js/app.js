@@ -128,11 +128,13 @@ function ensureOvJca() {
   if (!ovJca) {
     const pgnPanelEl = document.getElementById('ov-pgn')?.closest('.panel');
     const rightColEl = pgnPanelEl ? pgnPanelEl.parentElement : null;
+    const boardOuterEl = document.querySelector('#ov-study-view .board-outer');
     if (rightColEl) {
       rightColEl.classList.add('ov-right-col');
       pgnPanelEl.classList.add('ov-pgn-panel');
       ovJca = new JcaBoardController({
         mountContainerEl: rightColEl,
+        evalBarBoardOuterEl: boardOuterEl,
         groupName: 'jca-ov-mode',
         getNotationLang
       });
