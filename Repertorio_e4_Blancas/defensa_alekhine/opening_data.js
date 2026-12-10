@@ -1,9 +1,10 @@
-// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.0)
+// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.3)
 // No editar manualmente: volver a ejecutar el generador.
 const OPENING_DATA = {
   "name": "Alekhine Defense",
   "shortCode": "alekhine_defense",
   "playerSide": "White",
+  "coverFen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
   "ecoCodes": [
     "B03",
     "B04",
@@ -275,7 +276,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 8,
+      "previewFen": "rnbqkb1r/ppp1pppp/1n1p4/4P3/3P4/5N2/PPP2PPP/RNBQKB1R w KQkq - 2 5"
     },
     {
       "name": "Alekhine: 4...dxe5 #1",
@@ -570,7 +573,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rnbqkb1r/ppp1pp1p/6p1/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 0 6"
     },
     {
       "name": "Alekhine: 4...dxe5 #2",
@@ -887,7 +892,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rnbqkb1r/pp2pppp/2p5/3nN3/3P4/8/PPP2PPP/RNBQKB1R w KQkq - 0 6"
     },
     {
       "name": "Alekhine: 4...Bg4 #1",
@@ -1226,7 +1233,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rn1qkb1r/pp2pppp/2pp4/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6"
     },
     {
       "name": "Alekhine: 4...Bg4 #2",
@@ -1587,7 +1596,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rn1qkb1r/ppp2ppp/3pp3/3nP3/3P2b1/5N2/PPP1BPPP/RNBQK2R w KQkq - 0 6"
     },
     {
       "name": "Alekhine: 4...g6 #1",
@@ -1882,7 +1893,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rnbqkb1r/pp2pp1p/2pp2p1/3nP3/2BP4/5N2/PPP2PPP/RNBQK2R w KQkq - 0 6"
     },
     {
       "name": "Alekhine: 4...g6 #2",
@@ -2177,7 +2190,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rnbqkb1r/ppp1pp1p/1n1p2p1/4P3/2BP4/5N2/PPP2PPP/RNBQK2R w KQkq - 2 6"
     },
     {
       "name": "Visual Annotations Test (Arrows, Circles & Numbers)",
@@ -2583,7 +2598,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 7,
+      "previewFen": "rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - 0 4"
     }
   ]
 };

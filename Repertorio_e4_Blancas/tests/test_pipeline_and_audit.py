@@ -450,6 +450,61 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         ):
             self.assertIn(selector, styles_css)
 
+    def test_v113_calibrated_thresholds_and_scaled_mini_diagrams(self) -> None:
+        jca_js = (PROJECT_ROOT / "shared" / "js" / "jca.js").read_text(encoding="utf-8")
+        for token in ("cp >= 146", "cp <= -146", "cp >= 76", "cp <= -76", "cp >= 36", "cp <= -36"):
+            self.assertIn(token, jca_js)
+
+        mini_html = gi.render_mini_board_html(
+            "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+            flipped=False,
+        )
+        self.assertIn('class="mini-board"', mini_html)
+        self.assertEqual(mini_html.count('class="mb-sq '), 64)
+        self.assertIn("./shared/pieces/merida-new/bn.svg", mini_html)
+        self.assertIn("./shared/pieces/merida-new/wp.svg", mini_html)
+
+        flipped_html = gi.render_mini_board_html(CONST.DEFAULT_FEN_START, flipped=True)
+        self.assertEqual(flipped_html.count('class="mb-sq '), 64)
+        # Al girar para Negras, la primera casilla visible (esquina superior izquierda) es h1 (Torre blanca)
+        first_cell = flipped_html.split('<span class="mb-sq ')[1].split("</span>")[0]
+        self.assertIn("./shared/pieces/merida-new/wr.svg", first_cell)
+
+        catalog_html = gi.build_html([
+            {
+                "folder": "defensa_alekhine",
+                "name": "Alekhine Defense",
+                "eco": "B02",
+                "description": "Prueba",
+                "coverFen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+                "playerSide": "White",
+                "order": 1,
+            }
+        ])
+        self.assertIn('class="card-diagram"', catalog_html)
+        self.assertIn('class="mini-board"', catalog_html)
+        self.assertNotIn('class="card-mark"', catalog_html)
+
+        app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
+        for token in (
+            "function renderMiniBoardHtml(",
+            "function renderReplayVarList(",
+            "var-row var-row-with-diagram",
+            "v.previewFen",
+        ):
+            self.assertIn(token, app_js)
+
+        styles_css = (PROJECT_ROOT / "shared" / "css" / "styles.css").read_text(encoding="utf-8")
+        for selector in (
+            ".var-row-with-diagram",
+            ".var-mini-wrap",
+            ".var-mini-board",
+            ".vmb-light",
+            ".vmb-dark",
+            ".var-preview-line",
+        ):
+            self.assertIn(selector, styles_css)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,7 @@
   "name": "Alekhine Defense",
   "shortCode": "alekhine_defense",
   "playerSide": "White",
+  "coverFen": "rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - 0 4",
   "eco": "B03–B05",
   "description": "Defensa provocadora y dinámica que responde a 1. e4 con 1...Cf6, invitando a las blancas a avanzar sus peones centrales.",
   "order": 1

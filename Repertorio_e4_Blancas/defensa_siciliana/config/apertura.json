@@ -2,6 +2,7 @@
   "name": "Sicilian Defense",
   "shortCode": "sicilian_defense",
   "playerSide": "White",
+  "coverFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
   "eco": "B28–B99",
   "description": "Defensa agresiva y dinámica que responde a 1. e4 con 1...c5",
   "order": 1

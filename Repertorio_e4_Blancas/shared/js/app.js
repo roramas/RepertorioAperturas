@@ -1,4 +1,4 @@
-// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.1.0)
+// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.1.3)
 'use strict';
 
 import {
@@ -63,6 +63,79 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+const DEFAULT_FEN_PLACEMENT = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
+
+function parseFenGrid(fen) {
+  const raw = String(fen || '').trim();
+  const placement = raw ? raw.split(/\s+/)[0] : '';
+  const ranks = placement ? placement.split('/') : [];
+  if (ranks.length !== 8) {
+    return parseFenGrid(DEFAULT_FEN_PLACEMENT);
+  }
+  const grid = [];
+  for (const rankStr of ranks) {
+    const row = [];
+    for (let i = 0; i < rankStr.length; i++) {
+      const ch = rankStr[i];
+      if (ch >= '1' && ch <= '8') {
+        const empties = Number(ch);
+        for (let k = 0; k < empties; k++) row.push('');
+      } else if ('pnbrqkPNBRQK'.includes(ch)) {
+        row.push(ch);
+      } else {
+        return parseFenGrid(DEFAULT_FEN_PLACEMENT);
+      }
+    }
+    if (row.length !== 8) {
+      return parseFenGrid(DEFAULT_FEN_PLACEMENT);
+    }
+    grid.push(row);
+  }
+  return grid;
+}
+
+function renderMiniBoardHtml(fen, flipped) {
+  const grid = parseFenGrid(fen);
+  const cells = [];
+  for (let dr = 0; dr < 8; dr++) {
+    const r = flipped ? 7 - dr : dr;
+    for (let dc = 0; dc < 8; dc++) {
+      const c = flipped ? 7 - dc : dc;
+      const sqCls = (r + c) % 2 === 0 ? 'vmb-light' : 'vmb-dark';
+      const piece = grid[r][c];
+      let inner = '';
+      if (piece) {
+        const color = piece === piece.toUpperCase() ? 'w' : 'b';
+        const ptype = piece.toLowerCase();
+        const src = getPieceImageUrl(color, ptype);
+        inner = `<img src="${escapeHtml(src)}" alt="" loading="lazy" decoding="async">`;
+      }
+      cells.push(`<span class="vmb-sq ${sqCls}">${inner}</span>`);
+    }
+  }
+  return `<div class="var-mini-board" aria-hidden="true">${cells.join('')}</div>`;
+}
+
+function formatPreviewLineSnippet(v, lang) {
+  const moves = Array.isArray(v?.moves) ? v.moves : [];
+  if (!moves.length) return '';
+  const previewPly = Number(v.previewPly) > 0
+    ? Math.min(moves.length, Number(v.previewPly))
+    : Math.min(moves.length, 6);
+  const shown = Math.min(previewPly, 10);
+  const tokens = [];
+  for (let idx = 0; idx < shown; idx++) {
+    const san = fmtSan(moves[idx], lang);
+    if (idx % 2 === 0) {
+      tokens.push(`${Math.floor(idx / 2) + 1}. ${san}`);
+    } else {
+      tokens.push(san);
+    }
+  }
+  const trail = shown < moves.length ? ' …' : '';
+  return `${tokens.join(' ')}${trail}`;
 }
 
 function ecoPillHtml(eco) {
@@ -168,21 +241,39 @@ function ensureOvViewer() {
   return ovViewer;
 }
 
+function renderReplayVarList() {
+  const listEl = document.getElementById('ov-var-list');
+  if (!listEl) return;
+  const d = loadData();
+  const flipped = userSide() === 'black';
+  const lang = getNotationLang();
+  listEl.innerHTML = naturalVarOrder().map(({ i }) => {
+    const v = OPENING_DATA.variations[i];
+    const pct = getVariantMasteryPct(d, i);
+    const isMastered = pct >= 100;
+    const fallbackNode = Array.isArray(v.nodes) && v.nodes.length
+      ? v.nodes[Math.min(3, v.nodes.length - 1)]
+      : null;
+    const previewFen = v.previewFen || fallbackNode?.fen || DEFAULT_FEN_PLACEMENT;
+    const snippet = formatPreviewLineSnippet(v, lang);
+    const totalFullMoves = Math.ceil((v.moves?.length || 0) / 2);
+    const metaText = totalFullMoves > 0
+      ? `${snippet}${snippet ? ' · ' : ''}${totalFullMoves} jug.`
+      : snippet;
+    return `<div class="var-row var-row-with-diagram${isMastered ? ' mastered' : ''}" onclick="ovOpenVar(${i})">
+      <div class="var-mini-wrap">${renderMiniBoardHtml(previewFen, flipped)}</div>
+      <div class="var-row-body">
+        <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
+        ${metaText ? `<div class="var-preview-line">${escapeHtml(metaText)}</div>` : ''}
+      </div>
+      ${variantProgressBarHtml(pct)}
+    </div>`;
+  }).join('');
+}
+
 function initReplay() {
   if (ovJca) ovJca.reset({ terminateEngine: true });
-  const listEl = document.getElementById('ov-var-list');
-  if (listEl) {
-    const d = loadData();
-    listEl.innerHTML = naturalVarOrder().map(({ i }) => {
-      const v = OPENING_DATA.variations[i];
-      const pct = getVariantMasteryPct(d, i);
-      const isMastered = pct >= 100;
-      return `<div class="var-row${isMastered ? ' mastered' : ''}" onclick="ovOpenVar(${i})">
-        <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-        ${variantProgressBarHtml(pct)}
-      </div>`;
-    }).join('');
-  }
+  renderReplayVarList();
   document.getElementById('ov-list-view').style.display = '';
   document.getElementById('ov-study-view').style.display = 'none';
   ovS.initialized = true;
@@ -1432,8 +1523,12 @@ function saveSettings() {
   const activeTab = document.querySelector('.nav-item.active')?.dataset?.tab;
   if (activeTab === 'replay') {
     const studyVisible = document.getElementById('ov-study-view')?.style.display !== 'none';
-    if (studyVisible) ovRefresh();
-    else initReplay();
+    if (studyVisible) {
+      ovRefresh();
+      renderReplayVarList();
+    } else {
+      initReplay();
+    }
   } else if (activeTab === 'overview' || activeTab === 'daily' || activeTab === 'progress') {
     TAB_INIT[activeTab]();
   }

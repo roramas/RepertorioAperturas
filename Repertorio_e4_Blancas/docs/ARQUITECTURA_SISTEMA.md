@@ -1,4 +1,4 @@
-# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.2` Base Modular + JCA-Stockfish)
+# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.3` Base Modular + JCA-Stockfish + Mini-diagramas)
 
 > **Nota:** `CONST.py` incluye `"docs"` y `"tests"` dentro de `EXCLUDED_ROOT_DIRS`. Por lo tanto, la documentación en `docs/` y las pruebas en `tests/` no interfieren con `build_opening_data.py`, `generar_indice.py` ni `verificar_proyecto.py`.
 
@@ -43,7 +43,7 @@ flowchart TB
 
 ```text
 ├── CONST.py                     # Constantes globales, rutas, núcleo desacoplado y reglas de auditoría
-├── version.txt                  # Versión oficial del sistema (1.1.2)
+├── version.txt                  # Versión oficial del sistema (1.1.3)
 ├── requirements.txt             # Dependencias de Python (python-chess>=1.10.0)
 ├── README.md                    # Guía de instalación, uso del núcleo reutilizable y Git/GitHub
 ├── CHANGELOG.md                 # Registro de cambios por versión
@@ -51,12 +51,14 @@ flowchart TB
 ├── .gitignore                   # Exclusiones de entorno virtual, cachés y logs
 ├── .gitattributes               # Normalización UTF-8 LF y reglas de archivos binarios
 ├── index.html                   # Catálogo general generado por generar_indice.py
-├── build_opening_data.py        # Compilador principal: PGN -> opening_data.js y apertura.json
-├── generar_indice.py            # Generador del catálogo raíz index.html (con soporte Claro/Oscuro)
+├── build_opening_data.py        # Compilador principal: PGN -> opening_data.js (con coverFen/previewFen) y apertura.json
+├── generar_indice.py            # Generador del catálogo raíz index.html (con mini-diagramas y Claro/Oscuro)
 ├── iniciar_servidor_local.py    # Servidor HTTP local con cabeceras COOP/COEP y logging
 ├── verificar_proyecto.py        # Auditoría integral y verificación de desacoplamiento del núcleo
 ├── docs/
 │   ├── ARQUITECTURA_SISTEMA.md  # Documentación técnica del sistema
+│   ├── RF_v1_1_3.md             # Requerimiento funcional y cierre v1.1.3
+│   ├── benchmark_v1_1_3/        # Laboratorio local de calibración Lichess vs. Stockfish
 │   └── REQUERIMIENTOS_v1_1.0.md # Hoja de ruta posterior a v1.0.0
 ├── tests/
 │   ├── test_build_opening_data.py    # Pruebas unitarias de compilación PGN, ECO y formas

@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benchmark v1.1.3 — Lichess vs. Stockfish Local</title>
+<link rel="icon" href="../../shared/imgs/favicon.ico">
+<link rel="stylesheet" href="../../shared/css/blast.css">
+<link rel="stylesheet" href="../../shared/css/styles.css">
+<script>
+(function(){try{var t=localStorage.getItem('chess_sys_ui_theme');document.documentElement.setAttribute('data-ui-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-ui-theme','light');}})();
+</script>
+<style>
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+  }
+  .bench-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bench-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .bench-controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .bench-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .bench-field label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+  }
+  .bench-field select {
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-med);
+    background: var(--surface-low);
+    color: var(--text);
+    font-size: 13px;
+  }
+  .bench-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .bench-progress-wrap {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .bench-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .bench-kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+  }
+  .bench-table-wrap {
+    overflow-x: auto;
+  }
+  table.bench-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.bench-table th,
+  table.bench-table td {
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.bench-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+    background: var(--surface-low);
+  }
+  table.bench-table td.num,
+  table.bench-table th.num {
+    text-align: right;
+    font-family: Consolas, monospace;
+  }
+  table.bench-table td.mono {
+    font-family: Consolas, monospace;
+    font-size: 11.5px;
+  }
+  .cm-diag {
+    background: rgba(22, 132, 68, 0.16);
+    font-weight: 800;
+    color: var(--green);
+  }
+  .cm-near {
+    background: rgba(29, 78, 216, 0.09);
+  }
+  .cm-far {
+    background: rgba(185, 28, 28, 0.10);
+    color: var(--red);
+  }
+  .bench-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--surface-mid);
+    color: var(--text);
+  }
+  .bench-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="bench-shell">
+  <div class="bench-header">
+    <div>
+      <div class="section-eye">Laboratorio de Calibración · v1.1.3</div>
+      <div class="section-title" style="margin-bottom:4px">Comparativa Lichess vs. Stockfish Local</div>
+      <div class="bench-note">
+        Contrasta las evaluaciones <code>[%eval]</code> de Lichess en tus partidas amateur contra exactamente el mismo
+        <code>StockfishEngine</code> y la tabla <code>classifyEngineScore</code> del Entrenador de Aperturas.
+      </div>
+    </div>
+    <div class="bench-actions">
+      <a class="btn btn-ghost btn-sm" href="../../index.html">🏠 Catálogo Principal</a>
+    </div>
+  </div>
+
+  <!-- Panel de configuración y ejecución -->
+  <div class="panel">
+    <div class="panel-label">Configuración de la Batería</div>
+    <div class="bench-controls-grid">
+      <div class="bench-field">
+        <label for="sel-game">Partidas a evaluar</label>
+        <select id="sel-game">
+          <option value="all">Cargando dataset...</option>
+        </select>
+      </div>
+      <div class="bench-field">
+        <label for="sel-step">Muestreo de jugadas</label>
+        <select id="sel-step">
+          <option value="1" selected>Todas las medias jugadas (100%)</option>
+          <option value="2">Cada 2 medias jugadas (50% · más rápido)</option>
+          <option value="4">Cada 4 medias jugadas (25% · prueba rápida)</option>
+        </select>
+      </div>
+      <div class="bench-field">
+        <label for="sel-preset">Perfil del motor local</label>
+        <select id="sel-preset">
+          <option value="trainer" selected>Exacto del entrenador (MultiPV 3 · depth 12 · 550 ms)</option>
+          <option value="fast">Exploratorio rápido (MultiPV 1 · depth 12 · 300 ms)</option>
+          <option value="deep">Profundo (MultiPV 3 · depth 14 · 900 ms)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bench-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-start">▶ Iniciar benchmark</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-pause" disabled>⏸ Pausar</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-stop" disabled>■ Detener</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-export-md" disabled>⬇ Descargar Reporte Markdown</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-export-csv" disabled>⬇ Descargar CSV</button>
+    </div>
+
+    <div class="bench-progress-wrap">
+      <div class="prog-bar" style="height:8px">
+        <div class="prog-fill" id="bench-prog-fill" style="width:0%"></div>
+      </div>
+      <div class="bench-progress-meta">
+        <span id="bench-status">Cargando dataset_lichess.json...</span>
+        <span id="bench-eta">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPIs globales -->
+  <div class="bench-kpis">
+    <div class="stat-card">
+      <div class="stat-val" id="kpi-count">0</div>
+      <div class="stat-lbl">Posiciones Evaluadas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val green" id="kpi-exact">—</div>
+      <div class="stat-lbl">Categoría Exacta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val green" id="kpi-near">—</div>
+      <div class="stat-lbl">Dentro de ±1 Escalón</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="kpi-sign">—</div>
+      <div class="stat-lbl">Coincidencia de Bando</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val gold" id="kpi-mae">—</div>
+      <div class="stat-lbl">MAE (|Lichess| ≤ 3.0)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val" id="kpi-avgms">—</div>
+      <div class="stat-lbl">Tiempo Medio / Pos.</div>
+    </div>
+  </div>
+
+  <!-- Desglose por fase -->
+  <div class="panel">
+    <div class="panel-label">Desglose por Fase de Partida</div>
+    <div class="bench-table-wrap">
+      <table class="bench-table" id="tbl-phases">
+        <thead>
+          <tr>
+            <th>Fase</th>
+            <th class="num">Posiciones</th>
+            <th class="num">Categoría exacta</th>
+            <th class="num">±1 escalón</th>
+            <th class="num">Mismo bando</th>
+            <th class="num">MAE (≤ 3.0)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Matriz de confusión -->
+  <div class="panel">
+    <div class="panel-label">Matriz de Confusión (Filas: Lichess · Columnas: Stockfish Local)</div>
+    <div class="bench-table-wrap">
+      <table class="bench-table" id="tbl-matrix">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Desglose por partida -->
+  <div class="panel">
+    <div class="panel-label">Resultados por Partida</div>
+    <div class="bench-table-wrap">
+      <table class="bench-table" id="tbl-games">
+        <thead>
+          <tr>
+            <th>Partida</th>
+            <th>ECO</th>
+            <th class="num">Evaluadas</th>
+            <th class="num">Exacta</th>
+            <th class="num">±1 escalón</th>
+            <th class="num">Mismo bando</th>
+            <th class="num">MAE (≤ 3.0)</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Mayores discrepancias -->
+  <div class="panel">
+    <div class="panel-label">Top 25 Mayores Discrepancias (para análisis de umbrales)</div>
+    <div class="bench-table-wrap">
+      <table class="bench-table" id="tbl-diffs">
+        <thead>
+          <tr>
+            <th>Partida</th>
+            <th>Jugada</th>
+            <th>Fase</th>
+            <th class="num">Lichess</th>
+            <th class="num">Local</th>
+            <th class="num">Escalones</th>
+            <th class="num">Dif. (peones)</th>
+            <th>FEN</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="../../shared/libs/chess.js"></script>
+<script type="module">
+  import { StockfishEngine } from '../../shared/js/stockfish_engine.js';
+  import { classifyEngineScore } from '../../shared/js/jca.js';
+
+  const WORKER_PATH = '../../shared/libs/stockfish/stockfish-19-lite-single.js';
+  const CAT_ORDER = ['-+', '-/+', '=/+', '=', '+/=', '+/-', '+-'];
+  const PHASE_LABELS = {
+    apertura: 'Apertura (jugadas 1–12)',
+    medio_juego: 'Medio juego (jugadas 13–30)',
+    final: 'Final (jugada 31+)'
+  };
+  const PRESETS = {
+    trainer: { label: 'Exacto del entrenador (MultiPV 3 · depth 12 · 550 ms)', multiPv: 3, depth: 12, movetimeMs: 550 },
+    fast:    { label: 'Exploratorio rápido (MultiPV 1 · depth 12 · 300 ms)',    multiPv: 1, depth: 12, movetimeMs: 300 },
+    deep:    { label: 'Profundo (MultiPV 3 · depth 14 · 900 ms)',               multiPv: 3, depth: 14, movetimeMs: 900 }
+  };
+
+  let dataset = null;
+  let engine = null;
+  let running = false;
+  let paused = false;
+  let abortFlag = false;
+  let rows = [];
+  let activePreset = PRESETS.trainer;
+  let startedAtMs = 0;
+
+  const selGame = document.getElementById('sel-game');
+  const selStep = document.getElementById('sel-step');
+  const selPreset = document.getElementById('sel-preset');
+  const btnStart = document.getElementById('btn-start');
+  const btnPause = document.getElementById('btn-pause');
+  const btnStop = document.getElementById('btn-stop');
+  const btnExportMd = document.getElementById('btn-export-md');
+  const btnExportCsv = document.getElementById('btn-export-csv');
+  const statusEl = document.getElementById('bench-status');
+  const etaEl = document.getElementById('bench-eta');
+  const progFillEl = document.getElementById('bench-prog-fill');
+
+  function pct(num, den) {
+    if (!den) return '—';
+    return `${((num / den) * 100).toFixed(1)}%`;
+  }
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m > 0 ? `${m}m ${String(r).padStart(2, '0')}s` : `${r}s`;
+  }
+
+  function clampCp(cp) {
+    return Math.max(-1000, Math.min(1000, cp));
+  }
+
+  function computeMetrics(subset) {
+    const n = subset.length;
+    if (!n) {
+      return { n: 0, exact: 0, near: 0, signValid: 0, signMatch: 0, maeCount: 0, maePawns: null, avgMs: 0 };
+    }
+    let exact = 0;
+    let near = 0;
+    let signValid = 0;
+    let signMatch = 0;
+    let maeSum = 0;
+    let maeCount = 0;
+    let msSum = 0;
+
+    for (const r of subset) {
+      if (r.catDelta === 0) exact++;
+      if (r.catDelta <= 1) near++;
+      if (r.lichessNonEqual) {
+        signValid++;
+        if (r.sameSide) signMatch++;
+      }
+      if (r.inCompetitiveRange) {
+        maeSum += r.absDiffPawns;
+        maeCount++;
+      }
+      msSum += r.elapsedMs;
+    }
+
+    return {
+      n,
+      exact,
+      near,
+      signValid,
+      signMatch,
+      maeCount,
+      maePawns: maeCount ? (maeSum / maeCount) : null,
+      avgMs: msSum / n
+    };
+  }
+
+  function renderResults() {
+    const m = computeMetrics(rows);
+    document.getElementById('kpi-count').textContent = String(m.n);
+    document.getElementById('kpi-exact').textContent = pct(m.exact, m.n);
+    document.getElementById('kpi-near').textContent = pct(m.near, m.n);
+    document.getElementById('kpi-sign').textContent = pct(m.signMatch, m.signValid);
+    document.getElementById('kpi-mae').textContent = m.maePawns !== null ? `${m.maePawns.toFixed(2)} p` : '—';
+    document.getElementById('kpi-avgms').textContent = m.n ? `${Math.round(m.avgMs)} ms` : '—';
+
+    // Fases
+    const phaseBody = document.querySelector('#tbl-phases tbody');
+    phaseBody.innerHTML = '';
+    for (const phaseKey of ['apertura', 'medio_juego', 'final']) {
+      const pm = computeMetrics(rows.filter(r => r.phase === phaseKey));
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${PHASE_LABELS[phaseKey]}</td>
+        <td class="num">${pm.n}</td>
+        <td class="num">${pct(pm.exact, pm.n)}</td>
+        <td class="num">${pct(pm.near, pm.n)}</td>
+        <td class="num">${pct(pm.signMatch, pm.signValid)}</td>
+        <td class="num">${pm.maePawns !== null ? pm.maePawns.toFixed(2) + ' p' : '—'}</td>
+      `;
+      phaseBody.appendChild(tr);
+    }
+
+    // Matriz de confusión 7x7
+    const matrix = Array.from({ length: CAT_ORDER.length }, () => Array(CAT_ORDER.length).fill(0));
+    for (const r of rows) {
+      if (r.lichessCatIdx >= 0 && r.localCatIdx >= 0) {
+        matrix[r.lichessCatIdx][r.localCatIdx]++;
+      }
+    }
+    const mHead = document.querySelector('#tbl-matrix thead');
+    const mBody = document.querySelector('#tbl-matrix tbody');
+    mHead.innerHTML = `<tr><th>Lichess \\ Local</th>${CAT_ORDER.map(c => `<th class="num">${c}</th>`).join('')}<th class="num">Total</th></tr>`;
+    mBody.innerHTML = '';
+    CAT_ORDER.forEach((rowCat, ri) => {
+      const total = matrix[ri].reduce((a, b) => a + b, 0);
+      const cells = matrix[ri].map((val, ci) => {
+        const dist = Math.abs(ri - ci);
+        const cls = val === 0 ? '' : (dist === 0 ? 'cm-diag' : dist === 1 ? 'cm-near' : 'cm-far');
+        return `<td class="num ${cls}">${val}</td>`;
+      }).join('');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><span class="bench-pill">${rowCat}</span></td>${cells}<td class="num"><strong>${total}</strong></td>`;
+      mBody.appendChild(tr);
+    });
+
+    // Por partida
+    const gameBody = document.querySelector('#tbl-games tbody');
+    gameBody.innerHTML = '';
+    if (dataset) {
+      for (const g of dataset.games) {
+        const gm = computeMetrics(rows.filter(r => r.gameIndex === g.gameIndex));
+        if (!gm.n) continue;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${g.title}</td>
+          <td class="mono">${g.eco || '—'}</td>
+          <td class="num">${gm.n}</td>
+          <td class="num">${pct(gm.exact, gm.n)}</td>
+          <td class="num">${pct(gm.near, gm.n)}</td>
+          <td class="num">${pct(gm.signMatch, gm.signValid)}</td>
+          <td class="num">${gm.maePawns !== null ? gm.maePawns.toFixed(2) + ' p' : '—'}</td>
+        `;
+        gameBody.appendChild(tr);
+      }
+    }
+
+    // Top 25 mayores discrepancias (ordenadas por saltos de escalón y diferencia)
+    const diffBody = document.querySelector('#tbl-diffs tbody');
+    diffBody.innerHTML = '';
+    const sortedDiffs = [...rows]
+      .filter(r => r.catDelta >= 1)
+      .sort((a, b) => (b.catDelta - a.catDelta) || (b.absDiffPawns - a.absDiffPawns))
+      .slice(0, 25);
+
+    for (const r of sortedDiffs) {
+      const tr = document.createElement('tr');
+      const mvLabel = r.sideMoved === 'w' ? `${r.moveNumber}. ${r.san}` : `${r.moveNumber}...${r.san}`;
+      tr.innerHTML = `
+        <td class="mono">P${r.gameIndex}</td>
+        <td class="mono">${mvLabel}</td>
+        <td>${r.phase}</td>
+        <td class="num">${r.lichessText} (${r.lichessSymbol})</td>
+        <td class="num">${r.localText} (${r.localSymbol})</td>
+        <td class="num">${r.catDelta}</td>
+        <td class="num">${r.absDiffPawns.toFixed(2)}</td>
+        <td class="mono">${r.fen}</td>
+      `;
+      diffBody.appendChild(tr);
+    }
+
+    btnExportMd.disabled = rows.length === 0;
+    btnExportCsv.disabled = rows.length === 0;
+  }
+
+  function buildMarkdownReport() {
+    const m = computeMetrics(rows);
+    const lines = [
+      '# Reporte de Calibración — Lichess vs. Stockfish Local (`v1.1.3`)',
+      '',
+      `- **Fuente PGN:** \`${dataset?.sourcePgn || 'partidas_lichess.pgn'}\``,
+      `- **Perfil ejecutado:** ${activePreset.label}`,
+      `- **Posiciones evaluadas:** ${m.n}`,
+      `- **Tiempo medio por posición:** ${Math.round(m.avgMs)} ms`,
+      '',
+      '## 1. Resumen Global',
+      '',
+      '| Métrica | Resultado |',
+      '| :--- | ---: |',
+      `| Concordancia de categoría exacta (\`=\`, \`+/=\`, \`=/+\`, \`+/-\`, \`-/+\`, \`+-\`, \`-+\`) | **${pct(m.exact, m.n)}** (${m.exact}/${m.n}) |`,
+      `| Concordancia dentro de ±1 escalón | **${pct(m.near, m.n)}** (${m.near}/${m.n}) |`,
+      `| Concordancia de bando favorecido (en posiciones no igualadas) | **${pct(m.signMatch, m.signValid)}** (${m.signMatch}/${m.signValid}) |`,
+      `| Error medio absoluto (MAE) en posiciones competitivas (\`|Lichess| <= 3.0\`) | **${m.maePawns !== null ? m.maePawns.toFixed(2) + ' peones' : '—'}** (${m.maeCount} pos.) |`,
+      '',
+      '## 2. Desglose por Fase de Partida',
+      '',
+      '| Fase | Posiciones | Exacta | ±1 escalón | Mismo bando | MAE (≤ 3.0) |',
+      '| :--- | ---: | ---: | ---: | ---: | ---: |'
+    ];
+
+    for (const phaseKey of ['apertura', 'medio_juego', 'final']) {
+      const pm = computeMetrics(rows.filter(r => r.phase === phaseKey));
+      lines.push(
+        `| ${PHASE_LABELS[phaseKey]} | ${pm.n} | ${pct(pm.exact, pm.n)} | ${pct(pm.near, pm.n)} | ${pct(pm.signMatch, pm.signValid)} | ${pm.maePawns !== null ? pm.maePawns.toFixed(2) + ' p' : '—'} |`
+      );
+    }
+
+    lines.push('', '## 3. Matriz de Confusión (Filas: Lichess · Columnas: Stockfish Local)', '');
+    lines.push(`| Lichess \\ Local | ${CAT_ORDER.join(' | ')} | Total |`);
+    lines.push(`| :--- | ${CAT_ORDER.map(() => '---:').join(' | ')} | ---: |`);
+    const matrix = Array.from({ length: CAT_ORDER.length }, () => Array(CAT_ORDER.length).fill(0));
+    for (const r of rows) {
+      if (r.lichessCatIdx >= 0 && r.localCatIdx >= 0) matrix[r.lichessCatIdx][r.localCatIdx]++;
+    }
+    CAT_ORDER.forEach((cat, ri) => {
+      const total = matrix[ri].reduce((a, b) => a + b, 0);
+      lines.push(`| \`${cat}\` | ${matrix[ri].join(' | ')} | ${total} |`);
+    });
+
+    lines.push('', '## 4. Resultados por Partida', '');
+    lines.push('| Partida | ECO | Evaluadas | Exacta | ±1 escalón | Mismo bando | MAE (≤ 3.0) |');
+    lines.push('| :--- | :--- | ---: | ---: | ---: | ---: | ---: |');
+    for (const g of dataset?.games || []) {
+      const gm = computeMetrics(rows.filter(r => r.gameIndex === g.gameIndex));
+      if (!gm.n) continue;
+      lines.push(`| ${g.title} | ${g.eco || '—'} | ${gm.n} | ${pct(gm.exact, gm.n)} | ${pct(gm.near, gm.n)} | ${pct(gm.signMatch, gm.signValid)} | ${gm.maePawns !== null ? gm.maePawns.toFixed(2) + ' p' : '—'} |`);
+    }
+
+    const sortedDiffs = [...rows]
+      .filter(r => r.catDelta >= 1)
+      .sort((a, b) => (b.catDelta - a.catDelta) || (b.absDiffPawns - a.absDiffPawns))
+      .slice(0, 20);
+    lines.push('', '## 5. Top 20 Mayores Discrepancias', '');
+    lines.push('| Partida | Jugada | Fase | Lichess | Local | Escalones | Dif. (p) | FEN |');
+    lines.push('| :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |');
+    for (const r of sortedDiffs) {
+      const mvLabel = r.sideMoved === 'w' ? `${r.moveNumber}. ${r.san}` : `${r.moveNumber}...${r.san}`;
+      lines.push(`| P${r.gameIndex} | ${mvLabel} | ${r.phase} | ${r.lichessText} (${r.lichessSymbol}) | ${r.localText} (${r.localSymbol}) | ${r.catDelta} | ${r.absDiffPawns.toFixed(2)} | \`${r.fen}\` |`);
+    }
+
+    return lines.join('\n') + '\n';
+  }
+
+  function buildCsvReport() {
+    const header = [
+      'id', 'gameIndex', 'ply', 'moveNumber', 'sideMoved', 'san', 'phase',
+      'lichessRaw', 'lichessEval', 'lichessSymbol', 'lichessCpEq',
+      'localEval', 'localSymbol', 'localCpEq', 'localDepth',
+      'catDelta', 'sameSide', 'absDiffPawns', 'elapsedMs', 'fen'
+    ];
+    const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const body = rows.map(r => [
+      r.id, r.gameIndex, r.ply, r.moveNumber, r.sideMoved, r.san, r.phase,
+      r.lichessRaw, r.lichessText, r.lichessSymbol, r.lichessCpEq,
+      r.localText, r.localSymbol, r.localCpEq, r.localDepth,
+      r.catDelta, r.sameSide ? 1 : 0, r.absDiffPawns.toFixed(2), Math.round(r.elapsedMs), r.fen
+    ].map(esc).join(','));
+    return [header.join(','), ...body].join('\n') + '\n';
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function waitWhilePaused() {
+    while (paused && !abortFlag) {
+      await new Promise(resolve => setTimeout(resolve, 120));
+    }
+  }
+
+  async function runBenchmark() {
+    if (!dataset || running) return;
+    running = true;
+    paused = false;
+    abortFlag = false;
+    rows = [];
+    renderResults();
+
+    const selectedGame = selGame.value;
+    const step = Math.max(1, Number(selStep.value) || 1);
+    activePreset = PRESETS[selPreset.value] || PRESETS.trainer;
+
+    const pool = dataset.positions.filter((pos, idx) => {
+      if (selectedGame !== 'all' && String(pos.gameIndex) !== selectedGame) return false;
+      return idx % step === 0;
+    });
+
+    btnStart.disabled = true;
+    btnPause.disabled = false;
+    btnPause.textContent = '⏸ Pausar';
+    btnStop.disabled = false;
+    selGame.disabled = true;
+    selStep.disabled = true;
+    selPreset.disabled = true;
+
+    try {
+      if (engine) engine.terminate();
+      engine = new StockfishEngine({
+        workerPath: WORKER_PATH,
+        skillLevel: 20,
+        movetimeMs: activePreset.movetimeMs
+      });
+
+      statusEl.textContent = 'Inicializando Stockfish 19 WASM...';
+      await engine.init();
+      startedAtMs = performance.now();
+
+      for (let i = 0; i < pool.length; i++) {
+        await waitWhilePaused();
+        if (abortFlag) break;
+
+        const pos = pool[i];
+        const t0 = performance.now();
+        const chess = new window.Chess();
+        const loaded = chess.load(pos.fen);
+        const turnColor = loaded ? chess.turn() : 'w';
+
+        let localInfo;
+        let localDepth = 0;
+
+        if (!loaded || chess.game_over()) {
+          if (loaded && chess.in_checkmate()) {
+            // El bando al turno está en mate (perdió)
+            localInfo = classifyEngineScore('mate', 0, turnColor === 'w' ? 'b' : 'w');
+            localInfo.scoreText = turnColor === 'w' ? '-M0' : '+M0';
+          } else {
+            localInfo = classifyEngineScore('cp', 0, 'w');
+          }
+        } else {
+          const res = await engine.requestMultiPvAnalysis({
+            fen: pos.fen,
+            multiPv: activePreset.multiPv,
+            depth: activePreset.depth,
+            movetimeMs: activePreset.movetimeMs,
+            skillLevel: 20
+          });
+          if (abortFlag || res.cancelled) break;
+          const best = res.lines && res.lines[0];
+          if (best) {
+            localInfo = classifyEngineScore(best.scoreType, best.scoreValue, turnColor);
+            localDepth = best.depth || 0;
+          } else {
+            localInfo = classifyEngineScore('cp', 0, 'w');
+          }
+        }
+
+        const elapsedMs = performance.now() - t0;
+        const lichessInfo = classifyEngineScore(pos.lichessScoreType, pos.lichessScoreValueWhite, 'w');
+
+        const lichessCatIdx = CAT_ORDER.indexOf(lichessInfo.symbol);
+        const localCatIdx = CAT_ORDER.indexOf(localInfo.symbol);
+        const catDelta = Math.abs(lichessCatIdx - localCatIdx);
+
+        const lichessCpClamped = clampCp(lichessInfo.cpEquivalent);
+        const localCpClamped = clampCp(localInfo.cpEquivalent);
+        const absDiffPawns = Math.abs(lichessCpClamped - localCpClamped) / 100;
+        const inCompetitiveRange = pos.lichessScoreType === 'cp' && Math.abs(pos.lichessScoreValueWhite) <= 300;
+        const lichessNonEqual = lichessInfo.symbol !== '=';
+        const sameSide = Math.sign(lichessInfo.cpEquivalent) === Math.sign(localInfo.cpEquivalent);
+
+        rows.push({
+          id: pos.id,
+          gameIndex: pos.gameIndex,
+          ply: pos.ply,
+          moveNumber: pos.moveNumber,
+          sideMoved: pos.sideMoved,
+          san: pos.san,
+          phase: pos.phase,
+          fen: pos.fen,
+          lichessRaw: pos.lichessRaw,
+          lichessText: lichessInfo.scoreText,
+          lichessSymbol: lichessInfo.symbol,
+          lichessCpEq: lichessInfo.cpEquivalent,
+          lichessCatIdx,
+          localText: localInfo.scoreText,
+          localSymbol: localInfo.symbol,
+          localCpEq: localInfo.cpEquivalent,
+          localCatIdx,
+          localDepth,
+          catDelta,
+          inCompetitiveRange,
+          absDiffPawns,
+          lichessNonEqual,
+          sameSide,
+          elapsedMs
+        });
+
+        const done = i + 1;
+        const pctDone = Math.round((done / pool.length) * 100);
+        progFillEl.style.width = `${pctDone}%`;
+        const elapsedTotalSec = (performance.now() - startedAtMs) / 1000;
+        const avgSec = elapsedTotalSec / done;
+        const remainSec = avgSec * (pool.length - done);
+
+        statusEl.textContent = `Evaluando P${pos.gameIndex} (${pos.moveNumber}${pos.sideMoved === 'w' ? '.' : '...'}${pos.san}) — ${done}/${pool.length} (${pctDone}%)`;
+        etaEl.textContent = `Transcurrido: ${formatDuration(elapsedTotalSec)} · Restante aprox.: ${formatDuration(remainSec)}`;
+
+        if (done % 5 === 0 || done === pool.length) {
+          renderResults();
+        }
+      }
+
+      renderResults();
+      statusEl.textContent = abortFlag
+        ? `Detenido por el usuario (${rows.length}/${pool.length} posiciones evaluadas).`
+        : `✓ Benchmark completado (${rows.length} posiciones evaluadas en ${formatDuration((performance.now() - startedAtMs) / 1000)}).`;
+      etaEl.textContent = '';
+    } catch (err) {
+      statusEl.textContent = `Error: ${err?.message || err}`;
+    } finally {
+      if (engine) {
+        engine.terminate();
+        engine = null;
+      }
+      running = false;
+      paused = false;
+      btnStart.disabled = false;
+      btnPause.disabled = true;
+      btnStop.disabled = true;
+      selGame.disabled = false;
+      selStep.disabled = false;
+      selPreset.disabled = false;
+    }
+  }
+
+  btnStart.addEventListener('click', runBenchmark);
+  btnPause.addEventListener('click', () => {
+    if (!running) return;
+    paused = !paused;
+    btnPause.textContent = paused ? '▶ Reanudar' : '⏸ Pausar';
+    if (paused) statusEl.textContent += ' [PAUSADO]';
+  });
+  btnStop.addEventListener('click', () => {
+    if (!running) return;
+    abortFlag = true;
+    paused = false;
+    if (engine) engine.stop();
+  });
+  btnExportMd.addEventListener('click', () => {
+    downloadFile('reporte_calibracion.md', buildMarkdownReport(), 'text/markdown;charset=utf-8');
+  });
+  btnExportCsv.addEventListener('click', () => {
+    downloadFile('resultados_calibracion.csv', buildCsvReport(), 'text/csv;charset=utf-8');
+  });
+
+  async function loadDataset() {
+    try {
+      const resp = await fetch('./dataset_lichess.json');
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      dataset = await resp.json();
+      selGame.innerHTML = `<option value="all">Todas las partidas (${dataset.gamesCount} partidas · ${dataset.positionsCount} pos.)</option>`;
+      for (const g of dataset.games) {
+        const opt = document.createElement('option');
+        opt.value = String(g.gameIndex);
+        opt.textContent = `${g.title} (${g.evalPositions} pos.)`;
+        selGame.appendChild(opt);
+      }
+      statusEl.textContent = `Dataset listo: ${dataset.gamesCount} partidas · ${dataset.positionsCount} posiciones con [%eval] de Lichess.`;
+      etaEl.textContent = 'Pulsa «Iniciar benchmark» para comenzar.';
+    } catch (err) {
+      statusEl.textContent = `No se pudo cargar dataset_lichess.json (${err?.message || err}). Abre esta página desde iniciar_servidor_local.py.`;
+      btnStart.disabled = true;
+    }
+  }
+
+  loadDataset();
+</script>
+</body>
+</html>

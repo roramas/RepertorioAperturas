@@ -1,9 +1,10 @@
-// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.0)
+// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.3)
 // No editar manualmente: volver a ejecutar el generador.
 const OPENING_DATA = {
   "name": "Sicilian Defense",
   "shortCode": "sicilian_defense",
   "playerSide": "White",
+  "coverFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
   "ecoCodes": [
     "B28",
     "B29",
@@ -282,7 +283,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 8,
+      "previewFen": "rnbqkb1r/pp1ppppp/8/2p1P3/8/2n2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 5"
     },
     {
       "name": "Nimzowitsch Sicilian: 4...e6",
@@ -533,7 +536,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 8,
+      "previewFen": "rnbqkb1r/pp1p1ppp/4p3/2pnP3/8/2N2N2/PPPP1PPP/R1BQKB1R w KQkq - 0 5"
     },
     {
       "name": "O'Kelly Sicilian: 3...Nf6",
@@ -762,7 +767,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 6,
+      "previewFen": "rnbqkb1r/1p1ppppp/p4n2/2p5/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 1 4"
     },
     {
       "name": "O'Kelly Sicilian: 3...d5",
@@ -991,7 +998,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 6,
+      "previewFen": "rnbqkbnr/1p2pppp/p7/2pp4/4P3/2P2N2/PP1P1PPP/RNBQKB1R w KQkq - 0 4"
     },
     {
       "name": "Grivas Sicilian",
@@ -1220,7 +1229,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 8,
+      "previewFen": "r1b1kbnr/pp1ppppp/1qn5/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
     },
     {
       "name": "Kalashnikov Sicilian: 5...a6",
@@ -1449,7 +1460,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqkbnr/1p1p1ppp/p1n5/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6"
     },
     {
       "name": "Kalashnikov Sicilian: 5...d6",
@@ -1766,7 +1779,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqkbnr/pp3ppp/2np4/1N2p3/4P3/8/PPP2PPP/RNBQKB1R w KQkq - 0 6"
     },
     {
       "name": "Sveshnikov Sicilian: 8...Ne7",
@@ -2039,7 +2054,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 16,
+      "previewFen": "r1bqkb1r/pp2nppp/3p4/1N1Pp3/8/8/PPP2PPP/R1BQKB1R w KQkq - 1 9"
     },
     {
       "name": "Sveshnikov Sicilian: 8...Nb8",
@@ -2356,7 +2373,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 16,
+      "previewFen": "rnbqkb1r/pp3ppp/3p4/1N1Pp3/8/8/PPP2PPP/R1BQKB1R w KQkq - 1 9"
     },
     {
       "name": "Four Knights Sicilian",
@@ -2673,7 +2692,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 8,
+      "previewFen": "rnbqkb1r/pp1p1ppp/4pn2/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 1 5"
     },
     {
       "name": "Paulsen Siiclian: 5...Nf6, 6...d6",
@@ -2924,7 +2945,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP3/3B4/PPP2PPP/RNBQ1RK1 w kq - 0 7"
     },
     {
       "name": "Paulsen Sicilian: 5...Nf6, 6...Qc7",
@@ -3219,7 +3242,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnb1kb1r/1pqp1ppp/p3pn2/8/3NP3/3B4/PPP2PPP/RNBQ1RK1 w kq - 4 7"
     },
     {
       "name": "Paulsen Sicilian: 5...Bc5",
@@ -3492,7 +3517,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "rnbqk1nr/1p1p1ppp/p3p3/2b5/3NP3/3B4/PPP2PPP/RNBQK2R w KQkq - 2 6"
     },
     {
       "name": "Taimanov Sicilian: 5...d6",
@@ -3721,7 +3748,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqkbnr/pp3ppp/2npp3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
     },
     {
       "name": "Taimanov Sicilian: 5...a6",
@@ -3972,7 +4001,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqkbnr/1p1p1ppp/p1n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6"
     },
     {
       "name": "Taimanov Sicilian: 5...Qc7",
@@ -4267,7 +4298,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1b1kbnr/ppqp1ppp/2n1p3/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 3 6"
     },
     {
       "name": "Rauzer Sicilian: 6...e6, 7...a6",
@@ -4562,7 +4595,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "r1bqkb1r/1p3ppp/p1nppn2/6B1/3NP3/2NQ4/PPP2PPP/R3KB1R w KQkq - 0 8"
     },
     {
       "name": "Rauzer Sicilian: 6...e6, 7...Be7",
@@ -4901,7 +4936,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "r1bqk2r/pp2bppp/2nppn2/6B1/3NP3/2NQ4/PPP2PPP/R3KB1R w KQkq - 2 8"
     },
     {
       "name": "Rauzer Sicilian: 6...e6, 7...Bd7",
@@ -5196,7 +5233,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "r2qkb1r/pp1b1ppp/2nppn2/6B1/3NP3/2NQ4/PPP2PPP/R3KB1R w KQkq - 2 8"
     },
     {
       "name": "Scheveningen Sicilian: 6...h6",
@@ -5469,7 +5508,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnbqkb1r/pp3pp1/3ppn1p/8/3NP1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 7"
     },
     {
       "name": "Scheveningen Sicilian: 6... e5",
@@ -5720,7 +5761,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnbqkb1r/pp3ppp/3p1n2/4p3/3NP1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 7"
     },
     {
       "name": "Scheveningen Sicilian: 6...a6",
@@ -5993,7 +6036,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnbqkb1r/1p3ppp/p2ppn2/8/3NP1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 0 7"
     },
     {
       "name": "Scheveningen Sicilian: 6...Nc6",
@@ -6288,7 +6333,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "r1bqkb1r/pp3ppp/2nppn2/8/3NP1P1/2N5/PPP2P1P/R1BQKB1R w KQkq - 1 7"
     },
     {
       "name": "Accelerated Dragon: 4...g6, 5...Bg7",
@@ -6627,7 +6674,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqk1nr/pp1pppbp/2n3p1/8/2PNP3/8/PP3PPP/RNBQKB1R w KQkq - 1 6"
     },
     {
       "name": "Accelerated Dragon: 4...g6, 5...Nf6",
@@ -6966,7 +7015,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 10,
+      "previewFen": "r1bqkb1r/pp1ppp1p/2n2np1/8/2PNP3/8/PP3PPP/RNBQKB1R w KQkq - 1 6"
     },
     {
       "name": "Dragon Sicilian: 6...a6",
@@ -7261,7 +7312,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "rnbqkb1r/1p2pp1p/p2p1np1/8/3NP3/2N1B3/PPP2PPP/R2QKB1R w KQkq - 0 7"
     },
     {
       "name": "Dragon Sicilian: 6...Bg7, 9...Nxd4",
@@ -7578,7 +7631,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "r1bq1rk1/pp2ppbp/3p1np1/8/3nP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10"
     },
     {
       "name": "Dragon Sicilian: 6...Bg7, 9...Bd7",
@@ -7895,7 +7950,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "r2q1rk1/pp1bppbp/2np1np1/8/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 5 10"
     },
     {
       "name": "Dragon Sicilian: 6...Bg7, 9...d5",
@@ -8322,7 +8379,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "r1bq1rk1/pp2ppbp/2n2np1/3p4/3NP3/2N1BP2/PPPQ2PP/2KR1B1R w - - 0 10"
     },
     {
       "name": "Najdorf Sicilian: 6...Nbd7",
@@ -8683,7 +8742,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 12,
+      "previewFen": "r1bqkb1r/1p1npppp/p2p1n2/6B1/3NP3/2N5/PPP2PPP/R2QKB1R w KQkq - 2 7"
     },
     {
       "name": "Najdorf Sicilian: 6...e6, 7...Nc6",
@@ -9044,7 +9105,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "r1bqkb1r/1p3ppp/p1nppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 1 8"
     },
     {
       "name": "Najdorf Sicilian: Polugaevsky Variation: 6...e6 7...b5",
@@ -9427,7 +9490,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "rnbqkb1r/5ppp/p2ppn2/1p4B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 0 8"
     },
     {
       "name": "Najdorf Sicilian: Gelfand Variation: 6...e6, 7...Nbd7",
@@ -9744,7 +9809,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 14,
+      "previewFen": "r1bqkb1r/1p1n1ppp/p2ppn2/6B1/3NPP2/2N5/PPP3PP/R2QKB1R w KQkq - 1 8"
     },
     {
       "name": "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Nbd7",
@@ -10039,7 +10106,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "r1b1kb1r/1p1n1pp1/pq1ppn1p/8/3NPP1B/P1N5/1PP3PP/R2QKB1R w KQkq - 1 10"
     },
     {
       "name": "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Be7",
@@ -10334,7 +10403,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "rnb1k2r/1p2bpp1/pq1ppn1p/8/3NPP1B/P1N5/1PP3PP/R2QKB1R w KQkq - 1 10"
     },
     {
       "name": "Najdorf Sicilian: 7...h6, 8...Qb6, 9...Nc6",
@@ -10695,7 +10766,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 18,
+      "previewFen": "r1b1kb1r/1p3pp1/pqnppn1p/8/3NPP1B/P1N5/1PP3PP/R2QKB1R w KQkq - 1 10"
     },
     {
       "name": "Najdorf Sicilian: 7...Be7, 8...h6",
@@ -11012,7 +11085,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 16,
+      "previewFen": "rnbqk2r/1p2bpp1/p2ppn1p/6B1/3NPP2/2N2Q2/PPP3PP/R3KB1R w KQkq - 0 9"
     },
     {
       "name": "Najdorf Sicilian: 7...Be7, 8...Qc7, 10...h6",
@@ -11329,7 +11404,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 20,
+      "previewFen": "r1b1k2r/1pqnbpp1/p2ppn1p/6B1/3NPPP1/2N2Q2/PPP4P/2KR1B1R w kq - 0 11"
     },
     {
       "name": "Najdorf Sicilian: Mainline with 13. f5 Nc5",
@@ -11690,7 +11767,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 26,
+      "previewFen": "r1b1k2r/2q1bppp/p2pp3/1pn2PP1/3NP3/2N2Q2/PPP4P/2KR1B1R w kq - 1 14"
     },
     {
       "name": "Najdorf Sicilian: Mainline with 13. f5 Bxg5",
@@ -12161,7 +12240,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 26,
+      "previewFen": "r1b1k2r/2qn1ppp/p2pp3/1p3Pb1/3NP3/2N2Q2/PPP4P/2KR1B1R w kq - 0 14"
     },
     {
       "name": "Najdorf Sicilian: Mainline with 13.f5 O-O",
@@ -12632,7 +12713,9 @@ const OPENING_DATA = {
           "wdl": null,
           "subvariations": []
         }
-      ]
+      ],
+      "previewPly": 26,
+      "previewFen": "r1b2rk1/2qnbppp/p2pp3/1p3PP1/3NP3/2N2Q2/PPP4P/2KR1B1R w - - 1 14"
     }
   ]
 };

@@ -22,7 +22,7 @@ import build_opening_data as bod  # noqa: E402
 
 class TestConstAndHelpers(unittest.TestCase):
     def test_const_version_and_shared_imgs_dir(self) -> None:
-        self.assertEqual(CONST.APP_VERSION, "1.1.2")
+        self.assertEqual(CONST.APP_VERSION, "1.1.3")
         self.assertTrue(CONST.SHARED_IMG_DIR.is_dir())
         self.assertEqual(CONST.SHARED_IMG_DIR.name, "imgs")
         self.assertIn("tests", CONST.EXCLUDED_ROOT_DIRS)
@@ -128,6 +128,53 @@ class TestVisualShapesAndParsing(unittest.TestCase):
         self.assertIsNotNone(game)
         with self.assertRaises(ValueError):
             bod.parse_single_game(game, "empty.pgn", 1, bod.EcoCatalog([]), {})
+
+    def test_resolve_opening_cover_fen_auto_and_overrides(self) -> None:
+        pgn_a = '[Black "Var A"]\n[Result "*"]\n\n1. e4 Nf6 2. e5 Nd5 3. d4 d6 *\n'
+        pgn_b = '[Black "Var B"]\n[Result "*"]\n\n1. e4 Nf6 2. e5 Nd5 3. c4 Nb6 *\n'
+        eco = bod.EcoCatalog([])
+        v_a = bod.parse_single_game(chess.pgn.read_game(io.StringIO(pgn_a)), "a.pgn", 1, eco, {})
+        v_b = bod.parse_single_game(chess.pgn.read_game(io.StringIO(pgn_b)), "b.pgn", 2, eco, {})
+
+        # Automático: prefijo común más largo -> 1. e4 Nf6 2. e5 Nd5 (ply 4, índice 3)
+        auto_fen = bod.resolve_opening_cover_fen([v_a, v_b])
+        self.assertEqual(auto_fen, v_a["nodes"][3]["fen"])
+
+        # Override por [JUGADAS_PORTADA] en notación española
+        moves_fen = bod.resolve_opening_cover_fen([v_a, v_b], cover_moves="1. e4 Cf6 2. Cc3")
+        expected_board = chess.Board()
+        for san in ("e4", "Nf6", "Nc3"):
+            expected_board.push_san(san)
+        self.assertEqual(moves_fen, expected_board.fen())
+
+        # Override directo por [FEN_PORTADA]
+        custom_fen = "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2"
+        self.assertEqual(bod.resolve_opening_cover_fen([v_a, v_b], cover_fen=custom_fen), custom_fen)
+
+        # FEN inválido debe lanzar ValueError
+        with self.assertRaises(ValueError):
+            bod.resolve_opening_cover_fen([v_a], cover_fen="invalid-fen")
+
+    def test_assign_variant_preview_fens_by_bifurcation(self) -> None:
+        pgn_a = '[Black "Var A"]\n[Result "*"]\n\n1. e4 c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 *\n'
+        pgn_b = '[Black "Var B"]\n[Result "*"]\n\n1. e4 c5 2. Nf3 d6 3. Bb5+ Bd7 4. Bxd7+ Qxd7 *\n'
+        pgn_c = '[Black "Var C"]\n[Result "*"]\n\n1. e4 c5 2. c3 Nf6 3. e5 Nd5 *\n'
+        eco = bod.EcoCatalog([])
+        vars_list = [
+            bod.parse_single_game(chess.pgn.read_game(io.StringIO(pgn_a)), "t.pgn", 1, eco, {}),
+            bod.parse_single_game(chess.pgn.read_game(io.StringIO(pgn_b)), "t.pgn", 2, eco, {}),
+            bod.parse_single_game(chess.pgn.read_game(io.StringIO(pgn_c)), "t.pgn", 3, eco, {}),
+        ]
+        bod.assign_variant_preview_fens(vars_list)
+
+        # Var A y Var B comparten 4 plies (1. e4 c5 2. Nf3 d6) y se bifurcan en ply 5 (índice 4: 3. d4 vs 3. Bb5+)
+        self.assertEqual(vars_list[0]["previewPly"], 5)
+        self.assertEqual(vars_list[0]["previewFen"], vars_list[0]["nodes"][4]["fen"])
+        self.assertEqual(vars_list[1]["previewPly"], 5)
+        self.assertEqual(vars_list[1]["previewFen"], vars_list[1]["nodes"][4]["fen"])
+        # Var C diverge en ply 3 (2. c3), con mínimo de contexto ply 4 (índice 3: 2... Nf6)
+        self.assertEqual(vars_list[2]["previewPly"], 4)
+        self.assertEqual(vars_list[2]["previewFen"], vars_list[2]["nodes"][3]["fen"])
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Índice de aperturas disponibles.">
-<title>Catálogo de Aperturas · v1.1.2</title>
+<title>Catálogo de Aperturas · v1.1.3</title>
 <link rel="icon" href="./shared/imgs/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="./shared/imgs/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="./shared/imgs/favicon-16.png">
@@ -151,12 +151,13 @@ h1 {
 }
 .opening-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 18px;
 }
 .opening-card {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 18px;
   padding: 18px;
   border: 1px solid var(--border-med);
   border-left: 3px solid var(--navy);
@@ -170,19 +171,66 @@ h1 {
   box-shadow: var(--shadow);
   border-left-color: var(--crimson);
 }
-.card-mark {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--gold-dim);
-  color: var(--gold);
-  font-size: 24px;
+.card-diagram {
+  flex: 0 0 132px;
+  width: 132px;
+  height: 132px;
+  display: block;
+  text-decoration: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-med);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  transition: transform 0.14s ease;
 }
-.card-content { min-width: 0; flex: 1; }
+.opening-card:hover .card-diagram {
+  transform: scale(1.02);
+}
+.mini-board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  user-select: none;
+}
+.mb-sq {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.mb-light { background: #f0d9b5; }
+.mb-dark { background: #b58863; }
+.mb-sq img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.card-content {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+@media (max-width: 560px) {
+  .opening-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .card-diagram {
+    flex: 0 0 auto;
+    width: 120px;
+    height: 120px;
+  }
+}
 .card-title-row {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -270,7 +318,7 @@ code { color: var(--gold); font-weight: 700; }
 <body>
 <div class="topbar-strip">
   <div class="topbar-strip-inner">
-    <span>Sistema de entrenamiento: Aperturas v1.1.2</span>
+    <span>Sistema de entrenamiento: Aperturas v1.1.3</span>
     <div style="display:flex;align-items:center;gap:12px">
       <button type="button" class="theme-toggle-btn" id="catalog-theme-toggle" aria-label="Alternar tema Claro u Oscuro">☾ Oscuro</button>
       <strong>Índice General</strong>
@@ -289,7 +337,9 @@ code { color: var(--gold); font-weight: 700; }
 </header>
 <div class="opening-grid">
         <article class="opening-card">
-          <div class="card-mark" aria-hidden="true">♟</div>
+          <a class="card-diagram" href="./defensa_alekhine/index.html" tabindex="-1" aria-hidden="true">
+            <div class="mini-board" aria-hidden="true"><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/br.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bq.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bk.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/br.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wr.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wq.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wk.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wr.svg" alt="" loading="lazy" decoding="async"></span></div>
+          </a>
           <div class="card-content">
             <div class="card-title-row">
               <h2>Alekhine Defense</h2>
@@ -303,7 +353,9 @@ code { color: var(--gold); font-weight: 700; }
         </article>
 
         <article class="opening-card">
-          <div class="card-mark" aria-hidden="true">♟</div>
+          <a class="card-diagram" href="./defensa_siciliana/index.html" tabindex="-1" aria-hidden="true">
+            <div class="mini-board" aria-hidden="true"><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/br.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bq.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bk.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/br.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/bp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wp.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wr.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wn.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wq.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"><img src="./shared/pieces/merida-new/wk.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wb.svg" alt="" loading="lazy" decoding="async"></span><span class="mb-sq mb-dark"></span><span class="mb-sq mb-light"><img src="./shared/pieces/merida-new/wr.svg" alt="" loading="lazy" decoding="async"></span></div>
+          </a>
           <div class="card-content">
             <div class="card-title-row">
               <h2>Sicilian Defense</h2>
@@ -315,7 +367,7 @@ code { color: var(--gold); font-weight: 700; }
             </a>
           </div>
         </article></div>
-<footer>Entrenador de Aperturas v1.1.2</footer>
+<footer>Entrenador de Aperturas v1.1.3</footer>
 </main>
 <script>
 (function(){

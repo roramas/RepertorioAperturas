@@ -1347,8 +1347,8 @@ function formatEngineScore(scoreType, scoreValue, turnColor = 'w') {
 }
 
 /**
- * Clasifica la evaluación exacta en centipawns (o mate) de Stockfish según la escala RF-JCA-02 §3.1
- * desde la perspectiva de las Blancas, e incluye porcentaje suavizado para la barra de evaluación.
+ * Clasifica la evaluación exacta en centipawns (o mate) de Stockfish según la escala calibrada
+ * en v1.1.3 (benchmark 848 posiciones Lichess vs. Stockfish local) desde perspectiva de Blancas.
  */
 function classifyEngineScore(scoreType, scoreValue, turnColor = 'w') {
   const sign = turnColor === 'b' ? -1 : 1;
@@ -1379,22 +1379,22 @@ function classifyEngineScore(scoreType, scoreValue, turnColor = 'w') {
   let symbol = '=';
   let label = 'Posición igualada';
 
-  if (cp >= 141) {
+  if (cp >= 146) {
     symbol = '+-';
     label = 'Ventaja decisiva blanca';
-  } else if (cp >= 71) {
+  } else if (cp >= 76) {
     symbol = '+/-';
     label = 'Ventaja blanca';
-  } else if (cp >= 27) {
+  } else if (cp >= 36) {
     symbol = '+/=';
     label = 'Ligera ventaja blanca';
-  } else if (cp <= -141) {
+  } else if (cp <= -146) {
     symbol = '-+';
     label = 'Ventaja decisiva negra';
-  } else if (cp <= -71) {
+  } else if (cp <= -76) {
     symbol = '-/+';
     label = 'Ventaja negra';
-  } else if (cp <= -27) {
+  } else if (cp <= -36) {
     symbol = '=/+';
     label = 'Ligera ventaja negra';
   }

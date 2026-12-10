@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-build_opening_data.py (v1.0.0 - Script Maestro Único en la Raíz)
+build_opening_data.py (v1.1.3 - Script Maestro Único en la Raíz)
 ================================================================
 Compila los repertorios PGN de una apertura específica o de todas las
 subcarpetas de apertura del proyecto usando las constantes de `CONST.py`:
-- Lee metadatos en español desde `<apertura>/pgn/variations/resumen_apertura.txt`.
+- Lee metadatos en español desde `<apertura>/pgn/variations/resumen_apertura.txt`
+  (incluyendo `[FEN_PORTADA]` / `[JUGADAS_PORTADA]` opcionales).
 - Procesa el PGN multiparida de `<apertura>/pgn/variations/*.pgn`.
 - Clasifica códigos ECO y nombres oficiales desde `shared/eco/eco.json`.
 - Extrae flechas `[%cal]`, círculos `[%csl]` y números circulados `[%cnl]`.
+- Calcula `coverFen` (diagrama representativo de la apertura) y `previewFen` / `previewPly`
+  (diagrama de bifurcación de cada variante).
 - Genera `<apertura>/opening_data.js` y `<apertura>/config/apertura.json`.
 
 Uso:
@@ -191,10 +194,19 @@ def parse_summary_txt(filepath: Path, fallback_folder_name: str) -> dict[str, An
             legacy_parts.append("Estrategias típicas:\n" + sections["ESTRATEGIAS_TIPICAS"].strip())
         description = "\n\n".join(legacy_parts).strip()
 
+    cover_fen = ""
+    raw_cover_fen = (sections.get("FEN_PORTADA") or "").strip()
+    if raw_cover_fen:
+        cover_fen = next((ln.strip() for ln in raw_cover_fen.splitlines() if ln.strip()), "")
+
+    cover_moves = (sections.get("JUGADAS_PORTADA") or "").strip()
+
     return {
         "opening_name": opening_name,
         "player_side": perspective,
         "tags": tags,
+        "cover_fen": cover_fen,
+        "cover_moves": cover_moves,
         "summary": {
             "titulo": opening_name,
             "subtitulo": subtitle,
@@ -202,6 +214,120 @@ def parse_summary_txt(filepath: Path, fallback_folder_name: str) -> dict[str, An
             "panorama": description,
         },
     }
+
+
+def _spanish_san_to_english(token: str) -> str:
+    """Convierte iniciales de pieza en español (C/A/T/D/R) a SAN estándar inglés (N/B/R/Q/K)."""
+    if not token or token.startswith(("O-O", "0-0")):
+        return token.replace("0", "O")
+    piece_map = {"C": "N", "A": "B", "T": "R", "D": "Q", "R": "K"}
+    translated = token
+    if translated[0] in piece_map:
+        translated = piece_map[translated[0]] + translated[1:]
+    translated = re.sub(
+        r"=([CATDR])",
+        lambda m: "=" + piece_map[m.group(1)],
+        translated,
+    )
+    return translated
+
+
+def parse_cover_moves_to_fen(moves_text: str) -> str:
+    """Convierte una secuencia de jugadas SAN (inglés o español) en su FEN resultante."""
+    cleaned = re.sub(r"\{[^}]*\}", " ", moves_text or "")
+    cleaned = re.sub(r"\d+\.(?:\.\.)?", " ", cleaned)
+    tokens = [
+        tok.strip()
+        for tok in cleaned.split()
+        if tok.strip() and tok.strip() not in {"1-0", "0-1", "1/2-1/2", "*"}
+    ]
+    if not tokens:
+        return CONST.DEFAULT_FEN_START
+
+    board = chess.Board()
+    for token in tokens:
+        try:
+            move = board.parse_san(token)
+        except ValueError:
+            alt = _spanish_san_to_english(token)
+            try:
+                move = board.parse_san(alt)
+            except ValueError as exc:
+                raise ValueError(
+                    f"Jugada inválida en [JUGADAS_PORTADA]: '{token}'"
+                ) from exc
+        board.push(move)
+    return board.fen()
+
+
+def resolve_opening_cover_fen(
+    variations: list[dict[str, Any]],
+    cover_fen: str = "",
+    cover_moves: str = "",
+) -> str:
+    """Determina el FEN representativo de portada para el catálogo principal de aperturas."""
+    if cover_fen:
+        try:
+            return chess.Board(cover_fen).fen()
+        except ValueError as exc:
+            raise ValueError(f"FEN inválido en [FEN_PORTADA]: '{cover_fen}'") from exc
+
+    if cover_moves:
+        return parse_cover_moves_to_fen(cover_moves)
+
+    if not variations:
+        return CONST.DEFAULT_FEN_START
+
+    move_lists = [v.get("moves") or [] for v in variations]
+    min_len = min((len(ml) for ml in move_lists), default=0)
+    common_len = 0
+    while common_len < min_len:
+        candidate = move_lists[0][common_len]
+        if all(ml[common_len] == candidate for ml in move_lists[1:]):
+            common_len += 1
+        else:
+            break
+
+    first_nodes = variations[0].get("nodes") or []
+    if common_len >= 2 and len(first_nodes) >= common_len:
+        return str(first_nodes[common_len - 1].get("fen") or CONST.DEFAULT_FEN_START)
+
+    if first_nodes:
+        fallback_idx = min(3, len(first_nodes) - 1)
+        return str(first_nodes[fallback_idx].get("fen") or CONST.DEFAULT_FEN_START)
+
+    return CONST.DEFAULT_FEN_START
+
+
+def assign_variant_preview_fens(variations: list[dict[str, Any]]) -> None:
+    """Asigna `previewFen` y `previewPly` a cada variante según su punto de bifurcación."""
+    total = len(variations)
+    for idx, var in enumerate(variations):
+        nodes = var.get("nodes") or []
+        moves = var.get("moves") or []
+        if not nodes:
+            var["previewPly"] = 0
+            var["previewFen"] = CONST.DEFAULT_FEN_START
+            continue
+
+        if total == 1:
+            target_idx = min(len(nodes) - 1, 5)
+        else:
+            max_shared = 0
+            for other_idx, other in enumerate(variations):
+                if other_idx == idx:
+                    continue
+                other_moves = other.get("moves") or []
+                shared = 0
+                limit = min(len(moves), len(other_moves))
+                while shared < limit and moves[shared] == other_moves[shared]:
+                    shared += 1
+                if shared > max_shared:
+                    max_shared = shared
+            target_idx = min(len(nodes) - 1, max(3, max_shared))
+
+        var["previewPly"] = target_idx + 1
+        var["previewFen"] = str(nodes[target_idx].get("fen") or CONST.DEFAULT_FEN_START)
 
 
 def extract_visual_shapes(comment: str) -> list[dict[str, str]]:
@@ -493,6 +619,12 @@ def compile_opening_dir(opening_dir: Path, eco_catalog: EcoCatalog) -> None:
 
     wdl_map = load_wdl_map(wdl_file)
     variations = load_all_variations(variations_dir, eco_catalog, wdl_map)
+    assign_variant_preview_fens(variations)
+    cover_fen = resolve_opening_cover_fen(
+        variations=variations,
+        cover_fen=meta.get("cover_fen", ""),
+        cover_moves=meta.get("cover_moves", ""),
+    )
     detected_ecos = sorted({v["eco"] for v in variations if v.get("eco")})
 
     for eco_code in detected_ecos:
@@ -503,6 +635,7 @@ def compile_opening_dir(opening_dir: Path, eco_catalog: EcoCatalog) -> None:
         "name": opening_name,
         "shortCode": short_code,
         "playerSide": player_side,
+        "coverFen": cover_fen,
         "ecoCodes": detected_ecos,
         "tags": opening_tags,
         "drillSkipFirstN": CONST.DEFAULT_DRILL_SKIP_FIRST_N,
@@ -538,6 +671,7 @@ def compile_opening_dir(opening_dir: Path, eco_catalog: EcoCatalog) -> None:
         "name": opening_name,
         "shortCode": short_code,
         "playerSide": player_side,
+        "coverFen": cover_fen,
         "eco": eco_range,
         "description": summary_data.get("subtitulo")
         or f"Módulo interactivo de estudio y práctica para {opening_name}.",

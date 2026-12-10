@@ -2,6 +2,28 @@
 
 Todos los cambios relevantes del proyecto se documentan en este archivo.
 
+## [1.1.3] — 2026-12-09 (Calibración Stockfish vs. Lichess y Diagramas a Escala en Ambos Catálogos)
+
+### Calibración empírica de la escala de evaluación (`RF-v1.1.3` — Etapas 1 y 2)
+- **Laboratorio local de calibración (`docs/benchmark_v1_1_3/`):**
+  - Añadidos `extraer_posiciones.py` y `comparar_lichess.html` para contrastar anotaciones `[%eval]` de Lichess frente al motor local (`stockfish-19-lite-single.wasm`, `MultiPV 3 · depth 12 · 550 ms`) y `classifyEngineScore` de `shared/js/jca.js`.
+  - Evaluada la batería real de **12 partidas amateur de torneo (848 posiciones)** documentada en `docs/benchmark_v1_1_3/reporte_calibracion.md`: **`100.0%`** de acuerdo en bando favorecido, **`99.4%`** de concordancia dentro de `±1` escalón, **`85.5%`** exacto, **`0.18` peones de MAE acotado** (`|eval| <= 3.00`) y **`181 ms/pos`**.
+- **Umbrales calibrados en `classifyEngineScore` (`shared/js/jca.js`):**
+  - Ajustados los cortes de `±26 / ±70 / ±140 cp` a **`±35 / ±75 / ±145 cp`** (`=` hasta `±0.35`, `+/=` y `=/+` en `0.36–0.75`, `+/-` y `-/+` en `0.76–1.45`, `+-` y `-+` desde `1.46` o mate), reduciendo los falsos positivos de ligera ventaja blanca en apertura observados frente a Lichess.
+
+### Diagramas de tablero a escala en ambos catálogos (`RF-v1.1.3` — Etapa 3)
+- **Compilador de aperturas (`build_opening_data.py`):**
+  - Soporte opcional para `[FEN_PORTADA]` y `[JUGADAS_PORTADA]` (SAN inglés o español) en `resumen_apertura.txt`.
+  - Cálculo automático de **`coverFen`** (prefijo común más largo entre todas las variantes de la apertura cuando no se especifica portada manual), persistido en `opening_data.js` y `config/apertura.json`.
+  - Cálculo automático de **`previewFen`** y **`previewPly`** por cada variante en `opening_data.js` según su punto de bifurcación respecto a las variantes hermanas.
+- **Catálogo Principal (`generar_indice.py` -> `index.html`):**
+  - Sustituido el icono genérico `♟` (`.card-mark`) por un **mini-diagrama estático 8×8** (`132×132 px` en escritorio, `120×120 px` en móvil) usando las piezas vectoriales locales `./shared/pieces/merida-new/`, orientado según `[PERSPECTIVA]` y adaptado a Modo Claro/Oscuro.
+- **Catálogo de Variantes (`shared/js/app.js`, `shared/css/styles.css`):**
+  - Añadido mini-diagrama estático ligero (`92×92 px` en escritorio, `76×76 px` en móvil) y línea de jugadas hasta el punto de bifurcación en cada fila de `#ov-var-list` (`.var-row-with-diagram`), respetando dinámicamente el tema de tablero (`--white-sq`/`--dark-sq`), conjunto de piezas (`getPieceImageUrl`), idioma de notación y orientación del usuario (`saveSettings()` actualiza el listado sin interrumpir el estudio activo).
+
+### Pruebas y auditoría
+- Ampliadas las pruebas unitarias en `tests/test_build_opening_data.py` y `tests/test_pipeline_and_audit.py` para `coverFen`, `previewFen`, `render_mini_board_html`, mini-diagramas en `app.js`/`styles.css` y umbrales calibrados de `jca.js`.
+
 ## [1.1.2] — 2026-12-08 (Refinamiento Análisis Táctico JCA-Stockfish, Barra de Evaluación y UX PGN)
 
 ### Nuevas funcionalidades y refinamiento (`RF-JCA-02`)

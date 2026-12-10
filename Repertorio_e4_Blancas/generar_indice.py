@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-generar_indice.py (v1.0.0)
+generar_indice.py (v1.1.3)
 ==========================
 Genera el índice global (`index.html`) detectando subcarpetas que contengan
-`index.html` y `opening_data.js`, usando las constantes de `CONST.py`.
+`index.html` y `opening_data.js`, usando las constantes de `CONST.py`, con
+diagramas de tablero a escala (`coverFen`) para cada apertura.
 """
 from __future__ import annotations
 
@@ -78,6 +79,16 @@ def discover_openings() -> list[dict[str, Any]]:
             or (compiled.get("summary") or {}).get("subtitulo")
             or "Módulo interactivo de estudio y práctica de esta apertura."
         ).strip()
+        cover_fen = str(
+            cfg.get("coverFen")
+            or compiled.get("coverFen")
+            or CONST.DEFAULT_FEN_START
+        ).strip()
+        player_side = str(
+            cfg.get("playerSide")
+            or compiled.get("playerSide")
+            or "White"
+        ).strip()
 
         title_key = name.casefold()
         if title_key in seen_titles:
@@ -99,9 +110,63 @@ def discover_openings() -> list[dict[str, Any]]:
             "name": name,
             "eco": eco,
             "description": description,
+            "coverFen": cover_fen,
+            "playerSide": player_side,
             "order": order,
         })
     return sorted(result, key=lambda x: (x["order"], x["name"].casefold()))
+
+
+def _parse_fen_grid(fen: str) -> list[list[str]]:
+    """Convierte el campo de colocación de piezas de un FEN en una matriz 8x8."""
+    placement = (fen or "").strip().split()[0] if (fen or "").strip() else ""
+    ranks = placement.split("/") if placement else []
+    if len(ranks) != 8:
+        ranks = CONST.DEFAULT_FEN_START.split()[0].split("/")
+
+    grid: list[list[str]] = []
+    valid_pieces = set("pnbrqkPNBRQK")
+    for rank_str in ranks:
+        row: list[str] = []
+        for ch in rank_str:
+            if ch.isdigit():
+                row.extend([""] * int(ch))
+            elif ch in valid_pieces:
+                row.append(ch)
+            else:
+                return _parse_fen_grid(CONST.DEFAULT_FEN_START)
+        if len(row) != 8:
+            return _parse_fen_grid(CONST.DEFAULT_FEN_START)
+        grid.append(row)
+    return grid
+
+
+def render_mini_board_html(
+    fen: str,
+    flipped: bool = False,
+    pieces_base: str = "./shared/pieces/merida-new",
+) -> str:
+    """Genera el HTML estático de un diagrama de tablero 8x8 a escala sin JS en tiempo de ejecución."""
+    grid = _parse_fen_grid(fen)
+    row_indices = range(7, -1, -1) if flipped else range(8)
+    col_indices = range(7, -1, -1) if flipped else range(8)
+    base = pieces_base.rstrip("/")
+
+    cells: list[str] = []
+    for r in row_indices:
+        for c in col_indices:
+            sq_cls = "mb-light" if (r + c) % 2 == 0 else "mb-dark"
+            piece = grid[r][c]
+            if piece:
+                color = "w" if piece.isupper() else "b"
+                ptype = piece.lower()
+                img_src = html.escape(f"{base}/{color}{ptype}.svg", quote=True)
+                inner = f'<img src="{img_src}" alt="" loading="lazy" decoding="async">'
+            else:
+                inner = ""
+            cells.append(f'<span class="mb-sq {sq_cls}">{inner}</span>')
+
+    return '<div class="mini-board" aria-hidden="true">' + "".join(cells) + "</div>"
 
 
 def build_html(openings: list[dict[str, Any]]) -> str:
@@ -113,10 +178,16 @@ def build_html(openings: list[dict[str, Any]]) -> str:
         eco = html.escape(item["eco"])
         description = html.escape(item["description"])
         eco_badge = f'<span class="eco-badge">{eco}</span>' if eco else ""
+        cover_fen = str(item.get("coverFen") or CONST.DEFAULT_FEN_START)
+        side_raw = str(item.get("playerSide") or "White").strip().casefold()
+        flipped = side_raw in {"black", "b", "negra", "negras"}
+        mini_board = render_mini_board_html(cover_fen, flipped=flipped)
 
         cards.append(f'''
         <article class="opening-card">
-          <div class="card-mark" aria-hidden="true">♟</div>
+          <a class="card-diagram" href="./{folder}/index.html" tabindex="-1" aria-hidden="true">
+            {mini_board}
+          </a>
           <div class="card-content">
             <div class="card-title-row">
               <h2>{name}</h2>
@@ -292,12 +363,13 @@ h1 {{
 }}
 .opening-grid {{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 18px;
 }}
 .opening-card {{
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 18px;
   padding: 18px;
   border: 1px solid var(--border-med);
   border-left: 3px solid var(--navy);
@@ -311,19 +383,66 @@ h1 {{
   box-shadow: var(--shadow);
   border-left-color: var(--crimson);
 }}
-.card-mark {{
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 8px;
-  background: var(--gold-dim);
-  color: var(--gold);
-  font-size: 24px;
+.card-diagram {{
+  flex: 0 0 132px;
+  width: 132px;
+  height: 132px;
+  display: block;
+  text-decoration: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border-med);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+  transition: transform 0.14s ease;
 }}
-.card-content {{ min-width: 0; flex: 1; }}
+.opening-card:hover .card-diagram {{
+  transform: scale(1.02);
+}}
+.mini-board {{
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  user-select: none;
+}}
+.mb-sq {{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}}
+.mb-light {{ background: #f0d9b5; }}
+.mb-dark {{ background: #b58863; }}
+.mb-sq img {{
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}}
+.card-content {{
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}}
+@media (max-width: 560px) {{
+  .opening-card {{
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }}
+  .card-diagram {{
+    flex: 0 0 auto;
+    width: 120px;
+    height: 120px;
+  }}
+}}
 .card-title-row {{
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
