@@ -1,4 +1,4 @@
-# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.3` Base Modular + JCA-Stockfish + Mini-diagramas)
+# Documentación técnica del sistema — Entrenador de Aperturas (`v1.1.4` Base Modular + JCA-Stockfish + UI Unificada)
 
 > **Nota:** `CONST.py` incluye `"docs"` y `"tests"` dentro de `EXCLUDED_ROOT_DIRS`. Por lo tanto, la documentación en `docs/` y las pruebas en `tests/` no interfieren con `build_opening_data.py`, `generar_indice.py` ni `verificar_proyecto.py`.
 
@@ -8,7 +8,7 @@ El sistema está diseñado como una **clase base reutilizable** para aplicacione
 
 1. **Capa de compilación y automatización (Python):** scripts de construcción, generación del catálogo raíz, auditoría y servidor local (`CONST.py`, `build_opening_data.py`, `generar_indice.py`, `verificar_proyecto.py`, `iniciar_servidor_local.py`).
 2. **Núcleo reutilizable de ajedrez en frontend (`shared/js/` — Core):** módulos ES puros y autocontenidos (`config.js`, `chess_utils.js`, `board.js`, `jca.js`, `pgn.js`, `game_viewer.js`, `chess_clock.js`, `stockfish_engine.js`, `stockfish_session.js`) que encapsulan el tablero visual, el análisis táctico JCA/SEE y Top 3 de Stockfish, los controles de navegación, la memoria interna de jugadas/subvariantes, la notación PGN, el reloj con incremento y las sesiones de juego contra Stockfish en Web Worker. **No dependen de `OPENING_DATA`, `localStorage` ni `storage.js`**, por lo que pueden copiarse o reutilizarse como base en otros proyectos (táctica, finales, visores de partidas, cursos).
-3. **Capa de aplicación de aperturas (`shared/js/storage.js` y `shared/js/app.js`):** consume `OPENING_DATA`, gestiona la persistencia en `localStorage`, las 7 vistas del entrenador (*Resumen*, *Catálogo de Variantes*, *Adivina el Movimiento*, *Memorizar Variante*, *Entrenar contra Stockfish*, *Plan Diario* y *Progreso*) y el selector de preferencias (incluyendo Modo Claro / Oscuro).
+3. **Capa de aplicación de aperturas (`shared/js/storage.js` y `shared/js/app.js`):** consume `OPENING_DATA`, gestiona la persistencia en `localStorage`, las 7 vistas del entrenador (*Estadísticas de aprendizaje*, *Catálogo de Variantes*, *Adivina el Movimiento*, *Memorizar Variante*, *Entrenar contra Stockfish*, *Plan Diario* y *Progreso*), mini-diagramas unificados en todas las listas de variantes y el selector de preferencias (incluyendo Modo Claro / Oscuro).
 
 ```mermaid
 flowchart TB

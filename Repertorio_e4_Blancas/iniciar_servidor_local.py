@@ -14,9 +14,7 @@ import datetime as dt
 import functools
 import http.server
 import logging
-import shutil
 import socketserver
-import subprocess
 import sys
 import threading
 import webbrowser
@@ -98,33 +96,10 @@ class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
     allow_reuse_address = True
 
 
-def launch_browser_window(
-    url: str,
-    width: int = CONST.WINDOW_WIDTH,
-    height: int = CONST.WINDOW_HEIGHT,
-) -> None:
-    """Abre una ventana de navegador con las dimensiones configuradas; si no es posible, usa webbrowser."""
-    for binary in CONST.CHROMIUM_BINARIES:
-        exe = shutil.which(binary)
-        if exe:
-            try:
-                subprocess.Popen(
-                    [
-                        exe,
-                        f"--app={url}",
-                        f"--window-size={width},{height}",
-                    ],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    start_new_session=True,
-                )
-                LOGGER.info(f"Navegador lanzado en modo ventana ({width}x{height} px) usando: {binary}")
-                return
-            except OSError as exc:
-                LOGGER.warning(f"No se pudo abrir {binary} con dimensiones fijas: {exc}")
-
-    LOGGER.info("Abriendo navegador predeterminado del sistema...")
-    webbrowser.open(url)
+def launch_browser_tab(url: str) -> None:
+    """Abre la aplicación en una pestaña normal del navegador predeterminado del sistema."""
+    LOGGER.info("Abriendo una pestaña normal en el navegador predeterminado del sistema...")
+    webbrowser.open(url, new=2)
 
 
 def main() -> int:
@@ -149,7 +124,7 @@ def main() -> int:
             if not args.no_browser:
                 threading.Timer(
                     0.6,
-                    lambda: launch_browser_window(url, CONST.WINDOW_WIDTH, CONST.WINDOW_HEIGHT),
+                    lambda: launch_browser_tab(url),
                 ).start()
 
             try:

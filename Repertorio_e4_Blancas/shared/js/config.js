@@ -1,10 +1,10 @@
-// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.1.3)
+// shared/js/config.js — Constantes globales de interfaz, tableros, piezas y PGN (v1.1.4)
 'use strict';
 
-const APP_VERSION = '1.1.3';
+const APP_VERSION = '1.1.4';
 
 const TAB_LABELS = {
-  overview: 'Resumen',
+  overview: 'Estadísticas de aprendizaje',
   replay: 'Catálogo de Variantes',
   variations: 'Adivina el Movimiento',
   reconstruction: 'Memorizar Variante',

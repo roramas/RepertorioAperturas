@@ -2397,9 +2397,16 @@ class JcaBoardController {
 
     this.mode = valid;
     this._syncToggleUI();
-    this.recompute();
-    if (this.onModeChange) {
-      this.onModeChange(this.mode, this.lastAnalysis);
+    if (this.mode !== JCA_MODES.NONE) {
+      if (this.onModeChange) {
+        this.onModeChange(this.mode, this.lastAnalysis);
+      }
+      this.recompute();
+    } else {
+      this.recompute();
+      if (this.onModeChange) {
+        this.onModeChange(this.mode, this.lastAnalysis);
+      }
     }
   }
 
@@ -2536,6 +2543,7 @@ class JcaBoardController {
   }
 
   reset(opts = {}) {
+    const prevMode = this.mode;
     if (opts && opts.terminateEngine) {
       this.terminateEngine();
     } else {
@@ -2557,6 +2565,9 @@ class JcaBoardController {
     this._renderStockfishLinesUI([], false);
     this._syncToggleUI();
     this._updateFeedbackUI(null);
+    if (this.onModeChange && prevMode !== JCA_MODES.NONE) {
+      this.onModeChange(this.mode, null);
+    }
   }
 
   destroy() {

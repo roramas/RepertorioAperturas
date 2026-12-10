@@ -1,4 +1,4 @@
-// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.1.3)
+// shared/js/app.js — Controlador principal de vistas y flujos de entrenamiento (v1.1.4)
 'use strict';
 
 import {
@@ -45,7 +45,7 @@ import {
 import { createVisualBoard } from './board.js';
 import { ChessGameViewer } from './game_viewer.js';
 import { StockfishTrainerSession, formatPlyLabel } from './stockfish_session.js';
-import { JcaBoardController } from './jca.js';
+import { JcaBoardController, JCA_MODES } from './jca.js';
 
 import {
   renderPgn,
@@ -148,6 +148,39 @@ function variantProgressBarHtml(pct) {
     <div class="var-pct">${safePct}%</div>`;
 }
 
+function renderVariantRowHtml({
+  varIdx,
+  onClickExpr,
+  extraClass = '',
+  includeDataIdx = false,
+  showProgress = true,
+  pct = 0,
+  flipped = false,
+  lang = 'es'
+}) {
+  const v = OPENING_DATA.variations[varIdx];
+  if (!v) return '';
+  const fallbackNode = Array.isArray(v.nodes) && v.nodes.length
+    ? v.nodes[Math.min(3, v.nodes.length - 1)]
+    : null;
+  const previewFen = v.previewFen || fallbackNode?.fen || DEFAULT_FEN_PLACEMENT;
+  const snippet = formatPreviewLineSnippet(v, lang);
+  const totalFullMoves = Math.ceil((v.moves?.length || 0) / 2);
+  const metaText = totalFullMoves > 0
+    ? `${snippet}${snippet ? ' · ' : ''}${totalFullMoves} jug.`
+    : snippet;
+  const dataAttr = includeDataIdx ? ` data-var-idx="${varIdx}"` : '';
+  const progressHtml = showProgress ? variantProgressBarHtml(pct) : '';
+  return `<div class="var-row var-row-with-diagram${extraClass}"${dataAttr} onclick="${onClickExpr}">
+    <div class="var-mini-wrap">${renderMiniBoardHtml(previewFen, flipped)}</div>
+    <div class="var-row-body">
+      <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
+      ${metaText ? `<div class="var-preview-line">${escapeHtml(metaText)}</div>` : ''}
+    </div>
+    ${progressHtml}
+  </div>`;
+}
+
 function getNextVarIdx(currentIdx) {
   const order = naturalVarOrder();
   if (!order.length) return 0;
@@ -159,28 +192,42 @@ function getNextVarIdx(currentIdx) {
 function renderOverviewContent(sumData) {
   const OD = OPENING_DATA;
   const title = OD.name || sumData.titulo || 'Opening';
-  document.getElementById('ov-name').textContent = title;
+  const ovNameEl = document.getElementById('ov-name');
+  if (ovNameEl) ovNameEl.textContent = title;
   const hNameEl = document.getElementById('h-name');
   if (hNameEl) hNameEl.textContent = title;
+  const topbarOpeningEl = document.getElementById('topbar-opening-name');
+  if (topbarOpeningEl) topbarOpeningEl.textContent = title;
   document.title = `Entrenador de Aperturas v${APP_VERSION} · ${title}`;
-  if (sumData.subtitulo) {
-    document.getElementById('ov-subtitle').textContent = sumData.subtitulo;
+
+  const ovSubtitleEl = document.getElementById('ov-subtitle');
+  if (ovSubtitleEl && sumData.subtitulo) {
+    ovSubtitleEl.textContent = sumData.subtitulo;
   }
 
-  const cleanTags = (OD.tags || []).filter(t => !/^ECO\b/i.test(String(t).trim()));
-  document.getElementById('ov-tags').innerHTML = cleanTags.map(t => `<span class="tag tag-gold">${escapeHtml(t)}</span>`).join('');
+  const ovTagsEl = document.getElementById('ov-tags');
+  if (ovTagsEl) {
+    const cleanTags = (OD.tags || []).filter(t => !/^ECO\b/i.test(String(t).trim()));
+    ovTagsEl.innerHTML = cleanTags.map(t => `<span class="tag tag-gold">${escapeHtml(t)}</span>`).join('');
+  }
 
   const lineEl = document.getElementById('ov-line-mastery');
   if (lineEl) {
     const d = loadData();
+    const flipped = userSide() === 'black';
+    const lang = getNotationLang();
     lineEl.innerHTML = naturalVarOrder().map(({ i }) => {
-      const v = OD.variations[i];
       const pct = getVariantMasteryPct(d, i);
       const isMastered = pct >= 100;
-      return `<div class="var-row${isMastered ? ' mastered' : ''}" onclick="showTab('replay');setTimeout(()=>ovOpenVar(${i}),40)">
-        <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-        ${variantProgressBarHtml(pct)}
-      </div>`;
+      return renderVariantRowHtml({
+        varIdx: i,
+        onClickExpr: `showTab('replay');setTimeout(()=>ovOpenVar(${i}),40)`,
+        extraClass: isMastered ? ' mastered' : '',
+        showProgress: true,
+        pct,
+        flipped,
+        lang
+      });
     }).join('');
   }
 }
@@ -209,7 +256,12 @@ function ensureOvJca() {
         mountContainerEl: rightColEl,
         evalBarBoardOuterEl: boardOuterEl,
         groupName: 'jca-ov-mode',
-        getNotationLang
+        getNotationLang,
+        onModeChange: (mode) => {
+          if (ovViewer) {
+            ovViewer.setSuppressPgnBoardAnnotations(mode !== JCA_MODES.NONE);
+          }
+        }
       });
     }
   }
@@ -220,6 +272,7 @@ function ovSyncJca(state) {
   const jca = ensureOvJca();
   if (!jca) return;
   if (ovViewer) {
+    ovViewer.setSuppressPgnBoardAnnotations(jca.isEnabled());
     jca.setBoardController(ovViewer.getBoardController());
   }
   jca.updatePosition(state);
@@ -232,6 +285,7 @@ function ensureOvViewer() {
       pgnContainerId: 'ov-pgn',
       flipped: userSide() === 'black',
       locked: true,
+      suppressPgnBoardAnnotations: Boolean(ovJca && ovJca.isEnabled()),
       getNotationLang,
       getPieceImageUrl,
       isDrawingEnabled: isBoardDrawingEnabled,
@@ -248,26 +302,17 @@ function renderReplayVarList() {
   const flipped = userSide() === 'black';
   const lang = getNotationLang();
   listEl.innerHTML = naturalVarOrder().map(({ i }) => {
-    const v = OPENING_DATA.variations[i];
     const pct = getVariantMasteryPct(d, i);
     const isMastered = pct >= 100;
-    const fallbackNode = Array.isArray(v.nodes) && v.nodes.length
-      ? v.nodes[Math.min(3, v.nodes.length - 1)]
-      : null;
-    const previewFen = v.previewFen || fallbackNode?.fen || DEFAULT_FEN_PLACEMENT;
-    const snippet = formatPreviewLineSnippet(v, lang);
-    const totalFullMoves = Math.ceil((v.moves?.length || 0) / 2);
-    const metaText = totalFullMoves > 0
-      ? `${snippet}${snippet ? ' · ' : ''}${totalFullMoves} jug.`
-      : snippet;
-    return `<div class="var-row var-row-with-diagram${isMastered ? ' mastered' : ''}" onclick="ovOpenVar(${i})">
-      <div class="var-mini-wrap">${renderMiniBoardHtml(previewFen, flipped)}</div>
-      <div class="var-row-body">
-        <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-        ${metaText ? `<div class="var-preview-line">${escapeHtml(metaText)}</div>` : ''}
-      </div>
-      ${variantProgressBarHtml(pct)}
-    </div>`;
+    return renderVariantRowHtml({
+      varIdx: i,
+      onClickExpr: `ovOpenVar(${i})`,
+      extraClass: isMastered ? ' mastered' : '',
+      showProgress: true,
+      pct,
+      flipped,
+      lang
+    });
   }).join('');
 }
 
@@ -305,6 +350,7 @@ function ovLoadVar(idx) {
   const jca = ensureOvJca();
   if (jca) jca.reset();
   const viewer = ensureOvViewer();
+  viewer.setSuppressPgnBoardAnnotations(false);
   viewer.loadLine({
     moves: v ? v.moves : [],
     nodes: v ? (v.nodes || []) : [],
@@ -377,9 +423,12 @@ const RECALL_TARGET = PRACTICE_DEFAULTS.recallTarget;
 let vtS = { varIdx: 0, chess: null, correct: 0, wrong: 0, iboard: null, hintState: null, positions: [], posIdx: 0, sessionDone: false };
 
 function renderVariationsList() {
+  const listEl = document.getElementById('vt-list');
+  if (!listEl) return;
   const d = loadData();
-  document.getElementById('vt-list').innerHTML = naturalVarOrder().map(({ i }) => {
-    const v = OPENING_DATA.variations[i];
+  const flipped = userSide() === 'black';
+  const lang = getNotationLang();
+  listEl.innerHTML = naturalVarOrder().map(({ i }) => {
     const pct = getVariantMasteryPct(d, i);
     const rr = d.recallResults && d.recallResults[i];
     let extraClass = '';
@@ -388,10 +437,16 @@ function renderVariationsList() {
     } else if (rr && rr.correct <= 3) {
       extraClass = ' rc-fail';
     }
-    return `<div class="var-row${extraClass}" data-var-idx="${i}" onclick="recallStart(${i})">
-      <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-      ${variantProgressBarHtml(pct)}
-    </div>`;
+    return renderVariantRowHtml({
+      varIdx: i,
+      onClickExpr: `recallStart(${i})`,
+      extraClass,
+      includeDataIdx: true,
+      showProgress: true,
+      pct,
+      flipped,
+      lang
+    });
   }).join('');
 }
 
@@ -597,9 +652,12 @@ function recallUpdateStats() {
 let rcS = { varIdx: 0, chess: null, moveIdx: 0, iboard: null, hintState: null, correct: 0, wrong: 0, sessionToken: 0 };
 
 function renderReconstructionList() {
+  const listEl = document.getElementById('rc-var-list');
+  if (!listEl) return;
   const d = loadData();
-  document.getElementById('rc-var-list').innerHTML = naturalVarOrder().map(({ i }) => {
-    const v = OPENING_DATA.variations[i];
+  const flipped = userSide() === 'black';
+  const lang = getNotationLang();
+  listEl.innerHTML = naturalVarOrder().map(({ i }) => {
     const pct = getVariantMasteryPct(d, i);
     const res = d.rcResults && d.rcResults[i];
     let extraClass = '';
@@ -608,10 +666,16 @@ function renderReconstructionList() {
     } else if (res && res.pct <= 30) {
       extraClass = ' rc-fail';
     }
-    return `<div class="var-row${extraClass}" data-var-idx="${i}" onclick="rcStart(${i})">
-      <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-      ${variantProgressBarHtml(pct)}
-    </div>`;
+    return renderVariantRowHtml({
+      varIdx: i,
+      onClickExpr: `rcStart(${i})`,
+      extraClass,
+      includeDataIdx: true,
+      showProgress: true,
+      pct,
+      flipped,
+      lang
+    });
   }).join('');
 }
 
@@ -829,12 +893,16 @@ function ensureSfSession() {
 function renderStockfishList() {
   const listEl = document.getElementById('sf-var-list');
   if (!listEl) return;
-  listEl.innerHTML = naturalVarOrder().map(({ i }) => {
-    const v = OPENING_DATA.variations[i];
-    return `<div class="var-row" data-var-idx="${i}" onclick="sfSelectVar(${i})">
-      <div class="var-name"><strong>${escapeHtml(v.name)}</strong>${ecoPillHtml(v.eco)}</div>
-    </div>`;
-  }).join('');
+  const flipped = userSide() === 'black';
+  const lang = getNotationLang();
+  listEl.innerHTML = naturalVarOrder().map(({ i }) => renderVariantRowHtml({
+    varIdx: i,
+    onClickExpr: `sfSelectVar(${i})`,
+    includeDataIdx: true,
+    showProgress: false,
+    flipped,
+    lang
+  })).join('');
 }
 
 function initStockfish() {
@@ -1529,6 +1597,12 @@ function saveSettings() {
     } else {
       initReplay();
     }
+  } else if (activeTab === 'variations') {
+    renderVariationsList();
+  } else if (activeTab === 'reconstruction') {
+    renderReconstructionList();
+  } else if (activeTab === 'stockfish') {
+    renderStockfishList();
   } else if (activeTab === 'overview' || activeTab === 'daily' || activeTab === 'progress') {
     TAB_INIT[activeTab]();
   }

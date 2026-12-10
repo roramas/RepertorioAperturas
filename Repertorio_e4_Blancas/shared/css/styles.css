@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════
-   CHESS OPENING TRAINER — Design System (v1.1.3)
+   CHESS OPENING TRAINER — Design System (v1.1.4)
    Raúl Oramas Bustillos
 ══════════════════════════════════════════════ */
 
@@ -52,7 +52,7 @@
   --white-sq:             #f0d9b5;
   --dark-sq:              #b58863;
   --sq:                   58px;
-  --board-max:            min(480px, calc(100vh - 230px));
+  --board-max:            min(480px, calc(100vh - 230px), 100%);
 
   /* Shape */
   --radius-sm:            2px;
@@ -333,9 +333,9 @@ a {
 }
 
 .sidebar-brand {
-  padding: 0 20px 24px;
+  padding: 0 18px 16px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .sidebar-brand-top {
@@ -348,6 +348,27 @@ a {
 .sidebar-brand-title-block {
   flex: 1;
   min-width: 0;
+}
+
+.sidebar-logo-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--radius-lg);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.sidebar-logo-btn:hover {
+  opacity: 0.92;
+}
+
+.sidebar-logo-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .brand-wordmark {
@@ -369,11 +390,23 @@ a {
 }
 
 .brand-logo {
-  width: 170px;
-  max-width: 100%;
+  width: 100%;
+  max-width: 196px;
   height: auto;
   display: block;
-  margin-bottom: 12px;
+  margin: 0;
+  object-fit: contain;
+}
+
+:root[data-ui-theme="dark"] .sidebar-logo-btn {
+  background: #f8fafc;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.35);
+}
+
+.sidebar-primary-nav {
+  padding: 0 12px 10px;
 }
 
 .brand-subtitle {
@@ -1027,7 +1060,7 @@ blockquote,
 /* ── 10. Chessboard & Workspace Layout (Control Unificado de Tamaño) ── */
 .board-workspace-grid {
   display: grid !important;
-  grid-template-columns: minmax(320px, var(--board-max)) minmax(320px, 1fr) !important;
+  grid-template-columns: minmax(260px, var(--board-max)) minmax(280px, 1fr) !important;
   gap: 1.5rem !important;
   align-items: start !important;
 }
@@ -1929,7 +1962,7 @@ blockquote,
 
 @media (max-width: 1024px) {
   .board-workspace-grid {
-    grid-template-columns: minmax(280px, 440px) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(240px, min(440px, calc(100vh - 220px))) minmax(0, 1fr) !important;
     gap: 1.15rem !important;
   }
   .board-col,
@@ -1937,7 +1970,7 @@ blockquote,
   .board-controls,
   .chessboard,
   .cg-wrap-board {
-    max-width: 440px !important;
+    max-width: min(440px, calc(100vh - 220px), 100%) !important;
   }
 }
 
@@ -1952,11 +1985,13 @@ blockquote,
   .app-shell.sidebar-collapsed .sidebar { transform: none; pointer-events: auto; }
   .sidebar-hamburger { display: flex; }
   .sidebar-brand-top { flex-direction: row; align-items: center; }
-  .sidebar-brand { padding-bottom: 12px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
-  .sidebar-brand .brand-wordmark img.brand-logo { max-width: 64px; height: auto; }
+  .sidebar-brand { padding: 10px 16px 12px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  .sidebar-brand .sidebar-logo-btn { width: auto; max-width: 176px; }
+  .sidebar-brand img.brand-logo { max-width: 156px; height: auto; }
   .sidebar-collapsible { display: none; flex-direction: column; flex: 1; }
   .sidebar-collapsible.open { display: flex; }
-  .sidebar-collapsible .sidebar-stats { margin-top: 12px; }
+  .sidebar-collapsible .sidebar-primary-nav { padding-top: 10px; }
+  .sidebar-collapsible .sidebar-stats { margin-top: 2px; }
 
   .main-content { margin-left: 0; }
   .main         { margin-left: 0; width: 100%; padding: 20px; }
@@ -1972,7 +2007,11 @@ blockquote,
     gap: 1rem !important;
   }
 
-  .board-col,
+  .board-col {
+    margin: 0 auto;
+    max-width: min(520px, calc(100vh - 220px), 100%) !important;
+    width: 100% !important;
+  }
   .board-outer,
   .board-controls,
   .chessboard,
@@ -2397,6 +2436,20 @@ blockquote,
 .help-tooltip-wrap:focus-within .help-tooltip-bubble,
 .help-tooltip-wrap.is-open .help-tooltip-bubble {
   display: block;
+}
+
+:root[data-ui-theme="dark"] .help-tooltip-btn:hover,
+:root[data-ui-theme="dark"] .help-tooltip-btn:focus {
+  background: #3b82f6;
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+
+:root[data-ui-theme="dark"] .help-tooltip-bubble {
+  background: #020617;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.72);
 }
 
 /* ── 18. Panel de Análisis JCA y Stockfish Top 3 (RF-JCA-01) ── */
@@ -2864,7 +2917,7 @@ blockquote,
   }
 }
 
-/* ── Mini-diagramas en el Catálogo de Variantes (v1.1.3) ── */
+/* ── Mini-diagramas unificados en listas de variantes (v1.1.3 / RF-UI-05 v1.1.4) ── */
 .var-row-with-diagram {
   padding: 10px 14px;
   gap: 14px;

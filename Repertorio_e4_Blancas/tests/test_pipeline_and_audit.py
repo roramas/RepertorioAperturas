@@ -310,17 +310,30 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
             self.assertLess(sf_pos, daily_pos, f"Stockfish debe ir dentro de Práctica antes de Plan Diario en {folder}")
             self.assertNotIn('id="pset-alpha"', html_doc)
             self.assertNotIn("Jugadas de la sesión (temporal)", html_doc)
+            self.assertNotIn("1800×1600", html_doc)
+            self.assertNotIn("Configurar sesión", html_doc)
+            self.assertNotIn('id="ov-subtitle"', html_doc)
+            self.assertNotIn('id="ov-tags"', html_doc)
             self.assertEqual(html_doc.count('class="active-variant-header"'), 4)
+
+            ov_pos = html_doc.find('data-tab="overview"')
+            stats_pos = html_doc.find('class="sidebar-stats"')
+            replay_pos = html_doc.find('data-tab="replay"')
+            self.assertGreater(ov_pos, -1)
+            self.assertLess(ov_pos, stats_pos, f"Estadísticas de aprendizaje debe ir debajo del logo antes de Dominio/Racha en {folder}")
+            self.assertLess(ov_pos, replay_pos, f"Estadísticas de aprendizaje debe ir fuera de Estudio en {folder}")
 
             for marker in (
                 "Entrenar contra Stockfish",
                 "🏠",
-                "📋",
+                "📊",
                 "📚",
                 "🎯",
                 "📚 Catálogo de Variantes",
-                "📋 Resumen",
+                "📊 Estadísticas de aprendizaje",
                 "📅 Plan Diario",
+                "⚙ Configurar entrenamiento",
+                "entrenador_aperturas_logo.png",
                 'id="view-stockfish"',
                 'id="sf-list-view"',
                 'id="sf-play-view"',
@@ -425,7 +438,7 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
         self.assertIn("el.scrollTo({ top: 0, behavior: 'auto' });", pgn_js)
 
         app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("import { JcaBoardController } from './jca.js';", app_js)
+        self.assertIn("import { JcaBoardController, JCA_MODES } from './jca.js';", app_js)
         self.assertIn("groupName: 'jca-ov-mode'", app_js)
         self.assertIn("mountContainerEl: rightColEl", app_js)
         self.assertIn("evalBarBoardOuterEl: boardOuterEl", app_js)
@@ -504,6 +517,56 @@ class TestFrontendStaticIntegrity(unittest.TestCase):
             ".var-preview-line",
         ):
             self.assertIn(selector, styles_css)
+
+    def test_v114_unified_variant_mini_diagrams_across_all_modules(self) -> None:
+        app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("function renderVariantRowHtml(", app_js)
+        # Las 5 listas de variantes deben delegar en renderVariantRowHtml
+        self.assertGreaterEqual(app_js.count("renderVariantRowHtml("), 6)
+
+        sf_start = app_js.index("function renderStockfishList()")
+        sf_end = app_js.index("function initStockfish()")
+        sf_fn = app_js[sf_start:sf_end]
+        self.assertIn("renderVariantRowHtml(", sf_fn)
+        self.assertIn("showProgress: false", sf_fn)
+        self.assertNotIn("getVariantMasteryPct", sf_fn)
+
+        save_start = app_js.index("function saveSettings()")
+        save_end = app_js.index("function doReset()")
+        save_fn = app_js[save_start:save_end]
+        for refresh_call in (
+            "renderReplayVarList()",
+            "renderVariationsList()",
+            "renderReconstructionList()",
+            "renderStockfishList()",
+        ):
+            self.assertIn(refresh_call, save_fn)
+
+    def test_v114_rf_ui_08_suppresses_pgn_board_annotations_when_engine_active(self) -> None:
+        viewer_js = (PROJECT_ROOT / "shared" / "js" / "game_viewer.js").read_text(encoding="utf-8")
+        for token in (
+            "suppressPgnBoardAnnotations",
+            "setSuppressPgnBoardAnnotations(",
+            "getSuppressPgnBoardAnnotations()",
+            "_resolveCurrentDisplayAndExtras()",
+        ):
+            self.assertIn(token, viewer_js)
+
+        jca_js = (PROJECT_ROOT / "shared" / "js" / "jca.js").read_text(encoding="utf-8")
+        self.assertIn("this.onModeChange(this.mode, this.lastAnalysis);", jca_js)
+        self.assertIn("this.onModeChange(this.mode, null);", jca_js)
+
+        app_js = (PROJECT_ROOT / "shared" / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("ovViewer.setSuppressPgnBoardAnnotations(mode !== JCA_MODES.NONE)", app_js)
+        self.assertIn("viewer.setSuppressPgnBoardAnnotations(false);", app_js)
+
+        styles_css = (PROJECT_ROOT / "shared" / "css" / "styles.css").read_text(encoding="utf-8")
+        self.assertIn(':root[data-ui-theme="dark"] .help-tooltip-bubble', styles_css)
+        self.assertIn(':root[data-ui-theme="dark"] .sidebar-logo-btn', styles_css)
+
+        server_py = (PROJECT_ROOT / "iniciar_servidor_local.py").read_text(encoding="utf-8")
+        self.assertIn("webbrowser.open(url, new=2)", server_py)
+        self.assertNotIn("--window-size=", server_py)
 
 
 if __name__ == "__main__":

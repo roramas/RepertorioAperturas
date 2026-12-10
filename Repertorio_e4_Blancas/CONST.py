@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-CONST.py — Constantes globales y rutas centralizadas (v1.1.3)
+CONST.py — Constantes globales y rutas centralizadas (v1.1.4)
 =============================================================
 Única fuente de verdad para los scripts Python del Entrenador de Aperturas:
 - `iniciar_servidor_local.py`
@@ -31,7 +31,7 @@ SHARED_PIECES_DIR: Path = SHARED_DIR / "pieces"
 # ---------------------------------------------------------------------------
 # Versión de la aplicación
 # ---------------------------------------------------------------------------
-FALLBACK_VERSION: str = "1.1.3"
+FALLBACK_VERSION: str = "1.1.4"
 
 
 def get_app_version() -> str:

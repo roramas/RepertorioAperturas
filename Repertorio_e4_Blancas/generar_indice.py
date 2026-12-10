@@ -297,6 +297,32 @@ body {{
 .topbar-strip-inner strong {{ color: var(--navy); }}
 .page {{ width: min(1120px, 92%); margin: 0 auto; padding: 34px 0 36px; }}
 header {{ margin-bottom: 26px; }}
+.catalog-header-brand {{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}}
+.catalog-logo-wrap {{
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+}}
+.catalog-logo {{
+  width: auto;
+  max-width: 240px;
+  height: 58px;
+  display: block;
+  object-fit: contain;
+}}
+:root[data-ui-theme="dark"] .catalog-logo-wrap {{
+  background: #f8fafc;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.35);
+}}
 .eyebrow {{
   display: inline-flex;
   align-items: center;
@@ -539,7 +565,11 @@ code {{ color: var(--gold); font-weight: 700; }}
 </div>
 <main class="page">
 <header>
-  <div class="eyebrow">Entrenador de Aperturas</div>
+  <div class="catalog-header-brand">
+    <div class="catalog-logo-wrap">
+      <img class="catalog-logo" src="./shared/imgs/entrenador_aperturas_logo.png" alt="Entrenador de Aperturas">
+    </div>
+  </div>
   <h1>Catálogo de Aperturas</h1>
   <div class="title-rule"></div>
   <div class="intro-banner">

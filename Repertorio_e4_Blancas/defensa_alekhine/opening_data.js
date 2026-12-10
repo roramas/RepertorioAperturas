@@ -1,4 +1,4 @@
-// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.3)
+// opening_data.js — generado automáticamente por build_opening_data.py (v1.1.4)
 // No editar manualmente: volver a ejecutar el generador.
 const OPENING_DATA = {
   "name": "Alekhine Defense",

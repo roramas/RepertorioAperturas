@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Entrenador de Aperturas v1.1.3</title>
+  <title>Entrenador de Aperturas v1.1.4</title>
   <link rel="icon" href="../shared/imgs/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../shared/imgs/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../shared/imgs/favicon-16.png">
@@ -25,10 +25,10 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-brand-top">
-          <div class="sidebar-brand-title-block" onclick="showTab('overview')" style="cursor:pointer">
-            <div class="brand-subtitle">Entrenador de Aperturas v1.1.3</div>
-            <div class="brand-opening-name" id="h-name">Sicilian Defense</div>
-          </div>
+          <button type="button" class="sidebar-logo-btn" onclick="showTab('overview')"
+            aria-label="Entrenador de Aperturas — Estadísticas de aprendizaje">
+            <img class="brand-logo" src="../shared/imgs/entrenador_aperturas_logo.png" alt="Entrenador de Aperturas">
+          </button>
           <button class="sidebar-hamburger" id="sidebar-hamburger" onclick="toggleMobileSidebar()"
             aria-label="Alternar menú">
             <span></span><span></span><span></span>
@@ -37,6 +37,12 @@
       </div>
 
       <div class="sidebar-collapsible" id="sidebar-collapsible">
+        <div class="sidebar-primary-nav">
+          <button class="nav-item active" data-tab="overview" onclick="showTab('overview')">
+            <span class="nav-icon">📊</span> Estadísticas de aprendizaje
+          </button>
+        </div>
+
         <div class="sidebar-stats">
           <div class="sidebar-stat">
             <span class="sidebar-stat-val" id="h-mastery">0%</span>
@@ -55,9 +61,6 @@
           </a>
 
           <div class="nav-section-label u-inline-1">Estudio</div>
-          <button class="nav-item active" data-tab="overview" onclick="showTab('overview')">
-            <span class="nav-icon">📋</span> Resumen
-          </button>
           <button class="nav-item" data-tab="replay" onclick="showTab('replay')">
             <span class="nav-icon">📚</span> Catálogo de Variantes
           </button>
@@ -96,9 +99,6 @@
           <button class="sidebar-footer-btn" onclick="openModal('modal-settings')">
             ⚙ Configuración
           </button>
-          <div class="sidebar-res-note">
-            🖥 Resolución mínima recomendada: <strong>1800×1600 px</strong>
-          </div>
         </div>
       </div>
     </aside>
@@ -118,31 +118,29 @@
               ☰ Menú
             </button>
             <div class="topbar-breadcrumb">
-              <span class="crumb-root">Entrenador de Aperturas v1.1.3</span>
+              <span class="crumb-root" id="topbar-opening-name">Sicilian Defense</span>
               <span class="crumb-sep">›</span>
-              <span class="crumb-active" id="topbar-tab-label">Resumen</span>
+              <span class="crumb-active" id="topbar-tab-label">Estadísticas de aprendizaje</span>
             </div>
           </div>
           <div class="topbar-actions">
             <a class="btn btn-ghost btn-sm" href="../index.html" title="Regresar al catálogo principal de aperturas">🏠
               Catálogo Principal</a>
             <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('replay')">📚 Catálogo de Variantes</button>
-            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('overview')">📋 Resumen</button>
+            <button class="btn btn-ghost btn-sm hide-mobile" onclick="showTab('overview')">📊 Estadísticas de aprendizaje</button>
             <button class="btn btn-primary btn-sm" onclick="showTab('daily')">📅 Plan Diario</button>
           </div>
         </div>
       </div>
 
       <!-- ══════════════════════════════════════════════
-     PESTAÑA: RESUMEN (DOMINIO DEL REPERTORIO Y LÍNEAS)
+     PESTAÑA: ESTADÍSTICAS DE APRENDIZAJE (DOMINIO DEL REPERTORIO Y LÍNEAS)
 ══════════════════════════════════════════════ -->
       <section class="view active" id="view-overview">
         <div class="view-inner">
           <div class="u-inline-8">
-            <div class="section-eye" id="ov-subtitle">Sistema de Aperturas de Ajedrez</div>
             <div class="section-title"><span id="ov-name">Sicilian Defense</span></div>
             <div class="page-title-rule"></div>
-            <div class="u-inline-9" id="ov-tags"></div>
           </div>
 
           <!-- Dominio General del Repertorio -->
@@ -507,7 +505,7 @@
                 </div>
 
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
-                  <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="sfOpenConfigModal()">⚙ Configurar sesión</button>
+                  <button type="button" class="btn btn-primary" style="flex:1;justify-content:center" onclick="sfOpenConfigModal()">⚙ Configurar entrenamiento</button>
                   <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="sfFinish()">■ Finalizar</button>
                 </div>
               </div>
@@ -813,9 +811,8 @@
       </div>
       <div class="modal-scroll-body">
         <div class="guide-item">
-          <div class="guide-item-title">📋 Resumen</div>
-          <p>Muestra el dominio general del repertorio y el progreso individual por cada línea seleccionada para
-            estudio.</p>
+          <div class="guide-item-title">📊 Estadísticas de aprendizaje</div>
+          <p>Muestra el dominio general del repertorio y el progreso individual por cada variante del repertorio seleccionado.</p>
         </div>
         <div class="guide-item">
           <div class="guide-item-title">📚 Catálogo de Variantes</div>
@@ -843,9 +840,9 @@
             de precisión, control manual de líneas dominadas y logros desbloqueables.</p>
         </div>
         <div class="guide-item">
-          <div class="guide-item-title">🖥 Requisitos de Visualización</div>
-          <p>Para una visualización óptima del tablero interactivo, la notación PGN y los paneles laterales de forma
-            simultánea, se recomienda una <strong>resolución recomendada de pantalla de 1800×1600 px</strong>.</p>
+          <div class="guide-item-title">🖥 Visualización adaptable</div>
+          <p>La interfaz se adapta automáticamente al tamaño disponible de la ventana del navegador en computadora o
+            tablet, conservando la proporción cuadrada del tablero.</p>
         </div>
       </div>
       <div style="margin-top:16px;text-align:right">

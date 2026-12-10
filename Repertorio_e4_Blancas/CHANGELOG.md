@@ -2,6 +2,32 @@
 
 Todos los cambios relevantes del proyecto se documentan en este archivo.
 
+## [1.1.4] — 2026-12-09 (Mejoras de Interfaz de Usuario, Mini-diagramas Unificados y Control PGN en Análisis)
+
+### Ventana adaptable, identidad visual y legibilidad (`RF-UI-01`, `RF-UI-02`, `RF-UI-03`, `RF-UI-04`)
+- **Ventana inicial adaptable (`iniciar_servidor_local.py`, `shared/css/styles.css`):**
+  - Eliminado el lanzamiento forzado `--app` / `--window-size=1800,1600`; ahora `iniciar_servidor_local.py` abre una pestaña normal en el navegador predeterminado (`webbrowser.open(url, new=2)`).
+  - Retiradas las notas obsoletas de resolución mínima `1800×1600 px` del sidebar y de la *Guía de Uso*, y refinado el ajuste adaptable del tablero (`--board-max`, `.board-workspace-grid`) para escritorio y tablet conservando proporción `1:1`.
+- **Logotipo corporativo unificado (`shared/imgs/entrenador_aperturas_logo.png`):**
+  - Incorporado en la esquina superior izquierda del sidebar (reemplazando el bloque de texto de aplicación/versión/apertura) y en el encabezado del Catálogo Principal (`generar_indice.py` -> `index.html`), con contenedor de contraste automático en modo oscuro.
+  - El breadcrumb de la barra superior muestra el nombre de la apertura activa para conservar contexto en todos los módulos.
+- **Contraste de tooltips en modo oscuro (`shared/css/styles.css`):**
+  - Corregidos `.help-tooltip-bubble` y `.help-tooltip-btn:hover/:focus` bajo `:root[data-ui-theme="dark"]` para legibilidad óptima en ambos temas.
+- **Acción de configuración en Stockfish:**
+  - Renombrado el botón **⚙ Configurar sesión** a **⚙ Configurar entrenamiento**.
+
+### Reorganización y simplificación de «Estadísticas de aprendizaje» (`RF-UI-06`, `RF-UI-07`)
+- **Renombre y nueva ubicación:** *Resumen* pasa a llamarse **Estadísticas de aprendizaje** (`shared/js/config.js`, sidebar, topbar y *Guía de Uso*) y se ubica como acceso general inmediatamente debajo del logotipo (antes de `Dominio / Racha`, fuera de *Estudio*).
+- **Encabezado limpio:** retirados `#ov-subtitle` (texto descriptivo en rojo) y `#ov-tags` (etiquetas) de `#view-overview`, manteniendo intacto `resumen_apertura.txt` para el Catálogo Principal y versiones futuras.
+
+### Mini-diagramas unificados en todas las listas de variantes (`RF-UI-05`)
+- Centralizado el renderizador `renderVariantRowHtml()` en `shared/js/app.js` para mostrar el mini-tablero representativo (`previewFen`) y la línea de apertura en **Estadísticas de aprendizaje**, **Catálogo de Variantes**, **Adivina el Movimiento**, **Memorizar Variante** y **Entrenar contra Stockfish** (este último sin barra de dominio, respetando su aislamiento estadístico), con actualización en vivo desde `saveSettings()`.
+
+### Control dinámico de anotaciones PGN en el tablero con motor activo (`RF-UI-08`)
+- Añadido `setSuppressPgnBoardAnnotations()` en `shared/js/game_viewer.js` y conectado con `JcaBoardController.onModeChange` (`shared/js/jca.js`, `shared/js/app.js`):
+  - Con *Analizar Posición* en **ON**, se ocultan en el tablero las anotaciones gráficas del PGN (`[%csl]`, `[%cal]`, `[%cnl]`) y los badges/colores NAG de casilla, **manteniendo visibles los símbolos NAG y comentarios en la lista de jugadas PGN (`#ov-pgn`)**.
+  - Con el motor en **OFF** (o al cambiar de variante), las marcas PGN reaparecen intactas sin modificar los archivos `.pgn` ni `opening_data.js`.
+
 ## [1.1.3] — 2026-12-09 (Calibración Stockfish vs. Lichess y Diagramas a Escala en Ambos Catálogos)
 
 ### Calibración empírica de la escala de evaluación (`RF-v1.1.3` — Etapas 1 y 2)

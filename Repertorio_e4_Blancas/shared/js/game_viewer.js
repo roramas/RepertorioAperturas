@@ -31,6 +31,7 @@ class ChessGameViewer {
     this.piecesBasePath = options.piecesBasePath;
     this.pieceSet = options.pieceSet;
     this.onStateChange = typeof options.onStateChange === 'function' ? options.onStateChange : null;
+    this.suppressPgnBoardAnnotations = Boolean(options.suppressPgnBoardAnnotations);
 
     // Memoria interna de la línea activa
     this.moves = [];
@@ -73,15 +74,51 @@ class ChessGameViewer {
         pieceSet: this.pieceSet
       });
     } else {
-      this.boardCtrl.setOrientation(this.orientation);
+      if (this.boardCtrl.getFlipped() !== (this.orientation === 'black')) {
+        this.boardCtrl.setOrientation(this.orientation);
+      }
       this.boardCtrl.setPosition(chessInstance, {
-        lastMove: extras.lastMove,
+        lastMove: extras.lastMove ?? null,
         lastMoveBrush: extras.lastMoveBrush || 'default',
         lastMoveBadge: extras.lastMoveBadge || '',
         shapes: extras.shapes || [],
-        clearUserShapes: true
+        clearUserShapes: extras.clearUserShapes !== false
       });
     }
+  }
+
+  _resolveCurrentDisplayAndExtras() {
+    if (!this.mainChess) this.mainChess = new this.ChessCtor();
+
+    let displayChess = this.mainChess;
+    let extraShapes = [];
+    let lmBrush = 'default';
+    let lmBadge = '';
+
+    if (
+      this.subvar &&
+      this.nodes[this.subvar.branchAt]?.subvariations?.[this.subvar.subIdx]
+    ) {
+      const sv = this.nodes[this.subvar.branchAt].subvariations[this.subvar.subIdx];
+      displayChess = chessAt(this.moves, this.subvar.branchAt, this.ChessCtor);
+      for (let k = 0; k <= this.subvar.subMoveIdx && k < sv.moves.length; k++) {
+        if (!displayChess.move(sv.moves[k], { sloppy: true })) break;
+      }
+      if (!this.suppressPgnBoardAnnotations) {
+        extraShapes = pgnNodeShapes(sv.nodes || [], this.subvar.subMoveIdx);
+        lmBrush = pgnLastMoveBrush(sv.nodes || [], this.subvar.subMoveIdx);
+        lmBadge = pgnLastMoveBadge(sv.nodes || [], this.subvar.subMoveIdx);
+      }
+    } else {
+      this.subvar = null;
+      if (!this.suppressPgnBoardAnnotations) {
+        extraShapes = pgnNodeShapes(this.nodes, this.moveIdx - 1);
+        lmBrush = pgnLastMoveBrush(this.nodes, this.moveIdx - 1);
+        lmBadge = pgnLastMoveBadge(this.nodes, this.moveIdx - 1);
+      }
+    }
+
+    return { displayChess, extraShapes, lmBrush, lmBadge };
   }
 
   _syncMainChessToMoveIdx() {
@@ -99,41 +136,23 @@ class ChessGameViewer {
   }
 
   refresh() {
-    if (!this.mainChess) this.mainChess = new this.ChessCtor();
-
-    let displayChess = this.mainChess;
-    let extraShapes = [];
-    let lmBrush = 'default';
-    let lmBadge = '';
-
-    if (
-      this.subvar &&
-      this.nodes[this.subvar.branchAt]?.subvariations?.[this.subvar.subIdx]
-    ) {
-      const sv = this.nodes[this.subvar.branchAt].subvariations[this.subvar.subIdx];
-      displayChess = chessAt(this.moves, this.subvar.branchAt, this.ChessCtor);
-      for (let k = 0; k <= this.subvar.subMoveIdx && k < sv.moves.length; k++) {
-        if (!displayChess.move(sv.moves[k], { sloppy: true })) break;
-      }
-      extraShapes = pgnNodeShapes(sv.nodes || [], this.subvar.subMoveIdx);
-      lmBrush = pgnLastMoveBrush(sv.nodes || [], this.subvar.subMoveIdx);
-      lmBadge = pgnLastMoveBadge(sv.nodes || [], this.subvar.subMoveIdx);
-    } else {
-      this.subvar = null;
-      extraShapes = pgnNodeShapes(this.nodes, this.moveIdx - 1);
-      lmBrush = pgnLastMoveBrush(this.nodes, this.moveIdx - 1);
-      lmBadge = pgnLastMoveBadge(this.nodes, this.moveIdx - 1);
-    }
+    const {
+      displayChess,
+      extraShapes,
+      lmBrush,
+      lmBadge
+    } = this._resolveCurrentDisplayAndExtras();
 
     this.displayChess = displayChess;
     const hist = displayChess.history({ verbose: true });
     const lastMv = hist[hist.length - 1];
 
     this._ensureBoard(displayChess, {
-      lastMove: lastMv ? [lastMv.from, lastMv.to] : undefined,
+      lastMove: lastMv ? [lastMv.from, lastMv.to] : null,
       lastMoveBrush: lmBrush,
       lastMoveBadge: lmBadge,
-      shapes: extraShapes
+      shapes: extraShapes,
+      clearUserShapes: true
     });
 
     if (this.pgnContainer) {
@@ -152,6 +171,36 @@ class ChessGameViewer {
     if (this.onStateChange) {
       this.onStateChange(this.getState());
     }
+  }
+
+  setSuppressPgnBoardAnnotations(suppress) {
+    const next = Boolean(suppress);
+    if (this.suppressPgnBoardAnnotations === next) return next;
+    this.suppressPgnBoardAnnotations = next;
+    if (!this.boardCtrl) return next;
+
+    const {
+      displayChess,
+      extraShapes,
+      lmBrush,
+      lmBadge
+    } = this._resolveCurrentDisplayAndExtras();
+    this.displayChess = displayChess;
+    const hist = displayChess.history({ verbose: true });
+    const lastMv = hist[hist.length - 1];
+
+    this._ensureBoard(displayChess, {
+      lastMove: lastMv ? [lastMv.from, lastMv.to] : null,
+      lastMoveBrush: lmBrush,
+      lastMoveBadge: lmBadge,
+      shapes: extraShapes,
+      clearUserShapes: false
+    });
+    return next;
+  }
+
+  getSuppressPgnBoardAnnotations() {
+    return this.suppressPgnBoardAnnotations;
   }
 
   goToMove(targetPly) {
